@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gradient — skate route planner</title>
+<title>Gradient — micromobility route lab</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#131719">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0%25'%20stop-color='%23FFFFFF'/%3E%3Cstop%20offset='45%25'%20stop-color='%23DCE3E8'/%3E%3Cstop%20offset='100%25'%20stop-color='%23AEB9C2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='512'%20height='512'%20rx='85'%20fill='%23131719'/%3E%3Crect%20x='96'%20y='96'%20width='320'%20height='320'%20rx='70'%20fill='url(%23g)'/%3E%3Cg%20transform='translate(162,160)%20scale(8)'%3E%3Cpath%20d='M13%202%204.5%2013.5H11L9.5%2022%2019%2010h-6.5L13%202z'%20fill='%2312161A'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gradient">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -85,6 +90,26 @@
   .netbadge .pip{width:6px;height:6px;border-radius:50%;background:var(--green);}
   .netbadge.off{color:var(--amber);border-color:rgba(255,178,36,.4);}
   .netbadge.off .pip{background:var(--amber);box-shadow:0 0 6px rgba(255,178,36,.7);}
+
+  .installcard{position:relative;display:flex;gap:12px;align-items:flex-start;margin:0 16px 14px;
+    padding:14px 40px 14px 14px;background:var(--surface-2);border:1px solid var(--border);
+    border-radius:var(--radius-card);animation:rise var(--dur-2) var(--ease-spring);}
+  .installcard .dot{flex:none;width:38px;height:38px;border-radius:10px;background:var(--accent-gradient);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 1px rgba(255,255,255,.4), 0 0 16px rgba(255,255,255,.2);}
+  .installcard .dot svg{width:21px;height:21px;fill:#12161A;}
+  .installcard-body{flex:1;min-width:0;}
+  .installcard-body strong{display:block;font-size:.88rem;color:var(--ink);}
+  .installcard-body p{margin:3px 0 10px;font-size:.78rem;color:var(--dim);line-height:1.4;}
+  .installcard-actions{display:flex;gap:8px;align-items:center;}
+  .installcard-go{width:auto;padding:9px 16px;font-size:.78rem;}
+  .installcard-dismiss{background:none;border:none;color:var(--dim);font-size:.78rem;font-weight:600;
+    cursor:pointer;font-family:inherit;padding:9px 4px;}
+  .installcard-dismiss:hover{color:var(--ink);}
+  .installcard-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:none;background:none;
+    border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--dim);}
+  .installcard-x:hover{color:var(--ink);background:var(--surface-hover);}
+  .installcard-x svg{width:13px;height:13px;fill:currentColor;}
 
   .trips{display:flex;flex-direction:column;gap:6px;padding:2px 0 12px;}
   .trip{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--border);
@@ -455,6 +480,23 @@
         <p>Micromobility route lab — climb / brake / range</p>
       </div>
       <span class="netbadge" id="netBadge"><span class="pip"></span><span id="netBadgeText">Online</span></span>
+    </div>
+
+    <div class="installcard hidden" id="installCard" role="region" aria-label="Install app">
+      <span class="dot" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+      </span>
+      <div class="installcard-body">
+        <strong>Install Gradient</strong>
+        <p id="installCardText">Add it to your home screen — opens like an app, works offline, no browser chrome.</p>
+        <div class="installcard-actions">
+          <button type="button" class="go installcard-go" id="installBtn">Install</button>
+          <button type="button" class="installcard-dismiss" id="installDismiss">Not now</button>
+        </div>
+      </div>
+      <button type="button" class="installcard-x" id="installCardX" aria-label="Dismiss install prompt">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
     </div>
 
     <form class="plan" id="planForm">
@@ -2183,6 +2225,68 @@ if ('serviceWorker' in navigator) {
     });
   });
 }
+
+/* ---------- branded install prompt ----------
+   The browser's own install affordance (an icon buried in the address bar,
+   or nothing at all on iOS) is easy to miss and carries none of the app's
+   identity. This surfaces the same brand mark used in the header, inside
+   the panel, at a moment the user is already engaged — and gives iOS a
+   real instruction instead of silence, since Safari never fires
+   beforeinstallprompt at all. */
+const INSTALL_DISMISS_KEY = 'gradient-install-dismissed-v1';
+const INSTALL_DISMISS_DAYS = 14;
+let deferredInstallPrompt = null;
+
+function isStandalone() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function isIOS() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+}
+function recentlyDismissedInstall() {
+  try {
+    const at = Number(localStorage.getItem(INSTALL_DISMISS_KEY) || 0);
+    return Date.now() - at < INSTALL_DISMISS_DAYS * 24 * 60 * 60 * 1000;
+  } catch (e) { return false; }
+}
+function dismissInstallCard() {
+  $('installCard').classList.add('hidden');
+  try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (e) { /* not persisted this time */ }
+}
+function showInstallCard() {
+  if (isStandalone() || recentlyDismissedInstall()) return;
+  if (isIOS()) {
+    $('installCardText').textContent = 'Tap the Share icon in Safari, then "Add to Home Screen" — opens like an app, works offline.';
+    $('installBtn').classList.add('hidden');
+  }
+  $('installCard').classList.remove('hidden');
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); // suppress the browser's own mini-infobar — the branded card replaces it
+  deferredInstallPrompt = e;
+  showInstallCard();
+});
+
+window.addEventListener('appinstalled', () => {
+  dismissInstallCard();
+  try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (e) { /* ignore */ }
+});
+
+$('installBtn').addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+  $('installBtn').disabled = true;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice; // resolves either way — the event can only be used once regardless of choice
+  deferredInstallPrompt = null;
+  dismissInstallCard();
+});
+$('installDismiss').addEventListener('click', dismissInstallCard);
+$('installCardX').addEventListener('click', dismissInstallCard);
+
+// iOS gets no beforeinstallprompt to key off, so check on load instead —
+// still gated by isStandalone()/recentlyDismissedInstall() inside.
+if (isIOS()) showInstallCard();
 </script>
 </body>
 </html>
