@@ -6,7 +6,7 @@
 // Bump this whenever app-shell files (index.html, this file) change, so
 // clients running an old service worker pick up the new version instead of
 // silently serving stale JS from cache-first.
-const STATIC_CACHE = 'gradient-static-v18';
+const STATIC_CACHE = 'gradient-static-v19';
 const TERRAIN_CACHE = 'gradient-terrain-v1';
 
 const STATIC_ASSETS = [
