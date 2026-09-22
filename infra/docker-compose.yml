@@ -1,0 +1,99 @@
+# Phase 0 core services (PLAN.md §5.2, §16).
+# Map-data services (tileserver-gl, graphhopper, photon, elevation) land with
+# the SA-extract pipeline — see PLAN.md §12. They are intentionally absent here.
+name: gradient
+
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${GRAD_POSTGRES_USER:-gradient}
+      POSTGRES_PASSWORD: ${GRAD_POSTGRES_PASSWORD:?set GRAD_POSTGRES_PASSWORD in infra/.env}
+      POSTGRES_DB: ${GRAD_POSTGRES_DB:-gradient}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${GRAD_MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${GRAD_MINIO_ROOT_PASSWORD:?set GRAD_MINIO_ROOT_PASSWORD in infra/.env}
+    volumes:
+      - miniodata:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  api:
+    build: ../apps/api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      GRAD_DATABASE_URL: postgres://${GRAD_POSTGRES_USER:-gradient}:${GRAD_POSTGRES_PASSWORD}@postgres:5432/${GRAD_POSTGRES_DB:-gradient}
+      GRAD_REDIS_URL: redis://redis:6379
+      GRAD_MINIO_ENDPOINT: http://minio:9000
+    ports:
+      - "8080:8080"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+      - ../apps/web/dist:/srv/web:ro
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    restart: unless-stopped
+    volumes:
+      - uptimekuma:/app/data
+    ports:
+      - "3001:3001"
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:
+  caddydata:
+  caddyconfig:
+  uptimekuma:

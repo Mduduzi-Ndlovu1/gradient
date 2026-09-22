@@ -1,0 +1,11 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'TODO Phase 0: vite dev (PLAN.md §17)'",
+    "build": "echo 'TODO Phase 0: vite build (PLAN.md §17)'",
+    "typecheck": "echo 'TODO Phase 0: web tsconfig (PLAN.md §17)'"
+  }
+}

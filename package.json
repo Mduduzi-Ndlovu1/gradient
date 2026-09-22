@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "packageManager": "pnpm@12.5.1",
+  "scripts": {
+    "dev": "echo \"Phase 0: per-app dev scripts land with apps/web and apps/api\"",
+    "build": "pnpm -r --if-present build",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "echo \"TODO Phase 0: eslint flat config (PLAN.md §15)\""
+  }
+}
