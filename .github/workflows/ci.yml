@@ -18,3 +18,8 @@ jobs:
       # The physics is the product: the oracle gates every PR (PLAN.md §15.2).
       - run: pnpm --filter @gradient/engine typecheck
       - run: pnpm --filter @gradient/engine test
+      - run: pnpm --filter web typecheck
+      - run: pnpm --filter web build
+      - run: pnpm --filter api typecheck
+      - run: pnpm --filter api test
+      - run: pnpm --filter api build

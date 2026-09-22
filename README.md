@@ -10,7 +10,9 @@ model, gradient bands, legal note).
 ```bash
 pnpm install
 pnpm --filter @gradient/engine test       # regression oracle — must stay green
-pnpm --filter @gradient/engine typecheck
+pnpm -r --if-present typecheck
+pnpm --filter web dev                     # PWA shell on :5173
+pnpm --filter api dev                     # API on :8080 (/v1/health)
 ```
 
 Infra (needs `infra/.env` — copy from `infra/.env.example` first):

@@ -4,8 +4,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "echo 'TODO Phase 0: vite dev (PLAN.md §17)'",
-    "build": "echo 'TODO Phase 0: vite build (PLAN.md §17)'",
-    "typecheck": "echo 'TODO Phase 0: web tsconfig (PLAN.md §17)'"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@gradient/engine": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0"
   }
 }

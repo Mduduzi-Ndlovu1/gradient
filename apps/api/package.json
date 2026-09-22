@@ -4,8 +4,24 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "echo 'TODO Phase 0: fastify dev (PLAN.md §17)'",
-    "build": "echo 'TODO Phase 0: api build (PLAN.md §17)'",
-    "typecheck": "echo 'TODO Phase 0: api tsconfig (PLAN.md §17)'"
+    "dev": "tsx --watch src/server.ts",
+    "build": "tsup src/server.ts --format esm --platform node --target node24 --out-dir dist --clean",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@gradient/engine": "workspace:*",
+    "drizzle-orm": "^0.38.0",
+    "fastify": "^5.0.0",
+    "postgres": "^3.4.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
   }
 }

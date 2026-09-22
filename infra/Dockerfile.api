@@ -1,0 +1,18 @@
+# Production image for apps/api (PLAN.md §16.1). Build context is the repo
+# root so pnpm workspaces resolve; @gradient/engine is bundled into
+# dist/server.js by tsup, so the runtime needs only the api's prod deps.
+FROM node:24-slim AS build
+RUN npm install -g pnpm
+WORKDIR /repo
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml turbo.json tsconfig.base.json ./
+COPY packages/engine ./packages/engine
+COPY apps/api ./apps/api
+RUN pnpm install --frozen-lockfile
+RUN pnpm --filter api build
+RUN pnpm --filter api --prod deploy /deploy/api
+
+FROM node:24-slim
+WORKDIR /srv/api
+COPY --from=build /deploy/api /srv/api
+EXPOSE 8080
+CMD ["node", "dist/server.js"]

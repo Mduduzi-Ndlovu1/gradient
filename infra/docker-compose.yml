@@ -54,7 +54,9 @@ services:
       retries: 3
 
   api:
-    build: ../apps/api
+    build:
+      context: ..
+      dockerfile: ./infra/Dockerfile.api
     restart: unless-stopped
     depends_on:
       postgres:
