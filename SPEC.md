@@ -294,6 +294,34 @@ The only realistic path past Limitation 2. Record rider GPS traces with barometr
 altitude where available, aggregate per OSM way, override the DEM where enough
 traces agree. This is a product in itself, not a patch.
 
+### Task 6 — Strava-style activity layer (shipped as the local "Gradient core")
+
+Done as of the "Strava replica" iteration. Every saved trip is also an activity:
+a richer ride log, aggregate stats with a rolling 7-day goal, self-competitive
+segments, unlockable achievements, and text share. Still single-file, all local.
+
+- **Data model.** Trips gain `name` (falls back to stop names), `source`
+  (`planned`/`drawn`/`recorded`), `durationSec` + `durationEst`, and — for
+  recorded rides only — `times`, per-kept-point epoch ms captured alongside the
+  GPS fix. `TRIPS_MAX` raised 15 → 50 (each trip is tens of KB; still inside
+  localStorage's budget).
+- **Storage keys.** `gradient-segments-v1` (definitions), `gradient-segment-results-v1`
+  (per-ride times), `gradient-achievements-v1` (unlock timestamps).
+- **Segments.** A segment = the whole visible route (its start/end + length),
+  created from the route on the map. Any activity is *matched* to a segment when
+  both endpoints land on its line within 80 m and the along-route gap is within
+  ±50% of the segment length (either direction). Times come from real per-point
+  timestamps on recorded rides; planned/drawn rides get an OSRM/cruise-speed
+  estimate, always flagged **est.** and never ranked above a real time as PR.
+- **Stats.** Totals, weekly goal vs 25 km, best single rides. Achievements:
+  first ride, 10 rides, 3 ride-days, 50/100/250 km, 500/1500 m climb, one 25 km
+  ride, a post-21:00 ride. Unlocks are stored, locked states stay visible.
+- **Honest limits (deliberate).** Planned/drawn duration is an estimate, not a
+  timer. Segments can't yet be cut *inside* a route. Everything is single-user
+  on-device — the social layer (feed, kudos, clubs, accounts) is the follow-on,
+  needing a backend (Supabase/Firebase).
+- **Share** uses the Web Share API with a clipboard fallback.
+
 ---
 
 ## Constraints
