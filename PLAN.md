@@ -68,6 +68,7 @@ practice.
 
 | Version | Date | Change |
 |---|---|---|
+| 2.3 | 2026-09-22 | Phase 0 slice 3: own auth module (argon2id, 15-min JWT + rotating opaque refresh with family burn, Zod boundary, §9.1 envelope, CSRF hook, rate limits); migration 0001 + drizzle mirror + runner; 17 api tests green, live-DB integration test runs in CI |
 | 2.2 | 2026-09-22 | Phase 0 slice 2: apps/web (Vite + React 19, engine-check shell) and apps/api (Fastify, /v1/health, tsup bundle, Dockerfile.api) scaffolded; CI covers all three workspaces |
 | 2.1 | 2026-09-22 | Phase 0 slice 1: engine extracted as shared package (adds modes/geometry/scoring modules to the §5.1 tree); monorepo, infra compose (core services), CI, README |
 | 2.0 | 2026-09-22 | Rewrite as self-hosted, full-control handbook; expanded into 20 sections; supersedes v1 |

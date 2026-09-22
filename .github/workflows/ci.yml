@@ -23,3 +23,34 @@ jobs:
       - run: pnpm --filter api typecheck
       - run: pnpm --filter api test
       - run: pnpm --filter api build
+
+  api-integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_USER: gradient
+          POSTGRES_PASSWORD: gradient
+          POSTGRES_DB: gradient
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      GRAD_DATABASE_URL: postgres://gradient:gradient@localhost:5432/gradient
+      GRAD_RUN_DB_TESTS: "1"
+      GRAD_JWT_SECRET: ci-only-test-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter api migrate
+      - run: pnpm --filter api test

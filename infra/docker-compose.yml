@@ -67,6 +67,7 @@ services:
       GRAD_DATABASE_URL: postgres://${GRAD_POSTGRES_USER:-gradient}:${GRAD_POSTGRES_PASSWORD}@postgres:5432/${GRAD_POSTGRES_DB:-gradient}
       GRAD_REDIS_URL: redis://redis:6379
       GRAD_MINIO_ENDPOINT: http://minio:9000
+      GRAD_JWT_SECRET: ${GRAD_JWT_SECRET:?set GRAD_JWT_SECRET in infra/.env (PLAN.md §5.3)}
     ports:
       - "8080:8080"
 

@@ -14,5 +14,7 @@ RUN pnpm --filter api --prod deploy /deploy/api
 FROM node:24-slim
 WORKDIR /srv/api
 COPY --from=build /deploy/api /srv/api
+COPY --from=build /repo/apps/api/migrations /srv/api/migrations
+ENV GRAD_MIGRATIONS_DIR=/srv/api/migrations
 EXPOSE 8080
 CMD ["node", "dist/server.js"]

@@ -22,6 +22,16 @@ cd infra
 docker compose up -d postgres redis minio
 ```
 
+API database setup (Postgres must be up; server also migrates on startup):
+
+```bash
+pnpm --filter api migrate
+```
+
+Auth endpoints (`POST /v1/auth/register|login|refresh|logout`, `GET /v1/me`)
+are live; cookie-authenticated mutations require the
+`X-Requested-With: gradient` header (PLAN.md §14.2).
+
 The prototype (`index.html`) still runs standalone via `python3 -m http.server`
 until the `apps/web` port lands (PLAN.md §17 Phase 0). It is retired, not
 deleted, once the port is verified.
