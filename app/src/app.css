@@ -1,0 +1,703 @@
+@import 'tailwindcss';
+
+/* ────────────────────────────────────────────────────────────────────────
+   Gradient — DaisyUI themes.
+   'gradient' (light) is the default; 'gradient-dark' follows the system in
+   dark mode. Pinning a theme = setting data-theme on <html> (see app.html
+   pre-paint script). Custom --* tokens ride along in each theme so the map,
+   profile bands and brand gradients swap automatically with the theme.
+   ──────────────────────────────────────────────────────────────────────── */
+
+@plugin "daisyui" {
+	themes: false;
+}
+
+@plugin "daisyui/theme" {
+	name: "gradient";
+	default: true;
+	color-scheme: light;
+
+	--color-base-100: oklch(100% 0 0);
+	--color-base-200: oklch(96.5% 0.005 240);
+	--color-base-300: oklch(92% 0.01 240);
+	--color-base-content: oklch(24% 0.02 240);
+	--color-primary: oklch(55% 0.15 155);
+	--color-primary-content: oklch(99% 0.01 155);
+	--color-secondary: oklch(60% 0.18 135);
+	--color-secondary-content: oklch(99% 0.01 135);
+	--color-accent: oklch(52% 0.11 190);
+	--color-accent-content: oklch(99% 0.01 190);
+	--color-neutral: oklch(32% 0.02 240);
+	--color-neutral-content: oklch(96% 0.005 240);
+	--color-info: oklch(50% 0.18 265);
+	--color-info-content: oklch(99% 0.01 265);
+	--color-success: oklch(55% 0.15 155);
+	--color-success-content: oklch(99% 0.01 155);
+	--color-warning: oklch(62% 0.15 65);
+	--color-warning-content: oklch(18% 0.03 65);
+	--color-error: oklch(58% 0.2 25);
+	--color-error-content: oklch(99% 0.01 25);
+
+	--radius-selector: 2rem;
+	--radius-field: 0.75rem;
+	--radius-box: 1rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.3rem;
+	--border: 1px;
+	--depth: 1;
+	--noise: 0;
+
+	/* brand + app tokens (light) */
+	--brand-gradient: linear-gradient(135deg, #12a35c 0%, #0b7d43 100%);
+	--brand-gradient-hover: linear-gradient(135deg, #17b366 0%, #0d8c4a 100%);
+	--brand-glow: rgba(18, 163, 92, 0.45);
+	--brand-mark: #ffffff;
+	--app-bg: #eef1f3;
+	--gridline: #b9c2ca;
+	--route-glow: drop-shadow(0 0 6px rgba(0, 0, 0, 0.5));
+	--route-casing: drop-shadow(0 0 8px rgba(0, 0, 0, 0.55));
+	--map-bg: #dfe3e6;
+	--map-tile-filter: none;
+	--map-vignette: none;
+	--band-stop: #7f1d2b;
+	--band-steepd: #b5502e;
+	--band-watch: #b8770e;
+	--band-easy: #4c7a35;
+	--band-work: #6f8f57;
+	--band-hard: #a4630a;
+	--band-limit: #b5502e;
+	--profile-line: #171a1f;
+}
+
+@plugin "daisyui/theme" {
+	name: "gradient-dark";
+	prefersdark: true;
+	color-scheme: dark;
+
+	--color-base-100: oklch(18% 0.01 240);
+	--color-base-200: oklch(22% 0.012 240);
+	--color-base-300: oklch(28% 0.014 240);
+	--color-base-content: oklch(92% 0.01 240);
+	--color-primary: oklch(98% 0.005 240);
+	--color-primary-content: oklch(20% 0.01 240);
+	--color-secondary: oklch(80% 0.19 135);
+	--color-secondary-content: oklch(20% 0.03 135);
+	--color-accent: oklch(70% 0.12 200);
+	--color-accent-content: oklch(16% 0.02 200);
+	--color-neutral: oklch(30% 0.015 240);
+	--color-neutral-content: oklch(92% 0.01 240);
+	--color-info: oklch(68% 0.14 250);
+	--color-info-content: oklch(18% 0.02 250);
+	--color-success: oklch(70% 0.15 155);
+	--color-success-content: oklch(14% 0.02 155);
+	--color-warning: oklch(80% 0.15 80);
+	--color-warning-content: oklch(18% 0.03 80);
+	--color-error: oklch(68% 0.19 25);
+	--color-error-content: oklch(16% 0.02 25);
+
+	--radius-selector: 2rem;
+	--radius-field: 0.75rem;
+	--radius-box: 1rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.3rem;
+	--border: 1px;
+	--depth: 1;
+	--noise: 0;
+
+	/* brand + app tokens (dark) */
+	--brand-gradient: linear-gradient(135deg, #ffffff 0%, #dce3e8 45%, #aeb9c2 100%);
+	--brand-gradient-hover: linear-gradient(135deg, #ffffff 0%, #eaeef1 45%, #c3cbd1 100%);
+	--brand-glow: rgba(255, 255, 255, 0.22);
+	--brand-mark: #0b0e10;
+	--app-bg: #0b0e10;
+	--gridline: #3a434b;
+	--route-glow: drop-shadow(0 0 6px rgba(255, 255, 255, 0.28));
+	--route-casing: drop-shadow(0 0 8px rgba(0, 0, 0, 0.7));
+	--map-bg: #0b0e10;
+	--map-tile-filter: invert(1) hue-rotate(180deg) brightness(0.94) contrast(0.88) saturate(0.7);
+	--map-vignette: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.42) 100%);
+	--band-stop: #4a1420;
+	--band-steepd: #b5502e;
+	--band-watch: #c98a2c;
+	--band-easy: #6b8f4e;
+	--band-work: #8fae7a;
+	--band-hard: #c98a2c;
+	--band-limit: #b5502e;
+	--profile-line: #edf2ef;
+}
+
+/* ─── base ────────────────────────────────────────────────────────────── */
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+	background: var(--app-bg);
+	--font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto,
+		'Helvetica Neue', Arial, sans-serif;
+	--font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+		Roboto, sans-serif;
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+/* display type — wordmark, headings, numbers */
+.font-display,
+.panel h1,
+.view h2,
+.view h3,
+.stat-value,
+.brand-tile + div h1 {
+	font-family: var(--font-display);
+	letter-spacing: -0.01em;
+}
+body {
+	overflow: hidden;
+}
+a {
+	color: var(--color-primary);
+}
+::selection {
+	background: color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+/* ─── map — full-bleed, theme aware ───────────────────────────────────── */
+#map {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	background: var(--map-bg);
+	animation: fade 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+#map .leaflet-tile-pane {
+	transition: filter 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+	filter: var(--map-tile-filter);
+}
+#map::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 500;
+	pointer-events: none;
+	background: var(--map-vignette);
+	transition: background 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.leaflet-control-zoom {
+	box-shadow: var(--color-base-300) 0 4px 12px !important;
+	border: 1px solid var(--color-base-300) !important;
+	border-radius: 12px !important;
+	overflow: hidden;
+}
+.leaflet-control-zoom a {
+	background: var(--color-base-100) !important;
+	color: var(--color-base-content) !important;
+	border-color: var(--color-base-300) !important;
+}
+.leaflet-control-zoom a:hover {
+	background: var(--color-base-200) !important;
+	color: var(--color-primary) !important;
+}
+/* keep zoom clear of the fixed left panel on desktop; mobile keeps default */
+.leaflet-top.leaflet-left {
+	top: 16px;
+	left: 428px;
+}
+@media (max-width: 640px) {
+	.leaflet-top.leaflet-left {
+		top: 10px;
+		left: 10px;
+	}
+}
+/* keep attribution clear of the desktop locate/recenter FABs (bottom-right) */
+@media (min-width: 641px) {
+	.leaflet-bottom.leaflet-right {
+		bottom: 4.5rem;
+	}
+}
+.leaflet-control-attribution {
+	font-size: 10px;
+	background: color-mix(in srgb, var(--color-base-100) 85%, transparent) !important;
+	color: var(--color-base-content) !important;
+}
+.leaflet-control-attribution a {
+	color: var(--color-base-content) !important;
+}
+.route-glow {
+	filter: var(--route-glow);
+}
+.route-casing {
+	filter: var(--route-casing);
+}
+
+/* ─── panel (desktop card / mobile bottom sheet) ──────────────────────── */
+.panel {
+	position: fixed;
+	top: 12px;
+	left: 12px;
+	bottom: 12px;
+	width: 400px;
+	max-width: calc(100vw - 24px);
+	background: var(--color-base-100);
+	border: 1px solid var(--color-base-300);
+	border-radius: 24px;
+	box-shadow: 0 24px 60px -12px color-mix(in srgb, black 38%, transparent),
+		0 8px 20px -8px color-mix(in srgb, black 20%, transparent);
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+.panel-scroll {
+	overflow-y: auto;
+	flex: 1;
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-base-300) transparent;
+	-webkit-overflow-scrolling: touch;
+}
+/* signature gradient edge above the panel chrome */
+.panel::before {
+	content: '';
+	display: block;
+	flex: none;
+	height: 3px;
+	background: var(--brand-gradient);
+}
+/* gradient wordmark */
+.wordmark {
+	background: var(--brand-gradient);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+/* gradient active tab */
+.tab-active {
+	background: var(--brand-gradient) !important;
+	color: var(--brand-mark) !important;
+	box-shadow: 0 6px 16px -8px var(--brand-glow);
+}
+/* gradient selected pick (board chips) */
+.pick-active {
+	background: var(--brand-gradient) !important;
+	color: var(--brand-mark) !important;
+	border-color: transparent !important;
+	box-shadow: 0 6px 16px -8px var(--brand-glow);
+}
+/* gradient selected mode cards (radio peer) */
+.mode-pick svg {
+	width: 22px;
+	height: 22px;
+	flex: none;
+	fill: currentColor;
+}
+.peer:checked + .mode-pick {
+	background: var(--brand-gradient);
+	color: var(--brand-mark);
+	border-color: transparent;
+	box-shadow: 0 8px 20px -10px var(--brand-glow);
+}
+.peer:checked + .mode-pick svg {
+	fill: var(--brand-mark);
+}
+.peer:checked + .mode-pick strong {
+	color: var(--brand-mark);
+}
+.peer:checked + .mode-pick span {
+	color: color-mix(in srgb, var(--brand-mark) 72%, transparent);
+}
+/* hero action — gradient primary for the main CTA in each flow */
+.btn-hero {
+	background: var(--brand-gradient);
+	color: var(--brand-mark);
+	border: none;
+	font-weight: 700;
+	box-shadow: 0 10px 24px -10px var(--brand-glow), 0 2px 6px -2px color-mix(in srgb, black 35%, transparent);
+	transition: filter 0.15s linear, transform 0.15s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.btn-hero:hover:not(:disabled) {
+	background: var(--brand-gradient-hover);
+	filter: brightness(1.04);
+}
+.btn-hero:active:not(:disabled) {
+	transform: scale(0.98);
+}
+.btn-hero:disabled {
+	opacity: 0.55;
+}
+.view {
+	display: none;
+}
+.view.active {
+	display: block;
+	animation: fade 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* brand mark + header */
+.brand-tile {
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: var(--brand-gradient);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-mark) 25%, transparent),
+		0 4px 14px -4px color-mix(in srgb, black 40%, transparent);
+}
+.brand-tile svg {
+	width: 21px;
+	height: 21px;
+	fill: var(--brand-mark);
+}
+
+/* ─── plan view — grouped stop fields (Google-Maps style rows) ─────────── */
+.searchbox {
+	position: relative;
+	border: 1px solid var(--color-base-300);
+	border-radius: 16px;
+	background: var(--color-base-200);
+}
+.searchrow {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0;
+	background: transparent;
+	padding: 0 4px 0 0;
+}
+.searchrow + .searchrow {
+	border-top: 1px solid var(--color-base-300);
+}
+.searchrow .marker {
+	flex: none;
+	width: 46px;
+	height: 46px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.searchrow .origin-dot {
+	width: 13px;
+	height: 13px;
+	border-radius: 50%;
+	background: var(--color-primary);
+	border: 3px solid var(--color-base-100);
+	box-shadow: 0 0 0 1.5px var(--color-primary);
+}
+.searchrow .waypoint-dot {
+	width: 11px;
+	height: 11px;
+	border-radius: 50%;
+	background: var(--color-base-100);
+	border: 2px solid var(--color-base-content);
+	opacity: 0.75;
+}
+.searchrow .dest-pin {
+	width: 18px;
+	height: 18px;
+	fill: var(--color-error);
+}
+.searchrow input {
+	flex: 1;
+	min-width: 0;
+	border: none;
+	background: transparent;
+	padding: 13px 4px;
+	font-size: 0.95rem;
+	font-family: inherit;
+	color: var(--color-base-content);
+	outline: none;
+}
+.searchrow input::placeholder {
+	color: color-mix(in srgb, var(--color-base-content) 45%, transparent);
+}
+.searchrow:focus-within {
+	background: var(--color-base-100);
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 40%, transparent) inset;
+}
+.searchrow:focus-within + .searchrow,
+.searchrow + .searchrow:has(~ .searchrow) {
+	border-top-color: transparent;
+}
+.rail {
+	position: absolute;
+	left: 23px;
+	width: 0;
+	border-left: 2px dotted var(--gridline);
+	pointer-events: none;
+}
+
+/* autocomplete dropdown — anchored to the searchbox (absolute, not fixed:
+   fixed breaks inside the transformed mobile sheet and was never positioned) */
+.ac-list {
+	position: absolute;
+	top: calc(100% + 6px);
+	left: 0;
+	right: 0;
+	z-index: 40;
+	background: color-mix(in srgb, var(--color-base-100) 92%, transparent);
+	backdrop-filter: blur(12px);
+	border: 1px solid var(--color-base-300);
+	border-radius: 14px;
+	box-shadow: 0 12px 32px color-mix(in srgb, black 24%, transparent);
+	overflow: hidden;
+	max-height: 240px;
+	overflow-y: auto;
+}
+.ac-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 9px;
+	padding: 10px 12px;
+	cursor: pointer;
+	font-size: 0.84rem;
+	color: var(--color-base-content);
+	line-height: 1.35;
+	border-bottom: 1px solid var(--color-base-200);
+}
+.ac-item:last-child {
+	border-bottom: none;
+}
+.ac-item svg {
+	flex: none;
+	width: 15px;
+	height: 15px;
+	fill: color-mix(in srgb, var(--color-base-content) 55%, transparent);
+	margin-top: 2px;
+}
+.ac-item:hover,
+.ac-item.active {
+	background: var(--color-base-200);
+}
+.ac-item.active {
+	color: var(--color-primary);
+}
+.ac-item.active svg {
+	fill: var(--color-primary);
+}
+.ac-empty {
+	padding: 12px 13px;
+	font-size: 0.8rem;
+	color: color-mix(in srgb, var(--color-base-content) 60%, transparent);
+}
+
+/* ─── drag-scroll carousels (board chips, mode rows) ──────────────────── */
+.drag-scroll {
+	cursor: grab;
+	scrollbar-width: none;
+}
+.drag-scroll.dragging {
+	cursor: grabbing;
+}
+.drag-scroll.dragging * {
+	user-select: none;
+}
+.drag-scroll:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 2px;
+	border-radius: 12px;
+}
+
+/* ─── ride view — profile chart + legend ──────────────────────────────── */
+#profile {
+	width: 100%;
+	height: 132px;
+	display: block;
+	border-radius: 14px;
+}
+.legend-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 10px;
+	border-radius: 999px;
+	font-size: 0.72rem;
+	background: var(--color-base-200);
+	border: 1px solid var(--color-base-300);
+	color: color-mix(in srgb, var(--color-base-content) 72%, transparent);
+}
+.legend-chip i {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	display: inline-block;
+}
+
+/* ─── status line (plan view) ─────────────────────────────────────────── */
+.status {
+	font-size: 0.8rem;
+	color: color-mix(in srgb, var(--color-base-content) 62%, transparent);
+	margin-top: 10px;
+	min-height: 1.15em;
+	line-height: 1.4;
+}
+.status.err {
+	color: var(--color-error);
+}
+
+/* ─── draw / record toolbar ───────────────────────────────────────────── */
+.draw-toolbar {
+	position: fixed;
+	z-index: 20;
+	left: 50%;
+	bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+	transform: translateX(-50%);
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+	max-width: calc(100vw - 24px);
+	background: var(--color-base-100);
+	border: 1px solid var(--color-base-300);
+	border-radius: 999px;
+	box-shadow: 0 12px 28px color-mix(in srgb, black 26%, transparent);
+	padding: 8px 8px 8px 16px;
+}
+.rec-dot {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--color-error);
+	flex: none;
+	animation: rec-pulse 1.2s ease-in-out infinite;
+}
+@keyframes rec-pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.3;
+	}
+}
+
+/* ─── mobile bottom sheet (panel) ─────────────────────────────────────── */
+@media (max-width: 640px) {
+	.panel {
+		top: auto;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		width: 100%;
+		max-width: 100%;
+		height: 74dvh;
+		border-radius: 24px 24px 0 0;
+		border-left: none;
+		border-right: none;
+		border-bottom: none;
+		padding-bottom: env(safe-area-inset-bottom);
+		transform: translateY(calc(100% - 152px));
+		transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+	}
+	.panel.sheet-open {
+		transform: translateY(0);
+	}
+	.grabber {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		min-height: 44px;
+		padding: 12px 0 8px;
+		border: none;
+		background: transparent;
+		cursor: pointer;
+		touch-action: pan-y;
+		flex: none;
+	}
+	.grabber span {
+		width: 40px;
+		height: 5px;
+		border-radius: 999px;
+		background: var(--gridline);
+		transition: background 0.15s linear;
+	}
+	.grabber:active span {
+		background: var(--color-primary);
+	}
+	.panel-scroll {
+		overscroll-behavior: contain;
+	}
+}
+@media (max-width: 380px) {
+	.stops-actions {
+		flex-direction: column;
+	}
+}
+
+/* ─── motion ──────────────────────────────────────────────────────────── */
+.list-rise {
+	animation: rise 0.3s cubic-bezier(0.32, 0.72, 0, 1) backwards;
+}
+.results:not(.hidden) .animation-rise {
+	animation: rise 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.results:not(.hidden) .animation-rise:nth-child(2) {
+	animation-delay: 0.05s;
+}
+.results:not(.hidden) .animation-rise:nth-child(3) {
+	animation-delay: 0.1s;
+}
+.results:not(.hidden) .animation-rise:nth-child(4) {
+	animation-delay: 0.15s;
+}
+.results:not(.hidden) #profile {
+	animation: fade 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.results:not(.hidden) #profile path {
+	stroke-dasharray: 1400;
+	stroke-dashoffset: 1400;
+	animation: draw 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.1s forwards;
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes draw {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes pop {
+	from {
+		opacity: 0;
+		transform: scale(0.96) translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+.hidden {
+	display: none !important;
+}
