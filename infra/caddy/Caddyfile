@@ -1,5 +1,5 @@
 # PLAN.md §5.2, §16.1. Caddy terminates TLS, serves the static web build,
-// and reverse-proxies the API. {$GRAD_PUBLIC_HOST} comes from infra/.env.
+# and reverse-proxies the API. {$GRAD_PUBLIC_HOST} comes from infra/.env.
 {
 	email {$GRAD_ADMIN_EMAIL:admin@example.com}
 }

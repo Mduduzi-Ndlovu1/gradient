@@ -93,6 +93,48 @@ services:
     ports:
       - "3001:3001"
 
+  # --- P3/P4 self-hosted map stack (UNVERIFIED on this host: no Docker/PostGIS) ---
+  # tileserver-gl: South Africa MBtiles vector/raster tiles.
+  tileserver-gl:
+    image: maptiler/tileserver-gl:v4.5.0
+    restart: unless-stopped
+    volumes:
+      - ./data/tiles:/data:ro
+    ports:
+      - "8082:8080"
+    command: ["--config", "/data/config.json"]
+
+  # Photon: geocoder over the SA OpenStreetMap extract.
+  photon:
+    image: rtshimi/photon:latest
+    restart: unless-stopped
+    volumes:
+      - ./data/photon:/photon/photon_data
+    ports:
+      - "2322:2322"
+
+  # Elevation: small service over the SA DEM (open-elevation / srtm).
+  # Replaces the Open-Meteo round trip; P3 swaps the provider to this.
+  elevation:
+    image: openelevation/openelevation:latest
+    restart: unless-stopped
+    ports:
+      - "8083:8080"
+
+  # GraphHopper: gradient-aware routing (P4) with the custom model from
+  # SPEC.md Task 1 (infra/graphhopper/custom-model.json).
+  graphhopper:
+    image: israelhikingmap/graphhopper:latest
+    restart: unless-stopped
+    volumes:
+      - ./data/graphhopper:/data
+      - ./graphhopper/custom-model.json:/config/custom-model.json:ro
+    ports:
+      - "8989:8989"
+    environment:
+      GRAPHHOPPER_OSM_FILE: /data/south-africa-latest.osm.pbf
+      GRAPHHOPPER_CONFIG: /config/config.yml
+
 volumes:
   pgdata:
   redisdata:
