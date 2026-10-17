@@ -4,6 +4,7 @@
  */
 import { useCallback, useMemo, useState } from "react";
 import type { JSX } from "react";
+import { createOpStore, enqueueRide, makeRidePoster, useOfflineSync } from "../offline/index.js";
 import { useRecord } from "./use-record.js";
 import {
   RIDE_MODE_LABELS,
@@ -27,13 +28,33 @@ export function RecordScreen(): JSX.Element {
   const [saving, setSaving] = useState(false);
   const [result, setResult] = useState<string | null>(null);
 
+  // P2 offline: finished rides that cannot reach the api wait in an IndexedDB
+  // op-queue and sync on reconnect with zero manual steps.
+  const opStore = useMemo(() => createOpStore(), []);
+  const poster = useMemo(() => makeRidePoster(API_PATHS), []);
+  const sync = useOfflineSync(opStore, poster);
+
   const summary = useMemo(() => rideSummary(state), [state]);
   const savable = useMemo(() => isSavable(state), [state]);
+
+  const queueOffline = useCallback(
+    async (payload: SavePayload): Promise<void> => {
+      await enqueueRide(opStore, payload);
+      setResult("Queued offline — will sync automatically.");
+      // Recount now; if the network is actually back this also syncs.
+      await sync.flushNow();
+    },
+    [opStore, sync],
+  );
 
   const save = useCallback(async (): Promise<void> => {
     if (!isSavable(state)) return;
     const deviceId = getOrCreateDeviceId();
     const payload = buildSavePayload(state, deviceId, mode);
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      await queueOffline(payload);
+      return;
+    }
     setSaving(true);
     setResult(null);
     try {
@@ -41,13 +62,15 @@ export function RecordScreen(): JSX.Element {
       if (outcome.ok) {
         setResult(`Saved — ride ${outcome.rideId}`);
         reset();
+      } else if (outcome.message.startsWith("Network error")) {
+        await queueOffline(payload);
       } else {
         setResult(outcome.message);
       }
     } finally {
       setSaving(false);
     }
-  }, [state, mode, reset]);
+  }, [state, mode, reset, queueOffline]);
 
   return (
     <main style={{ fontFamily: "system-ui, sans-serif", padding: 24, maxWidth: 560 }}>
@@ -133,6 +156,15 @@ export function RecordScreen(): JSX.Element {
       </section>
 
       {result && <p data-testid="record-save-result">{result}</p>}
+      {sync.pending > 0 && (
+        <p data-testid="record-offline-pending">
+          {sync.pending} ride{sync.pending === 1 ? "" : "s"} waiting to sync
+          {sync.syncing ? " — syncing…" : ""}
+        </p>
+      )}
+      {sync.lastSyncedRideIds.length > 0 && (
+        <p data-testid="record-sync-result">Synced — ride {sync.lastSyncedRideIds[sync.lastSyncedRideIds.length - 1]}</p>
+      )}
     </main>
   );
 }
