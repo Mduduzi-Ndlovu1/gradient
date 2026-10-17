@@ -44,39 +44,22 @@ export function RideRow({ ride, index, top, onSelect }: RideRowProps): JSX.Eleme
       data-ride-index={index}
       data-ride-id={ride.id}
       onClick={() => onSelect?.(ride)}
-      style={{
-        position: "absolute",
-        top,
-        left: 0,
-        right: 0,
-        height: DEFAULT_ROW_H - 4,
-        display: "flex",
-        alignItems: "center",
-        gap: 16,
-        padding: "0 16px",
-        textAlign: "left",
-        fontFamily: "var(--font-sans)",
-        fontSize: "var(--text-sm)",
-        background: index % 2 === 0 ? "var(--bg-elev)" : "var(--bg-elev-2)",
-        border: "1px solid var(--border)",
-        borderRadius: "var(--r-md)",
-        cursor: onSelect ? "pointer" : "default",
-        color: "var(--text)",
-      }}
+      className={`absolute left-0 right-0 flex items-center gap-4 px-4 text-sm rounded-lg border border-base-300 cursor-pointer text-left ${index % 2 === 0 ? "bg-base-200" : "bg-base-300"}`}
+      style={{ top, height: DEFAULT_ROW_H - 4 }}
     >
-      <span data-ride-date="" style={{ minWidth: 150, color: "var(--text-muted)" }}>
+      <span data-ride-date="" className="min-w-[150px] text-base-content/60">
         {rideDayLabel(ride.startedAt)}
       </span>
-      <span data-ride-mode="" style={{ minWidth: 80 }}>
+      <span data-ride-mode="" className="min-w-[80px]">
         {RIDE_MODE_LABELS[ride.mode]}
       </span>
-      <span data-ride-distance="" style={{ minWidth: 80, fontFamily: "var(--font-mono)", fontWeight: 600 }}>
+      <span data-ride-distance="" className="min-w-[80px] font-mono-nums font-semibold">
         {fmtKm(ride.distanceM)}
       </span>
-      <span data-ride-speeds="" style={{ minWidth: 140, color: "var(--text-muted)", fontSize: "var(--text-xs)" }}>
+      <span data-ride-speeds="" className="min-w-[140px] text-xs text-base-content/60">
         avg {ride.avgSpeedKmh.toFixed(1)} · max {ride.maxSpeedKmh.toFixed(1)} km/h
       </span>
-      <span data-ride-wh="" style={{ minWidth: 80, fontFamily: "var(--font-mono)" }}>
+      <span data-ride-wh="" className="min-w-[80px] font-mono-nums">
         {fmtWh(ride.batteryWhUsed)}
       </span>
     </button>
@@ -134,29 +117,28 @@ export function HistoryScreen({
   );
 
   return (
-    <main className="g-container">
-      <h1 data-testid="history-title" style={{ margin: 0, fontSize: "var(--text-2xl)", fontWeight: 700 }}>{title}</h1>
-      <p data-testid="history-totals" style={{ color: "var(--text-muted)", margin: "var(--s-1) 0 var(--s-4)" }}>
+    <main className="container mx-auto max-w-3xl p-4">
+      <h1 data-testid="history-title" className="text-2xl font-bold mb-1">{title}</h1>
+      <p data-testid="history-totals" className="text-base-content/60 mb-4">
         {totals.count} rides · {fmtKm(totals.distanceM)} · {fmtWh(totals.wh)}
       </p>
       {notice && (
-        <p data-testid="history-notice" style={{ color: "var(--warn)", fontSize: "var(--text-sm)", marginBottom: "var(--s-3)" }}>
-          {notice}
-        </p>
+        <p data-testid="history-notice" className="text-warning text-sm mb-3">{notice}</p>
       )}
       <div
         data-testid="history-scroll"
-        style={{ height: viewportH, overflowY: "auto", border: "1px solid var(--border)", borderRadius: "var(--r-lg)", padding: "var(--s-1)", background: "var(--bg-elev)" }}
+        className="border border-base-300 rounded-lg bg-base-200"
+        style={{ height: viewportH, overflowY: "auto", padding: 4 }}
         onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
       >
         {rides.length === 0 ? (
-          <p style={{ padding: "var(--s-4)", color: "var(--text-muted)" }}>{loading ? "Loading rides…" : "No rides yet."}</p>
+          <p className="p-4 text-base-content/60">{loading ? "Loading rides…" : "No rides yet."}</p>
         ) : (
           <RideListWindow rides={rides} window={vw} onSelect={onSelect} />
         )}
       </div>
       {hasMore && (
-        <button className="g-btn g-btn--ghost" type="button" disabled={loading} onClick={onLoadMore} style={{ marginTop: "var(--s-3)" }}>
+        <button className="btn btn-ghost mt-3" type="button" disabled={loading} onClick={onLoadMore}>
           {loading ? "Loading…" : "Load more"}
         </button>
       )}

@@ -1,5 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { JSX } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import {
   MODES,
   RIDER_KIT_KG,
@@ -38,34 +40,42 @@ function EngineCheck({ onNavigate }: { onNavigate: (t: Tab) => void }): JSX.Elem
   const verdict = verdictFor(segs, totalWh, usableWh, climbLimit, brakeLimit, mode);
 
   const verdictClass =
-    verdict.badge === "OK" ? "g-badge--ok" : verdict.badge === "Caution" ? "g-badge--caution" : "g-badge--stop";
+    verdict.badge === "OK" ? "badge-success" : verdict.badge === "Caution" ? "badge-warning" : "badge-error";
 
   return (
-    <main className="g-container">
-      <section className="g-card">
-        <h1 style={{ margin: 0, fontSize: "var(--text-2xl)", fontWeight: 700 }}>Gradient</h1>
-        <p style={{ color: "var(--text-muted)", margin: "var(--s-1) 0 var(--s-4)" }}>
-          Will my battery survive this hill?
-        </p>
-        <h2 className="g-section-title">Engine check · synthetic 2 km / 40 m</h2>
-        <div className="g-stat-grid">
-          <div className="g-stat"><dt>Board</dt><dd style={{ fontSize: "var(--text-base)" }}>{board.label}</dd></div>
-          <div className="g-stat"><dt>Distance</dt><dd>{distKm.toFixed(2)} km</dd></div>
-          <div className="g-stat"><dt>Climb</dt><dd>{totalClimb.toFixed(0)} m</dd></div>
-          <div className="g-stat"><dt>Energy</dt><dd>{totalWh.toFixed(1)} Wh</dd></div>
+    <main className="container mx-auto max-w-2xl p-4">
+      <div className="card bg-base-200 shadow-sm mb-4">
+        <div className="card-body">
+          <h1 className="text-2xl font-bold">Gradient</h1>
+          <p className="text-base-content/60 mb-4">Will my battery survive this hill?</p>
+          <h2 className="text-xs uppercase tracking-widest text-base-content/50 mb-2">Engine check · synthetic 2 km / 40 m</h2>
+          <div className="stats stats-horizontal shadow bg-base-300 w-full">
+            <div className="stat">
+              <div className="stat-title">Board</div>
+              <div className="stat-value text-base">{board.label}</div>
+            </div>
+            <div className="stat">
+              <div className="stat-title">Distance</div>
+              <div className="stat-value">{distKm.toFixed(2)} km</div>
+            </div>
+            <div className="stat">
+              <div className="stat-title">Climb</div>
+              <div className="stat-value">{totalClimb.toFixed(0)} m</div>
+            </div>
+            <div className="stat">
+              <div className="stat-title">Energy</div>
+              <div className="stat-value">{totalWh.toFixed(1)} Wh</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 mt-4">
+            <span className={`badge ${verdictClass} badge-lg`}>{verdict.badge}</span>
+            <span className="text-sm text-base-content/60">{verdict.text}</span>
+          </div>
         </div>
-        <div style={{ marginTop: "var(--s-4)", display: "flex", alignItems: "center", gap: "var(--s-3)" }}>
-          <span className={`g-badge ${verdictClass}`}>{verdict.badge}</span>
-          <span style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)" }}>{verdict.text}</span>
-        </div>
-      </section>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--s-3)" }}>
-        <button className="g-btn g-btn--primary" onClick={() => onNavigate("record")}>
-          Record a ride
-        </button>
-        <button className="g-btn g-btn--ghost" onClick={() => onNavigate("plan")}>
-          Plan a route
-        </button>
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        <button className="btn btn-primary" onClick={() => onNavigate("record")}>Record a ride</button>
+        <button className="btn btn-ghost" onClick={() => onNavigate("plan")}>Plan a route</button>
       </div>
       <LegalFooter />
     </main>
@@ -102,15 +112,21 @@ const TABS: { id: Tab; label: string; testid?: string }[] = [
 
 export function App(): JSX.Element {
   const [tab, setTab] = useState<Tab>("engine");
+  const mainRef = useRef<HTMLDivElement>(null);
+  useGSAP(() => {
+    if (!mainRef.current) return;
+    gsap.fromTo(mainRef.current, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" });
+  }, { scope: mainRef, dependencies: [tab] });
+
   return (
-    <div className="g-app">
-      <div className="g-main">
+    <div className="min-h-screen bg-base-100 text-base-content pb-16 md:pb-0 md:pl-16">
+      <div ref={mainRef} className="pb-4">
         {tab === "engine" && <EngineCheck onNavigate={setTab} />}
         {tab === "plan" && <PlanScreen />}
         {tab === "record" && <RecordScreen />}
         {tab === "rides" && <RidesTab />}
       </div>
-      <nav className="g-tabbar" aria-label="Primary">
+      <nav className="btm-nav md:fixed md:left-0 md:top-0 md:bottom-0 md:w-16 md:flex-col md:border-r md:border-base-300" aria-label="Primary">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -118,7 +134,7 @@ export function App(): JSX.Element {
             className={tab === t.id ? "active" : ""}
             onClick={() => setTab(t.id)}
           >
-            {t.label}
+            <span className="btm-nav-label">{t.label}</span>
           </button>
         ))}
       </nav>

@@ -137,159 +137,116 @@ export function PlanScreen(): JSX.Element {
 
   const verdictClass =
     score?.verdict.badge === "OK"
-      ? "g-badge--ok"
+      ? "badge-success"
       : score?.verdict.badge === "Caution"
-        ? "g-badge--caution"
-        : "g-badge--stop";
+        ? "badge-warning"
+        : "badge-error";
 
   return (
-    <main className="g-container">
-      <h1 style={{ margin: 0, fontSize: "var(--text-2xl)", fontWeight: 700 }}>Plan a route</h1>
-      <p style={{ color: "var(--text-muted)", margin: "var(--s-1) 0 var(--s-4)" }}>
-        Search places, or draw on the canvas — scored by the shared engine.
-      </p>
+    <main className="container mx-auto max-w-2xl p-4">
+      <h1 className="text-2xl font-bold mb-1">Plan a route</h1>
+      <p className="text-base-content/60 mb-4">Search places, or draw on the canvas — scored by the shared engine.</p>
 
-      <section className="g-card" style={{ padding: "var(--s-4)" }}>
-        <div style={{ display: "flex", gap: "var(--s-3)", alignItems: "center", flexWrap: "wrap" }}>
-          <label style={{ display: "flex", alignItems: "center", gap: "var(--s-2)", flex: 1 }}>
-            <span style={{ fontSize: "var(--text-sm)", color: "var(--text-muted)" }}>Mode</span>
-            <select className="g-input" style={{ flex: 1 }} value={mode} onChange={(e) => setMode(e.target.value as RideMode)}>
-              {RIDE_MODES.map((m) => (
-                <option key={m} value={m}>
-                  {RIDE_MODE_LABELS[m]}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button className="g-btn g-btn--ghost" data-testid="plan-draw-toggle" onClick={() => setDraw((d) => !d)}>
-            {draw ? "Hide draw mode" : "Draw a route"}
-          </button>
+      <div className="card bg-base-200 shadow-sm mb-4">
+        <div className="card-body py-3">
+          <div className="flex flex-wrap gap-3 items-center">
+            <label className="flex items-center gap-2 flex-1">
+              <span className="text-sm text-base-content/60">Mode</span>
+              <select className="select select-bordered flex-1" value={mode} onChange={(e) => setMode(e.target.value as RideMode)}>
+                {RIDE_MODES.map((m) => (
+                  <option key={m} value={m}>{RIDE_MODE_LABELS[m]}</option>
+                ))}
+              </select>
+            </label>
+            <button className="btn btn-ghost" data-testid="plan-draw-toggle" onClick={() => setDraw((d) => !d)}>
+              {draw ? "Hide draw mode" : "Draw a route"}
+            </button>
+          </div>
         </div>
-      </section>
+      </div>
 
       {!draw && (
-        <section className="g-card">
-          <h2>Search route</h2>
-          <div style={{ display: "flex", gap: "var(--s-2)", marginBottom: "var(--s-3)" }}>
-            <input
-              className="g-input"
-              data-testid="plan-from"
-              aria-label="Start place"
-              value={from}
-              onChange={(e) => setFrom(e.target.value)}
-              placeholder="Start, e.g. Sea Point"
-            />
-            <button className="g-btn g-btn--primary" data-testid="plan-search-from" onClick={() => void search(from, "from")}>
-              Search
+        <div className="card bg-base-200 shadow-sm mb-4">
+          <div className="card-body">
+            <h2 className="card-title">Search route</h2>
+            <div className="flex gap-2 mb-3">
+              <input className="input input-bordered flex-1" data-testid="plan-from" aria-label="Start place" value={from} onChange={(e) => setFrom(e.target.value)} placeholder="Start, e.g. Sea Point" />
+              <button className="btn btn-primary" data-testid="plan-search-from" onClick={() => void search(from, "from")}>Search</button>
+            </div>
+            {fromHits.length > 0 && (
+              <ul className="menu bg-base-300 rounded-box mb-3">
+                {fromHits.map((h, i) => (
+                  <li key={`${h.lat},${h.lon}`}>
+                    <button data-testid={`plan-from-result-${i}`} onClick={() => { setFromSel(h); setFromHits([]); }}>{h.displayName}</button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="flex gap-2 mb-3">
+              <input className="input input-bordered flex-1" data-testid="plan-to" aria-label="Destination place" value={to} onChange={(e) => setTo(e.target.value)} placeholder="Destination, e.g. Camps Bay" />
+              <button className="btn btn-primary" data-testid="plan-search-to" onClick={() => void search(to, "to")}>Search</button>
+            </div>
+            {toHits.length > 0 && (
+              <ul className="menu bg-base-300 rounded-box mb-3">
+                {toHits.map((h, i) => (
+                  <li key={`${h.lat},${h.lon}`}>
+                    <button data-testid={`plan-to-result-${i}`} onClick={() => { setToSel(h); setToHits([]); }}>{h.displayName}</button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p data-testid="plan-waypoints" className="text-sm text-base-content/60 mb-3">
+              {fromSel ? `From: ${fromSel.displayName}` : "From: —"} · {toSel ? `To: ${toSel.displayName}` : "To: —"}
+            </p>
+            <button className="btn btn-primary w-full" data-testid="plan-plan-button" onClick={() => void plan()} disabled={phase === "working"}>
+              {phase === "working" ? "Planning…" : "Plan route"}
             </button>
           </div>
-          {fromHits.length > 0 && (
-            <ul style={{ listStyle: "none", padding: 0, margin: "0 0 var(--s-3)" }}>
-              {fromHits.map((h, i) => (
-                <li key={`${h.lat},${h.lon}`} style={{ marginBottom: "var(--s-1)" }}>
-                  <button
-                    className="g-btn g-btn--ghost"
-                    style={{ width: "100%", justifyContent: "flex-start" }}
-                    data-testid={`plan-from-result-${i}`}
-                    onClick={() => {
-                      setFromSel(h);
-                      setFromHits([]);
-                    }}
-                  >
-                    {h.displayName}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <div style={{ display: "flex", gap: "var(--s-2)", marginBottom: "var(--s-3)" }}>
-            <input
-              className="g-input"
-              data-testid="plan-to"
-              aria-label="Destination place"
-              value={to}
-              onChange={(e) => setTo(e.target.value)}
-              placeholder="Destination, e.g. Camps Bay"
-            />
-            <button className="g-btn g-btn--primary" data-testid="plan-search-to" onClick={() => void search(to, "to")}>
-              Search
-            </button>
-          </div>
-          {toHits.length > 0 && (
-            <ul style={{ listStyle: "none", padding: 0, margin: "0 0 var(--s-3)" }}>
-              {toHits.map((h, i) => (
-                <li key={`${h.lat},${h.lon}`} style={{ marginBottom: "var(--s-1)" }}>
-                  <button
-                    className="g-btn g-btn--ghost"
-                    style={{ width: "100%", justifyContent: "flex-start" }}
-                    data-testid={`plan-to-result-${i}`}
-                    onClick={() => {
-                      setToSel(h);
-                      setToHits([]);
-                    }}
-                  >
-                    {h.displayName}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <p data-testid="plan-waypoints" style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)", margin: "0 0 var(--s-3)" }}>
-            {fromSel ? `From: ${fromSel.displayName}` : "From: —"} ·{" "}
-            {toSel ? `To: ${toSel.displayName}` : "To: —"}
-          </p>
-          <button
-            className="g-btn g-btn--primary"
-            style={{ width: "100%" }}
-            data-testid="plan-plan-button"
-            onClick={() => void plan()}
-            disabled={phase === "working"}
-          >
-            {phase === "working" ? "Planning…" : "Plan route"}
-          </button>
-        </section>
+        </div>
       )}
 
       {draw && (
-        <section className="g-card">
-          <h2>Draw a route</h2>
-          <p style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)" }}>Click the canvas to add waypoints in order.</p>
-          <svg
-            data-testid="plan-draw-canvas"
-            viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
-            width={CANVAS_W}
-            height={CANVAS_H}
-            style={{ border: "1px solid var(--border)", borderRadius: "var(--r-md)", cursor: "crosshair", maxWidth: "100%", background: "var(--bg-elev-2)" }}
-            onClick={onCanvasClick}
-          >
-            {polyline && <polyline points={polyline} fill="none" stroke="var(--accent)" strokeWidth={3} />}
-            {drawn.map((p, i) => {
-              const [x, y] = toXY(p);
-              return <circle key={i} cx={x} cy={y} r={5} fill={i === 0 ? "var(--grade-flat)" : "var(--accent)"} />;
-            })}
-          </svg>
-          <p data-testid="plan-draw-count" style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)", margin: "var(--s-2) 0" }}>
-            {drawn.length} waypoint{drawn.length === 1 ? "" : "s"}
-          </p>
-          {drawFull && <p style={{ color: "var(--warn)", fontSize: "var(--text-sm)" }}>Waypoint limit reached (25) — remove one to keep drawing.</p>}
-          <div style={{ display: "flex", gap: "var(--s-2)" }}>
-            <button className="g-btn g-btn--primary" data-testid="plan-draw-score" onClick={() => void scoreDrawn()} disabled={phase === "working"}>
-              {phase === "working" ? "Scoring…" : "Score drawn route"}
-            </button>
-            <button className="g-btn g-btn--ghost" data-testid="plan-draw-clear" onClick={() => { setDrawn(clearWaypoints()); setDrawFull(false); }}>
-              Clear
-            </button>
-            {drawn.length > 0 && (
-              <button className="g-btn g-btn--ghost" data-testid="plan-draw-undo" onClick={() => setDrawn((d) => removeWaypoint(d, d.length - 1))}>
-                Undo
+        <div className="card bg-base-200 shadow-sm mb-4">
+          <div className="card-body">
+            <h2 className="card-title">Draw a route</h2>
+            <p className="text-sm text-base-content/60">Click the canvas to add waypoints in order.</p>
+            <svg
+              data-testid="plan-draw-canvas"
+              viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
+              width={CANVAS_W}
+              height={CANVAS_H}
+              className="border border-base-300 rounded-lg cursor-crosshair max-w-full bg-base-300"
+              onClick={onCanvasClick}
+            >
+              {polyline && <polyline points={polyline} fill="none" stroke="oklch(var(--p))" strokeWidth={3} />}
+              {drawn.map((p, i) => {
+                const [x, y] = toXY(p);
+                return <circle key={i} cx={x} cy={y} r={5} fill={i === 0 ? "oklch(var(--su))" : "oklch(var(--p))"} />;
+              })}
+            </svg>
+            <p data-testid="plan-draw-count" className="text-sm text-base-content/60 my-2">
+              {drawn.length} waypoint{drawn.length === 1 ? "" : "s"}
+            </p>
+            {drawFull && <p className="text-sm text-warning">Waypoint limit reached (25) — remove one to keep drawing.</p>}
+            <div className="flex gap-2">
+              <button className="btn btn-primary" data-testid="plan-draw-score" onClick={() => void scoreDrawn()} disabled={phase === "working"}>
+                {phase === "working" ? "Scoring…" : "Score drawn route"}
               </button>
-            )}
+              <button className="btn btn-ghost" data-testid="plan-draw-clear" onClick={() => { setDrawn(clearWaypoints()); setDrawFull(false); }}>
+                Clear
+              </button>
+              {drawn.length > 0 && (
+                <button className="btn btn-ghost" data-testid="plan-draw-undo" onClick={() => setDrawn((d) => removeWaypoint(d, d.length - 1))}>
+                  Undo
+                </button>
+              )}
+            </div>
           </div>
-        </section>
+        </div>
       )}
 
       {error && (
-        <div role="alert" data-testid="plan-error" className="g-banner g-banner--error">
+        <div role="alert" data-testid="plan-error" className="alert alert-error mb-4">
           <span data-testid={error.kind === "provider" ? "plan-provider-error" : "plan-input-error"}>
             {error.text}
           </span>
@@ -297,21 +254,32 @@ export function PlanScreen(): JSX.Element {
       )}
 
       {score && (
-        <section data-testid="plan-score" className="g-card" style={{ marginTop: "var(--s-4)" }}>
-          <h2>Score</h2>
-          <div className="g-stat-grid">
-            <div className="g-stat"><dt>Distance</dt><dd data-testid="plan-distance">{fmt(score.distanceM / 1000, 2)} km</dd></div>
-            <div className="g-stat"><dt>Climb</dt><dd data-testid="plan-climb">{fmt(score.climbM, 0)} m</dd></div>
-            <div className="g-stat"><dt>Energy</dt><dd data-testid="plan-energy">{fmt(score.totalWh, 1)} Wh</dd></div>
-            <div className="g-stat">
-              <dt>Verdict</dt>
-              <dd data-testid="plan-verdict">
-                <span className={`g-badge ${verdictClass}`}>{score.verdict.badge}</span>
-                <span style={{ marginLeft: "var(--s-2)", fontSize: "var(--text-sm)", color: "var(--text-muted)" }}> — {score.verdict.text}</span>
-              </dd>
+        <div data-testid="plan-score" className="card bg-base-200 shadow-sm mb-4">
+          <div className="card-body">
+            <h2 className="card-title">Score</h2>
+            <div className="stats stats-vertical sm:stats-horizontal shadow bg-base-300 w-full">
+              <div className="stat">
+                <div className="stat-title">Distance</div>
+                <div className="stat-value font-mono-nums" data-testid="plan-distance">{fmt(score.distanceM / 1000, 2)} km</div>
+              </div>
+              <div className="stat">
+                <div className="stat-title">Climb</div>
+                <div className="stat-value font-mono-nums" data-testid="plan-climb">{fmt(score.climbM, 0)} m</div>
+              </div>
+              <div className="stat">
+                <div className="stat-title">Energy</div>
+                <div className="stat-value font-mono-nums" data-testid="plan-energy">{fmt(score.totalWh, 1)} Wh</div>
+              </div>
+              <div className="stat">
+                <div className="stat-title">Verdict</div>
+                <div className="stat-value" data-testid="plan-verdict">
+                  <span className={`badge ${verdictClass} badge-lg`}>{score.verdict.badge}</span>
+                  <span className="ml-2 text-sm text-base-content/60"> — {score.verdict.text}</span>
+                </div>
+              </div>
             </div>
           </div>
-        </section>
+        </div>
       )}
 
       <LegalFooter />

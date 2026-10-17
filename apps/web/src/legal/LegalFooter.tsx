@@ -40,20 +40,12 @@ export function LegalFooter({ defaultOpen = false }: LegalFooterProps): JSX.Elem
   }, [toggle, open]);
 
   return (
-    <footer
-      id={LEGAL_STORAGE_KEY}
-      className="g-legal"
-    >
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={`${LEGAL_STORAGE_KEY}-body`}
-        onClick={onToggle}
-      >
+    <footer id={LEGAL_STORAGE_KEY} className="border-t border-base-300 mt-6 pt-3 text-xs text-base-content/50">
+      <button type="button" className="btn btn-xs btn-ghost" aria-expanded={open} aria-controls={`${LEGAL_STORAGE_KEY}-body`} onClick={onToggle}>
         {open ? "Hide legal note" : "Legal note hidden — Show"}
       </button>
-      <div id={`${LEGAL_STORAGE_KEY}-body`} hidden={!open} style={{ marginTop: "var(--s-2)" }}>
-        <p style={{ margin: 0 }}>
+      <div id={`${LEGAL_STORAGE_KEY}-body`} hidden={!open} className="mt-2">
+        <p className="m-0 leading-relaxed">
           <strong>Legal note.</strong>{" "}
           Electric skateboards cannot legally be ridden on public roads or pavements in South
           Africa — no registration category exists for a motorised skateboard under the National
