@@ -26,23 +26,31 @@ export function haversine(a: LatLon, b: LatLon): number {
  * remainder point at the end of the line.
  */
 export function resample(coords: LatLon[], step: number): LatLon[] {
+  if (coords.length < 2) return coords.slice();
   const out: LatLon[] = [coords[0]!];
-  let carry = 0;
+  // Distance travelled since the last emitted point, carried across vertices.
+  let sinceLast = 0;
   for (let i = 1; i < coords.length; i++) {
     const a = coords[i - 1]!;
     const b = coords[i]!;
     const segLen = haversine(a, b);
-    let pos = carry;
-    while (pos + step <= segLen) {
-      pos += step;
-      const t = pos / segLen;
+    let along = 0; // metres of this segment already consumed
+    // Emit while a full step still fits between the last emitted point and the
+    // end of this segment. This is what lets a run of short segments accumulate
+    // to a step instead of silently swallowing the remainder.
+    while (sinceLast + (segLen - along) >= step) {
+      along += step - sinceLast;
+      const t = along / segLen;
       out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+      sinceLast = 0;
     }
-    carry = segLen - pos;
+    sinceLast += segLen - along;
   }
   const last = coords[coords.length - 1]!;
   const lastOut = out[out.length - 1]!;
-  if (haversine(lastOut, last) > 1) out.push(last);
+  // Always keep the exact end of the line: downstream consumers depend on the
+  // endpoints (§14.3), and the final remainder is < step regardless.
+  if (haversine(lastOut, last) > 1e-6) out.push(last);
   return out;
 }
 

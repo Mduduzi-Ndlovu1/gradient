@@ -102,6 +102,46 @@ describe("resample gaps are exactly step except the final remainder", () => {
     const lastGap = haversine(pts[pts.length - 2]!, pts[pts.length - 1]!);
     expect(lastGap).toBeLessThanOrEqual(50);
   });
+
+  // Regression: the original carry logic seeded the per-segment position with
+  // the leftover distance and then compared it against the segment length
+  // alone, so a run of segments shorter than `step` consumed the remainder
+  // without ever emitting. 190 m of 10 m fixes at a 20 m step collapsed to two
+  // points 190 m apart. Inputs here are deliberately many SHORT segments, which
+  // is the shape real 1 Hz GPS produces and the shape the old test never used.
+  const M_PER_DEG = (2 * Math.PI * 6_371_000) / 360;
+  const eastLine = (n: number, everyM: number): LatLon[] =>
+    Array.from({ length: n }, (_, i) => [0, (i * everyM) / M_PER_DEG] as LatLon);
+
+  it("accumulates many short segments into full steps (20 m step, 10 m fixes)", () => {
+    const pts = resample(eastLine(20, 10), 20);
+    // 190 m of input → a point at 20, 40, … 180, plus the final end point.
+    expect(pts.length).toBe(11);
+    for (let i = 1; i < pts.length - 1; i++) {
+      expect(haversine(pts[i - 1]!, pts[i]!)).toBeCloseTo(20, 0);
+    }
+    expect(haversine(pts[pts.length - 2]!, pts[pts.length - 1]!)).toBeCloseTo(10, 0);
+  });
+
+  it("densifies a long leg so no gap exceeds the step", () => {
+    const line: LatLon[] = [
+      [0, 0],
+      [0, 80 / M_PER_DEG], // a single 80 m leg
+    ];
+    const pts = resample(line, 20);
+    expect(pts.length).toBe(5); // 20/40/60/80 …
+    for (let i = 1; i < pts.length; i++) {
+      expect(haversine(pts[i - 1]!, pts[i]!)).toBeLessThanOrEqual(20.1);
+    }
+  });
+
+  it("mixes short and long segments without leaving a hole", () => {
+    const line: LatLon[] = [...eastLine(10, 10), [0, (10 * 10 + 80) / M_PER_DEG] as LatLon];
+    const pts = resample(line, 20);
+    for (let i = 1; i < pts.length; i++) {
+      expect(haversine(pts[i - 1]!, pts[i]!)).toBeLessThanOrEqual(20.1);
+    }
+  });
 });
 
 describe("smooth3 suppresses single-sample noise", () => {
