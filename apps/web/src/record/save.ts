@@ -6,9 +6,11 @@
  * Rules inherited from the WO-P1-C2 hand-off:
  *   - `started_at`/`finished_at` are real timestamps taken from the first and
  *     last accepted fix (the server derives speed from them).
- *   - `track` is thinned to the stored-spacing target (TRACK_DOWNSAMPLE_M,
- *     inside the ~10–25 m target) via the engine `resample`, so no adjacent
- *     gap exceeds 20 m even when the fix stream is irregular.
+ *   - `track` is resampled to the stored-spacing target (TRACK_DOWNSAMPLE_M,
+ *     inside the ~10–25 m target) via the engine `resample`: every adjacent
+ *     gap is the 20 m step to within the 7-dp quantisation (~5 mm), even when
+ *     the fix stream is irregular. (Bounded, not "≤ 20 m" exactly — see
+ *     docs/P1-SIGNOFF.md, wave-3c re-verification.)
  *   - `raw_track` keeps the full 1 Hz fidelity as [lat, lon, tSeconds] tuples.
  *   - No client-supplied metric fields: the server recomputes everything
  *     (§11.4), and omitting them is the simplest correct usage.
