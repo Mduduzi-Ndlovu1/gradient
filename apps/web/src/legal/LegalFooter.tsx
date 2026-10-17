@@ -10,12 +10,18 @@
  *
  * Collapsed by default; the toggle keeps the text one tap away at all times
  * (SPEC: "the text itself must stay one tap away at all times").
+ *
+ * P5: the show/hide choice is persisted (see ./persistence.ts) under the
+ * prototype's key `gradient-legal-v1`, so a collapsed footer stays collapsed
+ * and an expanded one stays expanded across reloads and remounts. A saved
+ * choice outranks `defaultOpen`; `defaultOpen` remains the seam/tests-only
+ * fallback for a first visit with nothing stored.
  */
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { JSX } from "react";
+import { LEGAL_STORAGE_KEY, browserStorage, createLegalToggle } from "./persistence.js";
 
-/** localStorage key the prototype used to persist dismissal (`gradient-legal-v1`). */
-export const LEGAL_STORAGE_KEY = "gradient-legal-v1";
+export { LEGAL_STORAGE_KEY };
 
 export interface LegalFooterProps {
   /** Test seam: start expanded. Defaults to collapsed per the v1 deliverable. */
@@ -23,7 +29,15 @@ export interface LegalFooterProps {
 }
 
 export function LegalFooter({ defaultOpen = false }: LegalFooterProps): JSX.Element {
-  const [open, setOpen] = useState(defaultOpen);
+  // One storage handle + one controller per mounted footer; the lazy useState
+  // initialiser is the mount-time restore (no collapsed-then-expanded flash).
+  const storage = useMemo(() => browserStorage(), []);
+  const toggle = useMemo(() => createLegalToggle(storage), [storage]);
+  const [open, setOpen] = useState<boolean>(() => toggle.initialOpen(defaultOpen));
+
+  const onToggle = useCallback(() => {
+    setOpen(toggle.toggle(open));
+  }, [toggle, open]);
 
   return (
     <footer
@@ -40,7 +54,7 @@ export function LegalFooter({ defaultOpen = false }: LegalFooterProps): JSX.Elem
         type="button"
         aria-expanded={open}
         aria-controls={`${LEGAL_STORAGE_KEY}-body`}
-        onClick={() => setOpen((v) => !v)}
+        onClick={onToggle}
         style={{
           border: "1px solid #ddd",
           borderRadius: 4,
