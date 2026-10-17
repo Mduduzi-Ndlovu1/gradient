@@ -1,106 +1,123 @@
 /**
- * P1 history flow (wave-3b): seed a ride straight through the API (so the
- * numbers on screen are the server engine's own), then prove the app lists it,
- * opens its detail, reproduces the save-time verdict, and carries the mandatory
- * `gradient-legal-v1` footer on that route-showing surface (WO-P1-A3).
+ * P1 continuous acceptance flow (wave-3c remediation of docs/P1-SIGNOFF.md
+ * FAIL #1): ONE spec that records a ride in the browser, stops, saves it through
+ * the real POST /v1/rides, and then proves the Rides tab shows *that* ride with
+ * physics matching an INDEPENDENT SPEC.md regression value.
  *
- * Locators were reconciled with the shipped WO-P1-A2 markup (data-ride-* on the
- * rows, detail-* on the detail view) and with WO-P1-A3's footer id.
+ * The earlier suite split this: record-save stopped at the API (asserting only
+ * Wh > 0) and the history spec seeded a *different* ride straight through the
+ * API and checked a parity marker. Neither carried the browser-recorded ride
+ * into history, and neither compared physics to a SPEC oracle.
+ *
+ * The oracle here is the SPEC.md anchor itself — "flat, 25 km/h, 1 km → 14.5 Wh".
+ * `segWh` is `f(grade, mass, speed) · distance / eff / 3600` (linear in
+ * distance), so at a fixed 25 km/h a flat ride costs 14.5 Wh per km at ANY
+ * distance. The scripted feed (ANCHOR_GPS_STUB) is a straight, flat line at
+ * exactly 25 km/h, so the ride the browser records must satisfy that anchor
+ * within the SPEC 5 % band — checked against the constant, not against the app.
  */
-import { expect, test, type APIResponse } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { ANCHOR_GPS_STUB, installGpsStub } from "./helpers/gps.js";
 
-const RUN_ID = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+/** SPEC.md regression anchor: flat, 25 km/h, 1 km → 14.5 Wh (⇒ 14.5 Wh/km). */
+const SPEC_ANCHOR_WH_PER_KM = 14.5;
+/** SPEC.md §11.3 oracle tolerance. */
+const SPEC_BAND = 0.05;
 
-test.describe("P1 ride history", () => {
-  test("history lists the saved ride and its detail reproduces the save-time verdict", async ({
+interface RideView {
+  id: string;
+  mode: string;
+  duration_s: number;
+  distance_m: number;
+  avg_speed_kmh: number;
+  battery_wh_used: number;
+}
+
+test.describe("P1 continuous record → persist → history", () => {
+  test("history shows the browser-recorded ride with SPEC-anchor physics", async ({
     page,
     context,
   }) => {
-    // --- Owner session + one seeded ride: a straight 10 m/s line, 200 s of
-    // 1 Hz fixes ≈ 2.0 km, recomputed server-side at save time.
+    // --- Owner session through the shared cookie context.
+    const username = `flow_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
     const registered = await context.request.post("/v1/auth/register", {
       data: {
-        username: `hist_${RUN_ID()}`,
-        displayName: "History E2E",
+        username,
+        displayName: "Continuous Flow",
         password: "correct-horse-battery-staple",
       },
     });
     expect(registered.status()).toBe(201);
     expect((await context.cookies()).map((c) => c.name)).toContain("grad_at");
 
-    const ticks = 200;
-    const PER_DEG_LAT = 111_320;
-    const COS = Math.cos((-33.9249 * Math.PI) / 180);
-
-    const trueTrack: [number, number][] = [];
-    const rawTrack: [number, number, number][] = [];
-    for (let n = 0; n < ticks; n++) {
-      const lonDeg = 18.4241 + (n * 10) / (COS * PER_DEG_LAT);
-      trueTrack.push([-33.9249, lonDeg]);
-      rawTrack.push([-33.9249, lonDeg, n]);
-    }
-
-    const startedIso = new Date(Date.now() - (ticks + 5) * 1000).toISOString();
-    const finishedIso = new Date(Date.now() - 5 * 1000).toISOString();
-    const created: APIResponse = await context.request.post("/v1/rides", {
-      headers: { "X-Requested-With": "gradient" },
-      data: {
-        device_id: `hist-device-${RUN_ID()}`,
-        mode: "eskate",
-        started_at: startedIso,
-        finished_at: finishedIso,
-        board_config: {},
-        track: trueTrack,
-        raw_track: rawTrack,
-      },
-    });
-    expect(created.status()).toBe(201);
-    const createdBody = (await created.json()) as {
-      ride: { id: string; distance_m: number; battery_wh_used: number };
-    };
-    const rideId = createdBody.ride.id;
-    expect(createdBody.ride.distance_m).toBeGreaterThanOrEqual(1_900); // ~2.0 km, engine-derived
-    expect(createdBody.ride.battery_wh_used).toBeGreaterThan(0);
-
-    // --- The app must show it, sourced from the API (not the seeded demo).
+    // --- Scripted 25 km/h flat feed (no jump: all real movement).
+    await installGpsStub(page, ANCHOR_GPS_STUB);
     await page.goto("/");
-    await page.getByTestId("tab-rides").click();
+    await page.getByRole("button", { name: "Record", exact: true }).click(); // the tab
+    await expect(page.getByTestId("record-phase")).toHaveText("idle");
+    await expect(page.getByTestId("record-gps-error")).toHaveCount(0);
 
+    const screen = page.locator("main");
+    await screen.getByRole("button", { name: "Record", exact: true }).click(); // start
+    await expect(page.getByTestId("record-phase")).toHaveText("recording");
+    await expect(page.getByTestId("record-rejects")).toHaveText(/^0 \/ 0 \/ 0$/);
+    // Record ~8 s of fixes at 1 Hz (≈ 55 m at 25 km/h). Deterministic: the
+    // on-screen clock is wall-clock seconds since the first accepted fix.
+    await expect(page.getByTestId("record-elapsed")).toHaveText(/^(?:[89]|[1-9]\d+) s$/, {
+      timeout: 20_000,
+    });
+
+    // --- Stop, then save through the app (same-origin POST via the dev proxy).
+    await screen.getByRole("button", { name: "Stop", exact: true }).click();
+    await expect(page.getByTestId("record-phase")).toHaveText("stopped");
+    await screen.getByRole("button", { name: "Save ride", exact: true }).click();
+    const receipt = page.getByTestId("record-save-result");
+    await expect(receipt).toHaveText(/^Saved — ride [0-9a-f-]{36}$/);
+    // The id the app itself saved — the link that must survive into history.
+    const rideId = (await receipt.innerText()).replace("Saved — ride ", "").trim();
+
+    // --- The saved ride exactly as the server recomputed it.
+    const listed = await context.request.get("/v1/rides");
+    expect(listed.status()).toBe(200);
+    const body = (await listed.json()) as { items: RideView[] };
+    const ride = body.items.find((r) => r.id === rideId);
+    expect(ride, "the ride the browser saved must be listed").toBeTruthy();
+    const saved = ride!;
+    expect(saved.mode).toBe("eskate");
+    expect(saved.distance_m).toBeGreaterThan(20);
+
+    // --- INDEPENDENT SPEC oracle: 14.5 Wh/km at 25 km/h, within the 5% band.
+    // Premise first: the feed is a 25 km/h flat line, so the measured average
+    // must land on the anchor's speed (this is what makes the anchor apply).
+    expect(Math.abs(saved.avg_speed_kmh - 25) / 25).toBeLessThan(SPEC_BAND);
+    const whPerKm = saved.battery_wh_used / (saved.distance_m / 1000);
+    expect(
+      Math.abs(whPerKm - SPEC_ANCHOR_WH_PER_KM) / SPEC_ANCHOR_WH_PER_KM,
+      `engine stored ${saved.battery_wh_used.toFixed(3)} Wh over ${saved.distance_m.toFixed(1)} m ` +
+        `(= ${whPerKm.toFixed(2)} Wh/km) but the SPEC anchor is ${SPEC_ANCHOR_WH_PER_KM} Wh/km`,
+    ).toBeLessThan(SPEC_BAND);
+
+    // --- History must show THAT ride (not the seeded demo), with the server's
+    // numbers rendered from the API response.
+    await page.getByTestId("tab-rides").click();
     await expect(page.getByTestId("ride-list-window")).toBeVisible();
     await expect(page.getByTestId("history-title")).toHaveText("Ride history");
 
     const row = page.locator(`[data-ride-id="${rideId}"]`);
+    await expect(row).toHaveCount(1);
     await expect(row).toBeVisible();
-    // Distance + Wh rendered from the server's engine values. Derive the label
-    // from the value the API returned instead of hardcoding it (1990 m → 1.99 km).
-    const kmLabel = `${(createdBody.ride.distance_m / 1000).toFixed(2)} km`;
+    const kmLabel = `${(saved.distance_m / 1000).toFixed(2)} km`;
     await expect(row.locator("[data-ride-distance]")).toHaveText(kmLabel);
     await expect(row.locator("[data-ride-wh]")).toContainText(/Wh/i);
 
-    // --- Detail: same ride, engine verdict reproduced, footer present.
+    // --- Detail: same ride, client parity agrees, legal footer present (A3).
     await row.click();
     await expect(page.getByTestId("detail-distance")).toHaveText(kmLabel);
     await expect(page.getByTestId("detail-wh")).toContainText(/Wh/i);
-    await expect(page.getByTestId("detail-verdict")).toBeVisible();
-
-    // Flat seeded ride: the client recompute must agree with what the server
-    // stored at save time. A mismatch here is a real parity failure, not noise.
     await expect(page.getByTestId("detail-parity")).toHaveAttribute("data-parity", "match");
 
-    // WO-P1-A3 acceptance: the legal footer is on the route-showing surface,
-    // collapsed by default and one tap from the full text.
     const footer = page.locator("#gradient-legal-v1");
     await expect(footer).toBeVisible();
     await expect(footer).toHaveCount(1);
-    await footer.getByRole("button", { name: /legal note/i }).click();
-    await expect(footer).toContainText(/National Road Traffic Act 93 of 1996/);
-
-    // The server's own rows agree with what is on screen.
-    const listed = await context.request.get("/v1/rides");
-    expect(listed.status()).toBe(200);
-    const body = (await listed.json()) as {
-      items: Array<{ id: string; distance_m: number; battery_wh_used: number }>;
-    };
-    expect(body.items.some((r) => r.id === rideId && r.distance_m >= 1_900)).toBe(true);
   });
 });

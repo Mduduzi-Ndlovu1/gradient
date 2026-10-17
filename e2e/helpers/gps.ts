@@ -45,6 +45,25 @@ export const RECORD_GPS_STUB: GpsStubOptions = {
 };
 
 /**
+ * A clean anchor feed for the continuous P1 flow (wave-3c): a straight, flat,
+ * due-east line at exactly 25 km/h with NO jump fix — the shape the SPEC.md
+ * regression anchor "flat, 25 km/h, 1 km → 14.5 Wh" assumes. Because segWh is
+ * linear in distance at fixed grade/speed, the anchor is a distance-independent
+ * oracle: 14.5 Wh per km at 25 km/h. `jumpFixIndex: 0` can never equal a
+ * 1-based tick, so every fix is accepted and nothing is counted as a jump.
+ */
+export const ANCHOR_GPS_STUB: GpsStubOptions = {
+  originLat: -33.9249,
+  originLon: 18.4241,
+  speedMps: 25 / 3.6, // 25 km/h
+  headingDeg: 90, // due east
+  intervalMs: 1000,
+  accuracyM: 5,
+  jumpFixIndex: 0, // never fires
+  jumpMeters: 0,
+};
+
+/**
  * Ground-truth numbers implied by the stub, used for assertions:
  * the accepted path length equals speed * duration (the jump tick costs one
  * second of acceptance but the legs straddling it add up to the same 10 m/s),
