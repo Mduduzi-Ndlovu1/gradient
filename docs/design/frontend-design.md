@@ -2,6 +2,8 @@
 
 **Status:** design contract for the React PWA (`apps/web`). Companion to `PRODUCT.md` (product), `SPEC.md` (physics/legal), `PLAN.md` (architecture). All screens below are already functionally implemented and Playwright-verified; this document upgrades them to a Strava-class experience without changing their testids or behavior.
 
+**Implementation stack (chosen):** Tailwind CSS v4 + DaisyUI (component classes, dark theme default) + GSAP with `@gsap/react` `useGSAP` for animations. No custom CSS token system — DaisyUI's theme variables are the tokens. No `useEffect` for animation; GSAP handles its own cleanup via `useGSAP`.
+
 **Non-negotiables carried from PRODUCT.md / SPEC.md / G-R02:**
 - Legal footer `#gradient-legal-v1` is present and one tap away on every route-showing surface. Collapsed by default, persisted.
 - Never present public-road/pavement riding as permissible. Private-property framing only.
