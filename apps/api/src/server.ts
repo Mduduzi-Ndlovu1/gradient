@@ -12,6 +12,9 @@ import { envelope } from "./http/errors.js";
 import { authRoutes } from "./modules/auth/routes.js";
 import { PgAuthStore } from "./modules/auth/store.js";
 import type { AuthStore } from "./modules/auth/store.js";
+import { geoRoutes } from "./modules/geo/routes.js";
+import type { GeoProvider } from "./modules/geo/providers.js";
+import { providerFromEnv } from "./modules/geo/providers.js";
 import { PgRideStore } from "./modules/rides/store.js";
 import type { RideStore } from "./modules/rides/store.js";
 import { ridesRoutes } from "./routes/rides.js";
@@ -23,6 +26,7 @@ const CSRF_EXEMPT = new Set(["/v1/auth/register", "/v1/auth/login"]);
 export interface ServerOptions {
   authStore?: AuthStore;
   rideStore?: RideStore;
+  geoProvider?: GeoProvider;
   jwtSecret?: string;
   /** Relative tolerance for client-reported engine outputs (default 5%). */
   engineTolerance?: number;
@@ -84,6 +88,11 @@ export function buildServer(opts?: ServerOptions): FastifyInstance {
 
   const store = opts?.authStore ?? new PgAuthStore();
   void app.register(authRoutes, { store, jwtSecret, isProd });
+
+  // Geo proxy (P2): session-guarded, server-side keys, per-route budgets.
+  // The stub keeps dev/E2E hermetic; GEO_PROVIDER=http selects the live
+  // pass-through, and P3 replaces the provider with the self-hosted stack.
+  void app.register(geoRoutes, { jwtSecret, provider: opts?.geoProvider ?? providerFromEnv() });
 
   // Rides (PLAN.md §9.3): ownership checks + server-side engine recomputation.
   // A missing tolerance means 5% — the SPEC oracle's own band (§11.3).
