@@ -32,17 +32,17 @@ const MAX_MAP_POINTS = 1500;
  * not grade (the P1 energy basis is flat, so grade colouring would be a lie).
  */
 function speedColor(kmh: number): string {
-  if (kmh < 10) return "#6b8f4e";
-  if (kmh < 20) return "#8fae7a";
-  if (kmh < 30) return "#c98a2c";
-  if (kmh < 45) return "#b5502e";
-  return "#4a1420";
+  if (kmh < 10) return "var(--grade-flat)";
+  if (kmh < 20) return "var(--grade-flat)";
+  if (kmh < 30) return "var(--grade-moderate)";
+  if (kmh < 45) return "var(--grade-steep)";
+  return "var(--grade-extreme)";
 }
 
 const LEVEL_COLOR: Record<string, string> = {
-  stop: "#8e1b28",
-  caution: "#8a5a10",
-  ok: "#3f6b25",
+  stop: "var(--stop)",
+  caution: "var(--warn)",
+  ok: "var(--ok)",
 };
 
 interface Projection {
@@ -163,17 +163,17 @@ export function MapReplay({ ride }: MapReplayProps): JSX.Element {
   }
 
   return (
-    <section data-testid="map-replay" style={{ border: "1px solid #ccc", borderRadius: 8, padding: 12 }}>
+    <section data-testid="map-replay" style={{ border: "1px solid var(--border)", borderRadius: 8, padding: 12 }}>
       <h2 style={{ margin: "0 0 8px", fontSize: 16 }}>Map replay</h2>
       <svg
         viewBox={`0 0 ${MAP_W} ${MAP_H}`}
         width="100%"
         role="img"
         aria-label="Ride map replay, coloured by measured speed"
-        style={{ background: "#f4f6f2", border: "1px solid #e0e0e0", borderRadius: 6, display: "block" }}
+        style={{ background: "var(--bg-elev-2)", border: "1px solid var(--border)", borderRadius: 6, display: "block" }}
       >
         {segments}
-        <circle cx={start.x} cy={start.y} r={5} fill="#2b6cb0" />
+        <circle cx={start.x} cy={start.y} r={5} fill="var(--accent)" />
         <circle data-testid="map-playhead" cx={here.x} cy={here.y} r={6} fill="#111" stroke="#fff" strokeWidth={2} />
       </svg>
       <div style={{ display: "flex", gap: 16, alignItems: "center", marginTop: 8, fontSize: 14 }}>
@@ -186,11 +186,11 @@ export function MapReplay({ ride }: MapReplayProps): JSX.Element {
         <span data-testid="map-playhead-speed">
           {(speeds[Math.min(idx, speeds.length - 1)] ?? 0).toFixed(1)} km/h
         </span>
-        <span style={{ color: "#666" }}>
+        <span style={{ color: "var(--text-muted)" }}>
           {thinned ? `replay thinned for display (${points.length} pts)` : `${points.length} pts`}
         </span>
       </div>
-      <div style={{ display: "flex", gap: 12, marginTop: 6, fontSize: 12, color: "#555" }}>
+      <div style={{ display: "flex", gap: 12, marginTop: 6, fontSize: 12, color: "var(--text-muted)" }}>
         <span>
           <svg width="10" height="10" style={{ background: speedColor(5) }} /> &lt;10
         </span>
@@ -227,9 +227,9 @@ export function ElevationProfile({ ride }: ElevationProfileProps): JSX.Element {
 
   if (!terrain || !dists) {
     return (
-      <section data-testid="elevation-none" style={{ border: "1px solid #ccc", borderRadius: 8, padding: 12 }}>
+      <section data-testid="elevation-none" style={{ border: "1px solid var(--border)", borderRadius: 8, padding: 12 }}>
         <h2 style={{ margin: "0 0 8px", fontSize: 16 }}>Elevation profile</h2>
-        <p style={{ margin: 0, color: "#666", fontSize: 14 }}>
+        <p style={{ margin: 0, color: "var(--text-muted)", fontSize: 14 }}>
           No elevation recorded on this ride. The P1 recorder stores 1 Hz GPS only; the DEM
           lookup (§12.4) that would fill it is P3. Energy and verdict are scored on the flat
           profile — the same basis the server used when this ride was saved.
@@ -259,13 +259,13 @@ export function ElevationProfile({ ride }: ElevationProfileProps): JSX.Element {
   const areaPath = `${linePath} L ${px(total)} ${H - 16} L ${px(dists[0]!)} ${H - 16} Z`;
 
   return (
-    <section data-testid="elevation-profile" style={{ border: "1px solid #ccc", borderRadius: 8, padding: 12 }}>
+    <section data-testid="elevation-profile" style={{ border: "1px solid var(--border)", borderRadius: 8, padding: 12 }}>
       <h2 style={{ margin: "0 0 8px", fontSize: 16 }}>Elevation profile</h2>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Elevation profile" style={{ background: "#f7f7f7", border: "1px solid #e0e0e0", borderRadius: 6, display: "block" }}>
-        <path d={areaPath} fill="#c9d8c0" />
-        <path d={linePath} fill="none" stroke="#3f6b25" strokeWidth={1.5} />
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Elevation profile" style={{ background: "var(--bg-elev-2)", border: "1px solid var(--border)", borderRadius: 6, display: "block" }}>
+        <path d={areaPath} fill="var(--grade-flat)" opacity="0.35" />
+        <path d={linePath} fill="none" stroke="var(--grade-flat)" strokeWidth={1.5} />
       </svg>
-      <p data-testid="elevation-stats" style={{ margin: "6px 0 0", fontSize: 13, color: "#555" }}>
+      <p data-testid="elevation-stats" style={{ margin: "6px 0 0", fontSize: 13, color: "var(--text-muted)" }}>
         {minE.toFixed(0)}–{maxE.toFixed(0)} m · {total.toFixed(2)} km
         {grades && ` · observed grades ${grades.minPct.toFixed(1)}% … +${grades.maxPct.toFixed(1)}% (terrain context only — P1 energy basis is flat)`}
       </p>
@@ -297,14 +297,14 @@ export function RideDetail({ ride, onBack }: RideDetailProps): JSX.Element {
   const started = ride.startedAt.slice(0, 16).replace("T", " ");
 
   return (
-    <main style={{ fontFamily: "system-ui, sans-serif", padding: 24, maxWidth: 760 }}>
+    <main style={{ fontFamily: "var(--font-sans)", padding: "var(--s-6)", maxWidth: 760, margin: "0 auto" }}>
       {onBack && (
         <button type="button" data-testid="detail-back" onClick={onBack} style={{ marginBottom: 12 }}>
           ← Back to history
         </button>
       )}
       <h1 data-testid="detail-title">{RIDE_MODE_LABELS[ride.mode]} ride</h1>
-      <p data-testid="detail-subtitle" style={{ color: "#666", margin: "0 0 16px" }}>
+      <p data-testid="detail-subtitle" style={{ color: "var(--text-muted)", margin: "0 0 16px" }}>
         {started} UTC · {ride.visibility} · sync: {ride.syncStatus}
       </p>
 
@@ -313,32 +313,32 @@ export function RideDetail({ ride, onBack }: RideDetailProps): JSX.Element {
           <span data-testid="detail-verdict-badge" style={{ color: levelColor }}>
             {v.verdict.badge}
           </span>{" "}
-          <span style={{ fontWeight: 400, fontSize: 14, color: "#555" }}>
+          <span style={{ fontWeight: 400, fontSize: 14, color: "var(--text-muted)" }}>
             · judged on {v.totalWh.toFixed(0)} Wh of {v.usableWh.toFixed(0)} Wh usable
           </span>
         </h2>
         <p data-testid="detail-verdict-text" style={{ margin: 0, fontSize: 14 }}>{v.verdict.text}</p>
-        <p style={{ margin: "6px 0 0", fontSize: 12, color: "#666" }}>
+        <p style={{ margin: "6px 0 0", fontSize: 12, color: "var(--text-muted)" }}>
           Board: {v.board.label}
           {v.board.source === "mode_default" && " (mode default — this ride saved no board config)"}
           {" · "}basis: flat profile (P1 stores no elevation profile; §12.4 DEM is P3)
         </p>
       </section>
 
-      <section style={{ border: "1px solid #ccc", borderRadius: 8, padding: 12, marginBottom: 16 }}>
+      <section style={{ border: "1px solid var(--border)", borderRadius: 8, padding: 12, marginBottom: 16 }}>
         <h2 style={{ margin: "0 0 8px", fontSize: 16 }}>Ride stats</h2>
         <dl style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, margin: 0, fontSize: 14 }}>
-          <div><dt style={{ color: "#666" }}>Distance</dt><dd data-testid="detail-distance" style={{ margin: 0 }}>{(ride.distanceM / 1000).toFixed(2)} km</dd></div>
-          <div><dt style={{ color: "#666" }}>Duration</dt><dd data-testid="detail-duration" style={{ margin: 0 }}>{Math.round(ride.durationS / 60)} min</dd></div>
-          <div><dt style={{ color: "#666" }}>Avg speed</dt><dd data-testid="detail-avg" style={{ margin: 0 }}>{ride.avgSpeedKmh.toFixed(1)} km/h</dd></div>
-          <div><dt style={{ color: "#666" }}>Max speed</dt><dd data-testid="detail-max" style={{ margin: 0 }}>{ride.maxSpeedKmh.toFixed(1)} km/h</dd></div>
-          <div><dt style={{ color: "#666" }}>Elevation gain</dt><dd data-testid="detail-elev" style={{ margin: 0 }}>{ride.elevGainM.toFixed(0)} m{observedClimb !== null && <span style={{ color: "#8a5a10" }}> (+{observedClimb.toFixed(0)} m observed terrain)</span>}</dd></div>
-          <div><dt style={{ color: "#666" }}>Energy</dt><dd data-testid="detail-wh" style={{ margin: 0 }}>{ride.batteryWhUsed.toFixed(1)} Wh</dd></div>
+          <div><dt style={{ color: "var(--text-muted)" }}>Distance</dt><dd data-testid="detail-distance" style={{ margin: 0 }}>{(ride.distanceM / 1000).toFixed(2)} km</dd></div>
+          <div><dt style={{ color: "var(--text-muted)" }}>Duration</dt><dd data-testid="detail-duration" style={{ margin: 0 }}>{Math.round(ride.durationS / 60)} min</dd></div>
+          <div><dt style={{ color: "var(--text-muted)" }}>Avg speed</dt><dd data-testid="detail-avg" style={{ margin: 0 }}>{ride.avgSpeedKmh.toFixed(1)} km/h</dd></div>
+          <div><dt style={{ color: "var(--text-muted)" }}>Max speed</dt><dd data-testid="detail-max" style={{ margin: 0 }}>{ride.maxSpeedKmh.toFixed(1)} km/h</dd></div>
+          <div><dt style={{ color: "var(--text-muted)" }}>Elevation gain</dt><dd data-testid="detail-elev" style={{ margin: 0 }}>{ride.elevGainM.toFixed(0)} m{observedClimb !== null && <span style={{ color: "var(--warn)" }}> (+{observedClimb.toFixed(0)} m observed terrain)</span>}</dd></div>
+          <div><dt style={{ color: "var(--text-muted)" }}>Energy</dt><dd data-testid="detail-wh" style={{ margin: 0 }}>{ride.batteryWhUsed.toFixed(1)} Wh</dd></div>
         </dl>
         <p
           data-testid="detail-parity"
           data-parity={match ? "match" : "mismatch"}
-          style={{ margin: "10px 0 0", fontSize: 13, color: match ? "#3f6b25" : "#8e1b28" }}
+          style={{ margin: "10px 0 0", fontSize: 13, color: match ? "var(--ok)" : "var(--danger)" }}
         >
           {match
             ? "✓ Engine outputs identical to the save-time values — this verdict reproduces the one computed when the ride was saved."

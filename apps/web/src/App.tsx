@@ -1,13 +1,3 @@
-/**
- * Phase 0 shell. Proves the browser shares @gradient/engine verbatim with the
- * future api: a synthetic 2 km / 40 m-climb route is scored live and the
- * verdict rendered. The full route-planning port lands next (PLAN.md §17).
- *
- * WO-P1-A2 adds the Rides tab: history list (windowed) + ride detail (map
- * replay, elevation profile, engine verdict, JSON/GPX export). Without a web
- * login surface (P1), it shows the seeded demo rides and says so; pointing it
- * at a signed-in api is a one-line change (`useRideHistory`).
- */
 import { useMemo, useState } from "react";
 import type { JSX } from "react";
 import {
@@ -24,15 +14,18 @@ import { RecordScreen } from "./record/index.js";
 import { PlanScreen } from "./plan/index.js";
 import { HistoryScreen, RideDetail, generateSeededRides, useRideHistory } from "./rides/index.js";
 import type { Ride } from "./rides/index.js";
+import { LegalFooter } from "./legal/index.js";
 
 const LINE: LatLon[] = [
   [-33.9249, 18.4241],
-  [-33.9159, 18.4241], // ~1 km north
-  [-33.9069, 18.4241], // ~2 km north
+  [-33.9159, 18.4241],
+  [-33.9069, 18.4241],
 ];
-const ELEV = [10, 30, 50]; // 40 m of climbing
+const ELEV = [10, 30, 50];
 
-function EngineCheck(): JSX.Element {
+type Tab = "engine" | "record" | "rides" | "plan";
+
+function EngineCheck({ onNavigate }: { onNavigate: (t: Tab) => void }): JSX.Element {
   const mode = MODES["eskate"]!;
   const board = mode.boards[0]!;
   const { capWh, climbLimit, brakeLimit } = parseBoardValue(board.value);
@@ -44,39 +37,37 @@ function EngineCheck(): JSX.Element {
   const segs = routeSegments(LINE, cumulative(LINE), LINE, ELEV, cum);
   const verdict = verdictFor(segs, totalWh, usableWh, climbLimit, brakeLimit, mode);
 
+  const verdictClass =
+    verdict.badge === "OK" ? "g-badge--ok" : verdict.badge === "Caution" ? "g-badge--caution" : "g-badge--stop";
+
   return (
-    <main style={{ fontFamily: "system-ui, sans-serif", padding: 24, maxWidth: 560 }}>
-      <h1>Gradient</h1>
-      <p>Micromobility route lab — climb / brake / range. Web shell, Phase 0.</p>
-      <section style={{ border: "1px solid #ccc", borderRadius: 8, padding: 16 }}>
-        <h2>Engine check (synthetic 2 km / 40 m route)</h2>
-        <dl>
-          <div>
-            <dt>Board</dt>
-            <dd>{board.label}</dd>
-          </div>
-          <div>
-            <dt>Distance</dt>
-            <dd>{distKm.toFixed(2)} km</dd>
-          </div>
-          <div>
-            <dt>Climb</dt>
-            <dd>{totalClimb.toFixed(0)} m</dd>
-          </div>
-          <div>
-            <dt>Energy</dt>
-            <dd>
-              {totalWh.toFixed(1)} Wh ({((totalWh / usableWh) * 100).toFixed(0)}% of usable)
-            </dd>
-          </div>
-          <div>
-            <dt>Verdict</dt>
-            <dd>
-              <strong>{verdict.badge}</strong> — {verdict.text}
-            </dd>
-          </div>
-        </dl>
+    <main className="g-container">
+      <section className="g-card">
+        <h1 style={{ margin: 0, fontSize: "var(--text-2xl)", fontWeight: 700 }}>Gradient</h1>
+        <p style={{ color: "var(--text-muted)", margin: "var(--s-1) 0 var(--s-4)" }}>
+          Will my battery survive this hill?
+        </p>
+        <h2 className="g-section-title">Engine check · synthetic 2 km / 40 m</h2>
+        <div className="g-stat-grid">
+          <div className="g-stat"><dt>Board</dt><dd style={{ fontSize: "var(--text-base)" }}>{board.label}</dd></div>
+          <div className="g-stat"><dt>Distance</dt><dd>{distKm.toFixed(2)} km</dd></div>
+          <div className="g-stat"><dt>Climb</dt><dd>{totalClimb.toFixed(0)} m</dd></div>
+          <div className="g-stat"><dt>Energy</dt><dd>{totalWh.toFixed(1)} Wh</dd></div>
+        </div>
+        <div style={{ marginTop: "var(--s-4)", display: "flex", alignItems: "center", gap: "var(--s-3)" }}>
+          <span className={`g-badge ${verdictClass}`}>{verdict.badge}</span>
+          <span style={{ color: "var(--text-muted)", fontSize: "var(--text-sm)" }}>{verdict.text}</span>
+        </div>
       </section>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--s-3)" }}>
+        <button className="g-btn g-btn--primary" onClick={() => onNavigate("record")}>
+          Record a ride
+        </button>
+        <button className="g-btn g-btn--ghost" onClick={() => onNavigate("plan")}>
+          Plan a route
+        </button>
+      </div>
+      <LegalFooter />
     </main>
   );
 }
@@ -102,28 +93,35 @@ function RidesTab(): JSX.Element {
   );
 }
 
+const TABS: { id: Tab; label: string; testid?: string }[] = [
+  { id: "engine", label: "Home" },
+  { id: "record", label: "Record" },
+  { id: "plan", label: "Plan", testid: "tab-plan" },
+  { id: "rides", label: "Rides", testid: "tab-rides" },
+];
+
 export function App(): JSX.Element {
-  const [tab, setTab] = useState<"engine" | "record" | "rides" | "plan">("engine");
+  const [tab, setTab] = useState<Tab>("engine");
   return (
-    <>
-      <nav style={{ display: "flex", gap: 12, padding: "12px 24px 0" }}>
-        <button onClick={() => setTab("engine")} disabled={tab === "engine"}>
-          Plan check
-        </button>
-        <button data-testid="tab-plan" onClick={() => setTab("plan")} disabled={tab === "plan"}>
-          Plan
-        </button>
-        <button onClick={() => setTab("record")} disabled={tab === "record"}>
-          Record
-        </button>
-        <button data-testid="tab-rides" onClick={() => setTab("rides")} disabled={tab === "rides"}>
-          Rides
-        </button>
+    <div className="g-app">
+      <div className="g-main">
+        {tab === "engine" && <EngineCheck onNavigate={setTab} />}
+        {tab === "plan" && <PlanScreen />}
+        {tab === "record" && <RecordScreen />}
+        {tab === "rides" && <RidesTab />}
+      </div>
+      <nav className="g-tabbar" aria-label="Primary">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            data-testid={t.testid}
+            className={tab === t.id ? "active" : ""}
+            onClick={() => setTab(t.id)}
+          >
+            {t.label}
+          </button>
+        ))}
       </nav>
-      {tab === "engine" && <EngineCheck />}
-      {tab === "plan" && <PlanScreen />}
-      {tab === "record" && <RecordScreen />}
-      {tab === "rides" && <RidesTab />}
-    </>
+    </div>
   );
 }

@@ -55,27 +55,28 @@ export function RideRow({ ride, index, top, onSelect }: RideRowProps): JSX.Eleme
         gap: 16,
         padding: "0 16px",
         textAlign: "left",
-        fontFamily: "system-ui, sans-serif",
-        fontSize: 14,
-        background: index % 2 === 0 ? "#fafafa" : "#fff",
-        border: "1px solid #e2e2e2",
-        borderRadius: 6,
+        fontFamily: "var(--font-sans)",
+        fontSize: "var(--text-sm)",
+        background: index % 2 === 0 ? "var(--bg-elev)" : "var(--bg-elev-2)",
+        border: "1px solid var(--border)",
+        borderRadius: "var(--r-md)",
         cursor: onSelect ? "pointer" : "default",
+        color: "var(--text)",
       }}
     >
-      <span data-ride-date="" style={{ minWidth: 150 }}>
+      <span data-ride-date="" style={{ minWidth: 150, color: "var(--text-muted)" }}>
         {rideDayLabel(ride.startedAt)}
       </span>
       <span data-ride-mode="" style={{ minWidth: 80 }}>
         {RIDE_MODE_LABELS[ride.mode]}
       </span>
-      <span data-ride-distance="" style={{ minWidth: 80 }}>
+      <span data-ride-distance="" style={{ minWidth: 80, fontFamily: "var(--font-mono)", fontWeight: 600 }}>
         {fmtKm(ride.distanceM)}
       </span>
-      <span data-ride-speeds="" style={{ minWidth: 140 }}>
+      <span data-ride-speeds="" style={{ minWidth: 140, color: "var(--text-muted)", fontSize: "var(--text-xs)" }}>
         avg {ride.avgSpeedKmh.toFixed(1)} · max {ride.maxSpeedKmh.toFixed(1)} km/h
       </span>
-      <span data-ride-wh="" style={{ minWidth: 80 }}>
+      <span data-ride-wh="" style={{ minWidth: 80, fontFamily: "var(--font-mono)" }}>
         {fmtWh(ride.batteryWhUsed)}
       </span>
     </button>
@@ -108,7 +109,6 @@ export interface HistoryScreenProps {
   rides: Ride[];
   onSelect?: (ride: Ride) => void;
   title?: string;
-  /** Shown under the header (demo/API state, loading, errors). */
   notice?: string | null;
   loading?: boolean;
   hasMore?: boolean;
@@ -134,29 +134,29 @@ export function HistoryScreen({
   );
 
   return (
-    <main style={{ fontFamily: "system-ui, sans-serif", padding: 24, maxWidth: 760 }}>
-      <h1 data-testid="history-title">{title}</h1>
-      <p data-testid="history-totals">
+    <main className="g-container">
+      <h1 data-testid="history-title" style={{ margin: 0, fontSize: "var(--text-2xl)", fontWeight: 700 }}>{title}</h1>
+      <p data-testid="history-totals" style={{ color: "var(--text-muted)", margin: "var(--s-1) 0 var(--s-4)" }}>
         {totals.count} rides · {fmtKm(totals.distanceM)} · {fmtWh(totals.wh)}
       </p>
       {notice && (
-        <p data-testid="history-notice" style={{ color: "#7a5b00" }}>
+        <p data-testid="history-notice" style={{ color: "var(--warn)", fontSize: "var(--text-sm)", marginBottom: "var(--s-3)" }}>
           {notice}
         </p>
       )}
       <div
         data-testid="history-scroll"
-        style={{ height: viewportH, overflowY: "auto", border: "1px solid #ddd", borderRadius: 8, padding: 4 }}
+        style={{ height: viewportH, overflowY: "auto", border: "1px solid var(--border)", borderRadius: "var(--r-lg)", padding: "var(--s-1)", background: "var(--bg-elev)" }}
         onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
       >
         {rides.length === 0 ? (
-          <p style={{ padding: 16, color: "#666" }}>{loading ? "Loading rides…" : "No rides yet."}</p>
+          <p style={{ padding: "var(--s-4)", color: "var(--text-muted)" }}>{loading ? "Loading rides…" : "No rides yet."}</p>
         ) : (
           <RideListWindow rides={rides} window={vw} onSelect={onSelect} />
         )}
       </div>
       {hasMore && (
-        <button type="button" disabled={loading} onClick={onLoadMore} style={{ marginTop: 12 }}>
+        <button className="g-btn g-btn--ghost" type="button" disabled={loading} onClick={onLoadMore} style={{ marginTop: "var(--s-3)" }}>
           {loading ? "Loading…" : "Load more"}
         </button>
       )}

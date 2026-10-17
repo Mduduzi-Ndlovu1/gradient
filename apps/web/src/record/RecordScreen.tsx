@@ -16,7 +16,7 @@ import {
 } from "./save.js";
 import type { RideMode, SavePayload } from "./save.js";
 
-const API_PATHS = { base: "", post: "/v1/rides" } as const; // same origin in prod; proxy in dev
+const API_PATHS = { base: "", post: "/v1/rides" } as const;
 
 function fmt(m: number, unit: string, digits = 1): string {
   return `${m.toFixed(digits)} ${unit}`;
@@ -28,8 +28,6 @@ export function RecordScreen(): JSX.Element {
   const [saving, setSaving] = useState(false);
   const [result, setResult] = useState<string | null>(null);
 
-  // P2 offline: finished rides that cannot reach the api wait in an IndexedDB
-  // op-queue and sync on reconnect with zero manual steps.
   const opStore = useMemo(() => createOpStore(), []);
   const poster = useMemo(() => makeRidePoster(API_PATHS), []);
   const sync = useOfflineSync(opStore, poster);
@@ -41,7 +39,6 @@ export function RecordScreen(): JSX.Element {
     async (payload: SavePayload): Promise<void> => {
       await enqueueRide(opStore, payload);
       setResult("Queued offline — will sync automatically.");
-      // Recount now; if the network is actually back this also syncs.
       await sync.flushNow();
     },
     [opStore, sync],
@@ -72,15 +69,48 @@ export function RecordScreen(): JSX.Element {
     }
   }, [state, mode, reset, queueOffline]);
 
-  return (
-    <main style={{ fontFamily: "system-ui, sans-serif", padding: 24, maxWidth: 560 }}>
-      <h1>Record ride</h1>
-      <p>Micromobility ride recorder — 1 Hz GPS, WO-P1-A1.</p>
+  const statusClass =
+    phase === "recording" ? "g-status-pill g-status-pill--recording" : "g-status-pill";
 
-      <section style={{ display: "flex", gap: 24, alignItems: "baseline", margin: "12px 0" }}>
-        <label>
-          Mode:{" "}
+  return (
+    <main className="g-container">
+      <h1 style={{ margin: 0, fontSize: "var(--text-2xl)", fontWeight: 700 }}>Record ride</h1>
+      <p style={{ color: "var(--text-muted)", margin: "var(--s-1) 0 var(--s-4)" }}>
+        Micromobility ride recorder — 1 Hz GPS.
+      </p>
+
+      <section className="g-card">
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "var(--s-3)" }}>
+          <h2 style={{ margin: 0 }}>Live stats</h2>
+          <span className={statusClass}>
+            <span className="dot" />
+            <span data-testid="record-phase">{phase}</span>
+          </span>
+        </div>
+        <div className="g-stat-grid">
+          <div className="g-stat"><dt>Elapsed</dt><dd data-testid="record-elapsed">{fmt(liveElapsedS, "s", 0)}</dd></div>
+          <div className="g-stat"><dt>Distance</dt><dd data-testid="record-distance">{fmt(summary.distanceM / 1000, "km")}</dd></div>
+          <div className="g-stat"><dt>Avg speed</dt><dd data-testid="record-avg-speed">{fmt(summary.avgSpeedKmh, "km/h")}</dd></div>
+          <div className="g-stat"><dt>Max speed</dt><dd data-testid="record-max-speed">{fmt(summary.maxSpeedKmh, "km/h")}</dd></div>
+          <div className="g-stat"><dt>Accepted fixes</dt><dd>{summary.points}</dd></div>
+          <div className="g-stat" title="Jumps / fast / stale rejected">
+            <dt>Rejected (j/f/s)</dt>
+            <dd data-testid="record-rejects">
+              {summary.rejected.jump} / {summary.rejected.fast} / {summary.rejected.stale}
+            </dd>
+          </div>
+        </div>
+        <div style={{ marginTop: "var(--s-3)", fontSize: "var(--text-sm)", color: "var(--text-muted)" }}>
+          Last fix accuracy: {lastAccuracyM === null ? "—" : fmt(lastAccuracyM, "m")}
+        </div>
+      </section>
+
+      <section className="g-card" style={{ padding: "var(--s-4)" }}>
+        <label style={{ display: "flex", alignItems: "center", gap: "var(--s-3)" }}>
+          <span style={{ fontSize: "var(--text-sm)", color: "var(--text-muted)" }}>Mode</span>
           <select
+            className="g-input"
+            style={{ width: "auto", flex: 1 }}
             value={mode}
             onChange={(e) => setMode(e.target.value as RideMode)}
             disabled={phase === "recording"}
@@ -94,76 +124,50 @@ export function RecordScreen(): JSX.Element {
         </label>
       </section>
 
-      <section style={{ border: "1px solid #ccc", borderRadius: 8, padding: 16 }}>
-        <h2>Live stats</h2>
-        <dl>
-          <div>
-            <dt>Status</dt>
-            <dd data-testid="record-phase">{phase}</dd>
-          </div>
-          <div>
-            <dt>Elapsed</dt>
-            <dd data-testid="record-elapsed">{fmt(liveElapsedS, "s", 0)}</dd>
-          </div>
-          <div>
-            <dt>Distance</dt>
-            <dd data-testid="record-distance">{fmt(summary.distanceM / 1000, "km")}</dd>
-          </div>
-          <div>
-            <dt>Avg speed</dt>
-            <dd data-testid="record-avg-speed">{fmt(summary.avgSpeedKmh, "km/h")}</dd>
-          </div>
-          <div>
-            <dt>Max speed</dt>
-            <dd data-testid="record-max-speed">{fmt(summary.maxSpeedKmh, "km/h")}</dd>
-          </div>
-          <div>
-            <dt>Accepted fixes</dt>
-            <dd>{summary.points}</dd>
-          </div>
-          <div title="Jumps: >100 m displacements rejected as bad fixes, never counted as movement">
-            <dt>Rejected (jump / fast / stale)</dt>
-            <dd data-testid="record-rejects">
-              {summary.rejected.jump} / {summary.rejected.fast} / {summary.rejected.stale}
-            </dd>
-          </div>
-          <div>
-            <dt>Last fix accuracy</dt>
-            <dd>{lastAccuracyM === null ? "—" : fmt(lastAccuracyM, "m")}</dd>
-          </div>
-        </dl>
-      </section>
-
       {gpsError && (
-        <p style={{ color: "crimson" }} role="alert" data-testid="record-gps-error">
+        <div className="g-banner g-banner--error" role="alert" data-testid="record-gps-error">
           GPS error ({gpsError.code}): {gpsError.message}
-        </p>
+        </div>
       )}
 
-      <section style={{ display: "flex", gap: 12, margin: "16px 0" }}>
+      <div className="g-btn-bar">
         {phase !== "recording" && (
-          <button onClick={start}>{phase === "idle" ? "Record" : "Record new ride"}</button>
+          <button className="g-btn g-btn--primary" onClick={start}>
+            {phase === "idle" ? "Record" : "Record new ride"}
+          </button>
         )}
-        {phase === "recording" && <button onClick={stop}>Stop</button>}
-        {phase === "stopped" && (
-          <button disabled={!savable || saving} onClick={() => void save()}>
-            {saving ? "Saving…" : "Save ride"}
+        {phase === "recording" && (
+          <button className="g-btn g-btn--danger" onClick={stop}>
+            Stop
           </button>
         )}
         {phase === "stopped" && (
-          <button onClick={reset}>Discard</button>
+          <>
+            <button
+              className="g-btn g-btn--primary"
+              disabled={!savable || saving}
+              onClick={() => void save()}
+            >
+              {saving ? "Saving…" : "Save ride"}
+            </button>
+            <button className="g-btn g-btn--ghost" onClick={reset}>
+              Discard
+            </button>
+          </>
         )}
-      </section>
+      </div>
 
-      {result && <p data-testid="record-save-result">{result}</p>}
+      {result && <p data-testid="record-save-result" style={{ marginTop: "var(--s-3)", color: "var(--text-muted)" }}>{result}</p>}
       {sync.pending > 0 && (
-        <p data-testid="record-offline-pending">
+        <p data-testid="record-offline-pending" className="g-status-pill" style={{ marginTop: "var(--s-2)" }}>
           {sync.pending} ride{sync.pending === 1 ? "" : "s"} waiting to sync
           {sync.syncing ? " — syncing…" : ""}
         </p>
       )}
       {sync.lastSyncedRideIds.length > 0 && (
-        <p data-testid="record-sync-result">Synced — ride {sync.lastSyncedRideIds[sync.lastSyncedRideIds.length - 1]}</p>
+        <p data-testid="record-sync-result" style={{ marginTop: "var(--s-2)", color: "var(--accent)" }}>
+          Synced — ride {sync.lastSyncedRideIds[sync.lastSyncedRideIds.length - 1]}
+        </p>
       )}
     </main>
   );
