@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: dark --default, light;
+}
+
+/* Gradient brand overrides on top of DaisyUI's dark theme */
+:root {
+  --color-primary: #3ddc97;
+  --color-primary-content: #062014;
+  --color-secondary: #4a9eff;
+  --color-accent: #ffb020;
+  --color-neutral: #1c242b;
+  --color-base-100: #0b0f12;
+  --color-base-200: #141a1f;
+  --color-base-300: #1c242b;
+  --color-info: #4a9eff;
+  --color-success: #3ddc97;
+  --color-warning: #ffb020;
+  --color-error: #ff5a5f;
+}
+
+[data-theme="light"] {
+  --color-primary: #1fa86a;
+  --color-primary-content: #ffffff;
+  --color-base-100: #f4f6f8;
+  --color-base-200: #ffffff;
+  --color-base-300: #eef1f4;
+}
+
+body {
+  font-family: "Inter", "SF Pro Text", system-ui, -apple-system, sans-serif;
+}
+
+/* Preserve Gradient's mono numerals for stats */
+.font-mono-nums {
+  font-family: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
