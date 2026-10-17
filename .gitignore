@@ -4,3 +4,6 @@ dist/
 .turbo/
 infra/.env
 infra/data/
+playwright-report/
+test-results/
+.opencode/

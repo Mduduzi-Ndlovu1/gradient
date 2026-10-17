@@ -6,6 +6,10 @@
     "build": "pnpm -r --if-present build",
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
-    "lint": "echo \"TODO Phase 0: eslint flat config (PLAN.md §15)\""
+    "lint": "echo \"TODO Phase 0: eslint flat config (PLAN.md §15)\"",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1"
   }
 }
