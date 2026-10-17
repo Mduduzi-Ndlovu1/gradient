@@ -2,7 +2,13 @@
  * Phase 0 shell. Proves the browser shares @gradient/engine verbatim with the
  * future api: a synthetic 2 km / 40 m-climb route is scored live and the
  * verdict rendered. The full route-planning port lands next (PLAN.md §17).
+ *
+ * WO-P1-A2 adds the Rides tab: history list (windowed) + ride detail (map
+ * replay, elevation profile, engine verdict, JSON/GPX export). Without a web
+ * login surface (P1), it shows the seeded demo rides and says so; pointing it
+ * at a signed-in api is a one-line change (`useRideHistory`).
  */
+import { useMemo, useState } from "react";
 import type { JSX } from "react";
 import {
   MODES,
@@ -14,6 +20,9 @@ import {
   verdictFor,
 } from "@gradient/engine";
 import type { LatLon } from "@gradient/engine";
+import { RecordScreen } from "./record/index.js";
+import { HistoryScreen, RideDetail, generateSeededRides, useRideHistory } from "./rides/index.js";
+import type { Ride } from "./rides/index.js";
 
 const LINE: LatLon[] = [
   [-33.9249, 18.4241],
@@ -22,7 +31,7 @@ const LINE: LatLon[] = [
 ];
 const ELEV = [10, 30, 50]; // 40 m of climbing
 
-export function App(): JSX.Element {
+function EngineCheck(): JSX.Element {
   const mode = MODES["eskate"]!;
   const board = mode.boards[0]!;
   const { capWh, climbLimit, brakeLimit } = parseBoardValue(board.value);
@@ -68,5 +77,48 @@ export function App(): JSX.Element {
         </dl>
       </section>
     </main>
+  );
+}
+
+function RidesTab(): JSX.Element {
+  const demo = useMemo(() => generateSeededRides(), []);
+  const history = useRideHistory({ api: { base: "" }, demo });
+  const [selected, setSelected] = useState<Ride | null>(null);
+
+  if (selected) {
+    return <RideDetail ride={selected} onBack={() => setSelected(null)} />;
+  }
+  return (
+    <HistoryScreen
+      rides={history.rides}
+      onSelect={setSelected}
+      title={history.origin === "api" ? "Ride history" : "Ride history (seeded demo rides)"}
+      notice={history.notice}
+      loading={history.loading}
+      hasMore={history.hasMore}
+      onLoadMore={history.loadMore}
+    />
+  );
+}
+
+export function App(): JSX.Element {
+  const [tab, setTab] = useState<"engine" | "record" | "rides">("engine");
+  return (
+    <>
+      <nav style={{ display: "flex", gap: 12, padding: "12px 24px 0" }}>
+        <button onClick={() => setTab("engine")} disabled={tab === "engine"}>
+          Plan check
+        </button>
+        <button onClick={() => setTab("record")} disabled={tab === "record"}>
+          Record
+        </button>
+        <button data-testid="tab-rides" onClick={() => setTab("rides")} disabled={tab === "rides"}>
+          Rides
+        </button>
+      </nav>
+      {tab === "engine" && <EngineCheck />}
+      {tab === "record" && <RecordScreen />}
+      {tab === "rides" && <RidesTab />}
+    </>
   );
 }
