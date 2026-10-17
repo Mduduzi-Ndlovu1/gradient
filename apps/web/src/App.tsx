@@ -21,6 +21,7 @@ import {
 } from "@gradient/engine";
 import type { LatLon } from "@gradient/engine";
 import { RecordScreen } from "./record/index.js";
+import { PlanScreen } from "./plan/index.js";
 import { HistoryScreen, RideDetail, generateSeededRides, useRideHistory } from "./rides/index.js";
 import type { Ride } from "./rides/index.js";
 
@@ -102,12 +103,15 @@ function RidesTab(): JSX.Element {
 }
 
 export function App(): JSX.Element {
-  const [tab, setTab] = useState<"engine" | "record" | "rides">("engine");
+  const [tab, setTab] = useState<"engine" | "record" | "rides" | "plan">("engine");
   return (
     <>
       <nav style={{ display: "flex", gap: 12, padding: "12px 24px 0" }}>
         <button onClick={() => setTab("engine")} disabled={tab === "engine"}>
           Plan check
+        </button>
+        <button data-testid="tab-plan" onClick={() => setTab("plan")} disabled={tab === "plan"}>
+          Plan
         </button>
         <button onClick={() => setTab("record")} disabled={tab === "record"}>
           Record
@@ -117,6 +121,7 @@ export function App(): JSX.Element {
         </button>
       </nav>
       {tab === "engine" && <EngineCheck />}
+      {tab === "plan" && <PlanScreen />}
       {tab === "record" && <RecordScreen />}
       {tab === "rides" && <RidesTab />}
     </>
