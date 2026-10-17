@@ -10,7 +10,7 @@ export default defineConfig({
   test: {
     coverage: {
       provider: "v8",
-      include: ["src/modules/rides/**/*.ts", "src/routes/rides.ts"],
+      include: ["src/modules/rides/**/*.ts", "src/routes/rides.ts", "src/modules/geo/**/*.ts"],
       reporter: ["text", "json-summary"],
       ...(liveDb && { thresholds: gate }),
     },

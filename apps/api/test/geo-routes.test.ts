@@ -10,6 +10,8 @@
 import { describe, expect, it } from "vitest";
 import type { FastifyInstance } from "fastify";
 import { buildServer } from "../src/server.js";
+import type { GeoProvider } from "../src/modules/geo/providers.js";
+import { stubProvider } from "../src/modules/geo/providers.js";
 import { createFakeStore } from "./fake-store.js";
 import { createFakeRideStore } from "./fake-ride-store.js";
 
@@ -210,6 +212,37 @@ describe("geo proxy rate limits", () => {
       }
     }
     expect(saw429).toBe(true);
+    await app.close();
+  });
+});
+
+describe("geo provider failures", () => {
+  function failingProvider(): GeoProvider {
+    const stub = stubProvider();
+    return {
+      ...stub,
+      name: "failing",
+      async geocode(): Promise<never> {
+        throw new Error("provider down");
+      },
+    };
+  }
+
+  it("answers 502 when the provider fails", async () => {
+    const app = buildServer({
+      authStore: createFakeStore(),
+      rideStore: createFakeRideStore(),
+      jwtSecret: SECRET,
+      geoProvider: failingProvider(),
+    });
+    const cookie = await riderCookie(app);
+    const res = await app.inject({
+      method: "GET",
+      url: "/v1/geo/geocode?q=sea%20point",
+      headers: { cookie },
+    });
+    expect(res.statusCode).toBe(502);
+    expect((res.json() as { error: { code: string } }).error.code).toBe("GEO_PROVIDER_ERROR");
     await app.close();
   });
 });

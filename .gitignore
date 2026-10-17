@@ -6,4 +6,5 @@ infra/.env
 infra/data/
 playwright-report/
 test-results/
+coverage/
 .opencode/
