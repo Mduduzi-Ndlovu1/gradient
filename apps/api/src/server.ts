@@ -12,6 +12,9 @@ import { envelope } from "./http/errors.js";
 import { authRoutes } from "./modules/auth/routes.js";
 import { PgAuthStore } from "./modules/auth/store.js";
 import type { AuthStore } from "./modules/auth/store.js";
+import { PgRideStore } from "./modules/rides/store.js";
+import type { RideStore } from "./modules/rides/store.js";
+import { ridesRoutes } from "./routes/rides.js";
 
 const MUTATING = new Set(["POST", "PATCH", "PUT", "DELETE"]);
 // Session-less entry points: no ambient authority yet, so no CSRF risk.
@@ -19,7 +22,10 @@ const CSRF_EXEMPT = new Set(["/v1/auth/register", "/v1/auth/login"]);
 
 export interface ServerOptions {
   authStore?: AuthStore;
+  rideStore?: RideStore;
   jwtSecret?: string;
+  /** Relative tolerance for client-reported engine outputs (default 5%). */
+  engineTolerance?: number;
 }
 
 function resolveJwtSecret(explicit?: string): string {
@@ -45,7 +51,7 @@ export function buildServer(opts?: ServerOptions): FastifyInstance {
     max: 200,
     timeWindow: "1 minute",
     errorResponseBuilder: () =>
-      envelope("RATE_LIMITED", "Too many requests. Slow down and try again."),
+      Object.assign(new Error("Too many requests. Slow down and try again."), { code: "RATE_LIMITED" }),
   });
 
   // CSRF: cookie-authenticated mutations must carry the custom header, which
@@ -67,6 +73,10 @@ export function buildServer(opts?: ServerOptions): FastifyInstance {
 
   // Unknown failures still speak the §9.1 envelope — never leak internals.
   app.setErrorHandler((err, _req, reply) => {
+    const failure = err as Error & { code?: unknown };
+    if (failure.code === "RATE_LIMITED") {
+      return reply.code(429).send(envelope("RATE_LIMITED", failure.message));
+    }
     app.log.error(err);
     if (reply.sent) return;
     return reply.code(500).send(envelope("INTERNAL", "Something went wrong. Try again."));
@@ -74,6 +84,15 @@ export function buildServer(opts?: ServerOptions): FastifyInstance {
 
   const store = opts?.authStore ?? new PgAuthStore();
   void app.register(authRoutes, { store, jwtSecret, isProd });
+
+  // Rides (PLAN.md §9.3): ownership checks + server-side engine recomputation.
+  // A missing tolerance means 5% — the SPEC oracle's own band (§11.3).
+  void app.register(ridesRoutes, {
+    store: opts?.rideStore ?? new PgRideStore(),
+    authStore: store,
+    jwtSecret,
+    ...(opts?.engineTolerance !== undefined && { engineTolerance: opts.engineTolerance }),
+  });
 
   return app;
 }
