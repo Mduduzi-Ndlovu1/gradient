@@ -13,6 +13,8 @@ import { RIDE_MODES, RIDE_MODE_LABELS } from "../record/save.js";
 import type { RideMode } from "../record/save.js";
 import { fetchElevation, fetchRoute, geocodePlace } from "./client.js";
 import type { GeocodeHit } from "./client.js";
+import { classifyPlanError } from "./errors.js";
+import type { PlanError } from "./errors.js";
 import { addWaypoint, clearWaypoints, removeWaypoint } from "./draw.js";
 import { scorePlan } from "./score.js";
 import type { PlanScore } from "./score.js";
@@ -55,7 +57,7 @@ export function PlanScreen(): JSX.Element {
   const [drawFull, setDrawFull] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [score, setScore] = useState<PlanScore | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<PlanError | null>(null);
 
   const search = useCallback(
     async (q: string, which: "from" | "to"): Promise<void> => {
@@ -64,9 +66,13 @@ export function PlanScreen(): JSX.Element {
         const hits = await geocodePlace(GEO, q);
         if (which === "from") setFromHits(hits);
         else setToHits(hits);
-        if (hits.length === 0) setError("No places found — try another search.");
+        if (hits.length === 0) {
+          setError({ kind: "input", text: "No places found — try another search." });
+        }
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Search failed.");
+        // P5: the geo proxy's failure mode is classified (provider vs the
+        // rider's own input) so the advice matches what is actually wrong.
+        setError(classifyPlanError(e));
       }
     },
     [],
@@ -74,7 +80,7 @@ export function PlanScreen(): JSX.Element {
 
   const plan = useCallback(async (): Promise<void> => {
     if (!fromSel || !toSel) {
-      setError("Pick a start and a destination from the search results first.");
+      setError({ kind: "input", text: "Pick a start and a destination from the search results first." });
       return;
     }
     setPhase("working");
@@ -90,14 +96,14 @@ export function PlanScreen(): JSX.Element {
       setScore(scorePlan(route.track, elev.elevM, mode));
       setPhase("scored");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Planning failed.");
+      setError(classifyPlanError(e));
       setPhase("idle");
     }
   }, [fromSel, toSel, mode]);
 
   const scoreDrawn = useCallback(async (): Promise<void> => {
     if (drawn.length < 2) {
-      setError("Draw at least two points on the canvas first.");
+      setError({ kind: "input", text: "Draw at least two points on the canvas first." });
       return;
     }
     setPhase("working");
@@ -109,7 +115,7 @@ export function PlanScreen(): JSX.Element {
       setScore(scorePlan(route.track, elev.elevM, mode));
       setPhase("scored");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Planning failed.");
+      setError(classifyPlanError(e));
       setPhase("idle");
     }
   }, [drawn, mode]);
@@ -267,7 +273,14 @@ export function PlanScreen(): JSX.Element {
 
       {error && (
         <p role="alert" data-testid="plan-error" style={{ color: "crimson" }}>
-          {error}
+          {/* The span carries the kind so a provider outage (retryable) reads
+              differently from an input mistake — and so E2E can assert the
+              provider surface specifically. */}
+          <span
+            data-testid={error.kind === "provider" ? "plan-provider-error" : "plan-input-error"}
+          >
+            {error.text}
+          </span>
         </p>
       )}
 
