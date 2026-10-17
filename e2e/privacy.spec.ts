@@ -56,8 +56,8 @@ test.describe("P5 privacy: no third-party requests", () => {
     await expect(page.getByTestId("record-save-result")).toHaveText(/^Saved — ride [0-9a-f-]{36}$/);
 
     // --- History.
-    await page.getByRole("button", { name: "History", exact: true }).click();
-    await expect(page.getByTestId("rides-list")).toBeVisible();
+    await page.getByTestId("tab-rides").click();
+    await expect(page.getByTestId("ride-list-window")).toBeVisible();
 
     // --- Plan a route.
     await page.getByTestId("tab-plan").click();
