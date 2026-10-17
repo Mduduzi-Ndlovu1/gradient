@@ -13,6 +13,7 @@ import { haversine } from "@gradient/engine";
 import type { LatLon } from "@gradient/engine";
 import {
   MAX_RIDE_SPEED_KMH,
+  TRACK_DOWNSAMPLE_M,
   acceptFix,
   avgSpeedKmh,
   elapsedS,
@@ -131,7 +132,7 @@ describe("window hygiene", () => {
     expect(payload.started_at).toEqual(new Date(T0).toISOString());
     expect(payload.finished_at).toEqual(new Date(T0 + 119_000).toISOString());
     expect(Date.parse(payload.finished_at)).toBeGreaterThan(Date.parse(payload.started_at));
-    // 1 Hz at 10 m/s → 10 m mean spacing → stride 2 → 20 m gaps, in the §8.2 band.
+    // 1 Hz at 10 m/s → the save path resamples to a 20 m step, all in the §8.2 band.
     for (let i = 1; i < payload.track.length; i++) {
       const gap = haversine(payload.track[i - 1] as LatLon, payload.track[i] as LatLon);
       expect(gap).toBeGreaterThanOrEqual(9.9); // 10 m minus haversine eps
@@ -148,5 +149,41 @@ describe("window hygiene", () => {
     const st = fold(ride(0, 1));
     expect(st.acceptedCount).toBe(1);
     expect(isSavable(st)).toBe(false);
+  });
+
+  it("bounds every saved track gap when the fix stream has a long irregular leg", () => {
+    // Regression for the P1 sign-off failure (docs/P1-SIGNOFF.md): an 80 m leg
+    // over 6 s is ~48 km/h, so it is INSIDE the tracker's limits (100 m jump
+    // gate, 60 km/h ceiling) and must be accepted — the tracker is right to keep
+    // it. It is therefore the save path's job not to leave an 80 m hole in the
+    // permanently-kept geometry. A mean-derived integer stride cannot do that;
+    // the engine `resample` can, because it densifies long legs.
+    const fixes: Fix[] = ride(0, 10);
+    const prev = fixes[fixes.length - 1]!;
+    fixes.push({ lat: prev.lat + DEG_PER_M_LAT * 80, lon: prev.lon, tMs: prev.tMs + 6_000 });
+    const after = fixes[fixes.length - 1]!;
+    for (let i = 1; i <= 10; i++) {
+      fixes.push({
+        lat: after.lat + DEG_PER_M_LAT * SPEED_MPS * i,
+        lon: after.lon,
+        tMs: after.tMs + i * 1000,
+      });
+    }
+
+    const st = fold(fixes);
+    expect(st.acceptedCount).toBe(fixes.length); // nothing rejected
+    expect(st.rejectedJump).toBe(0);
+    expect(st.rejectedFast).toBe(0);
+
+    const payload = buildSavePayload(st, "device-1", "eskate");
+    let maxGap = 0;
+    for (let i = 1; i < payload.track.length; i++) {
+      maxGap = Math.max(
+        maxGap,
+        haversine(payload.track[i - 1] as LatLon, payload.track[i] as LatLon),
+      );
+    }
+    // No adjacent stored point may be further than the target step apart.
+    expect(maxGap).toBeLessThanOrEqual(TRACK_DOWNSAMPLE_M + 0.5);
   });
 });

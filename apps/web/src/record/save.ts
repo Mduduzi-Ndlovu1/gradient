@@ -6,12 +6,14 @@
  * Rules inherited from the WO-P1-C2 hand-off:
  *   - `started_at`/`finished_at` are real timestamps taken from the first and
  *     last accepted fix (the server derives speed from them).
- *   - `track` is downsampled into the §8.2 10–25 m band (TRACK_DOWNSAMPLE_M).
+ *   - `track` is thinned to the stored-spacing target (TRACK_DOWNSAMPLE_M,
+ *     inside the ~10–25 m target) via the engine `resample`, so no adjacent
+ *     gap exceeds 20 m even when the fix stream is irregular.
  *   - `raw_track` keeps the full 1 Hz fidelity as [lat, lon, tSeconds] tuples.
  *   - No client-supplied metric fields: the server recomputes everything
  *     (§11.4), and omitting them is the simplest correct usage.
  */
-import { haversine } from "@gradient/engine";
+import { resample } from "@gradient/engine";
 import type { LatLon } from "@gradient/engine";
 import {
   TRACK_DOWNSAMPLE_M,
@@ -68,29 +70,34 @@ function asLatLon(f: Fix): LatLon {
   return [f.lat, f.lon];
 }
 
+/** 7-decimal quantisation, matching the server's stored WKT precision. */
+function q7(v: number): number {
+  return Math.round(v * 1e7) / 1e7;
+}
+
 /**
- * Thin the 1 Hz polyline into the §8.2 10–25 m band: pick an integer stride
- * `n` from the mean sample spacing, shrinking it whenever one stride would
- * overshoot 25 m. First and last points are always kept (§14.3 depends on
- * the ends). engine `resample` is densify-only — it cannot coalesce segments
- * shorter than the step (true for 1 Hz samples at ≤16.67 m/s), so the record
- * screen carries its own stride-based thinning.
+ * Build the stored `track` from the 1 Hz fixes via the engine `resample`
+ * (SPEC §8.2): it walks the line emitting a point every TRACK_DOWNSAMPLE_M
+ * metres and carries the remainder across vertices, so it coalesces dense
+ * samples AND densifies long legs in one pass.
+ *
+ * The invariant is mechanical and is asserted in the tests: every adjacent gap
+ * in `track` is <= TRACK_DOWNSAMPLE_M (20 m, inside the ~10–25 m target), with
+ * all gaps exactly 20 m except a shorter final remainder. A mean-derived integer
+ * stride cannot offer this — a single long leg (a 6 s GPS dropout at speed)
+ * survives untouched as an 80 m hole in the permanently-kept geometry.
+ *
+ * Output is quantised to 7 decimals, the precision the server's WKT round-trip
+ * stores, so a POST→GET moves no coordinate. Endpoints stay exact.
  */
 export function downsampleTrack(fixes: Fix[]): [number, number][] {
-  const toTrack = (fs: Fix[]): [number, number][] => fs.map((f) => [f.lat, f.lon] as [number, number]);
-  if (fixes.length <= 2) return toTrack(fixes);
-  let totalM = 0;
-  for (let i = 1; i < fixes.length; i++) {
-    totalM += haversine(asLatLon(fixes[i - 1]!), asLatLon(fixes[i]!));
+  if (fixes.length === 0) return [];
+  if (fixes.length <= 2) {
+    return fixes.map((f) => [q7(f.lat), q7(f.lon)] as [number, number]);
   }
-  const meanSpacingM = totalM / (fixes.length - 1);
-  let every = Math.max(1, Math.round(TRACK_DOWNSAMPLE_M / meanSpacingM));
-  while (every > 1 && every * meanSpacingM > 25) every--;
-  const out = toTrack(fixes.filter((_, i) => i % every === 0));
-  const last = asLatLon(fixes[fixes.length - 1]!);
-  const tail = out[out.length - 1]!;
-  if (haversine(tail, last) > 1) out.push(last);
-  return out;
+  return resample(fixes.map(asLatLon), TRACK_DOWNSAMPLE_M).map(
+    (p) => [q7(p[0]), q7(p[1])] as [number, number],
+  );
 }
 
 export function buildSavePayload(s: TrackerState, deviceId: string, mode: RideMode): SavePayload {

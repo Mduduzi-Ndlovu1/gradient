@@ -14,6 +14,7 @@ import {
 import { elevFromRawTrack, terrainClimbM } from "./types.js";
 import { rideVerdict } from "./verdict.js";
 import { RIDE_MODE_LABELS } from "../record/save.js";
+import { TRACK_DOWNSAMPLE_M } from "../record/tracker.js";
 import type { Ride } from "./types.js";
 
 describe("generateSeededRides", () => {
@@ -69,14 +70,14 @@ describe("generateSeededRides", () => {
     }
   });
 
-  it("keeps the raw track at 1 Hz, quantised, with the track as a subset", () => {
+  it("keeps the raw track at 1 Hz, quantised, with the track bounded to the save step", () => {
     for (const r of rides.slice(0, 25)) {
       const raw = r.rawTrack!;
       expect(raw.length).toBe(r.durationS + 1);
       for (let i = 1; i < raw.length; i++) {
         expect(raw[i]![2] - raw[i - 1]![2]).toBe(1); // exactly 1 Hz
       }
-      // track[0] is the first raw sample (downsample keeps index 0 and the ends)
+      // track keeps the exact endpoints of the raw line (§14.3 depends on them)
       expect(r.track[0]![0]).toBe(raw[0]![0]);
       expect(r.track[0]![1]).toBe(raw[0]![1]);
       const lastTrack = r.track[r.track.length - 1]!;
@@ -88,7 +89,8 @@ describe("generateSeededRides", () => {
         expect(Math.round(lat * 1e7) / 1e7).toBe(lat);
         expect(Math.round(lon * 1e7) / 1e7).toBe(lon);
       }
-      // track legs never approach the 100 m jump gate; mean stays in the band
+      // The save path resamples every point to the §8.2 target step, so NO leg
+      // may exceed it — this is the invariant the P1 sign-off found missing.
       let maxLeg = 0;
       let totalLeg = 0;
       for (let i = 1; i < r.track.length; i++) {
@@ -96,7 +98,7 @@ describe("generateSeededRides", () => {
         if (d > maxLeg) maxLeg = d;
         totalLeg += d;
       }
-      expect(maxLeg).toBeLessThan(100);
+      expect(maxLeg).toBeLessThanOrEqual(TRACK_DOWNSAMPLE_M + 0.5);
       expect(totalLeg / (r.track.length - 1)).toBeLessThanOrEqual(25);
     }
   });

@@ -14,8 +14,8 @@
  *    server's WKT round-trip stores (`toWktLineString`), so a seeded ride
  *    survives a real POST→GET round trip without a single metric moving;
  *  - the `track` polyline is produced by the record screen's own
- *    `downsampleTrack` (the real save path, §8.2 band), not a parallel
- *    implementation;
+ *    `downsampleTrack` (the real save path — resampled to the §8.2 step and
+ *    7-dp quantised), not a parallel implementation;
  *  - ~60% of rides carry terrain as the optional 4th raw-sample slot
  *    ([lat, lon, t, elevM]) — the §12.4-ready shape the api schema already
  *    accepts and round-trips. The rest are plain 3-tuples, exactly what
