@@ -22,6 +22,13 @@ jobs:
       - run: pnpm --filter web build
       - run: pnpm --filter api typecheck
       - run: pnpm --filter api test
+      # Engine-parity gate (WO-P1-D2, PLAN.md §15.2): a persisted ride's stored
+      # battery_wh_used must match a fresh `@gradient/engine` recompute inside the
+      # SPEC 5% oracle band. The engine suite pins it to the engine's own surface;
+      # the api suite drives the same fixtures through the real `recomputeRide`
+      # path (WO-P1-C2). Both run the explicit failing fixture and must reject it.
+      - run: pnpm --filter @gradient/engine exec vitest run test/engine-parity.test.ts
+      - run: pnpm --filter api exec vitest run test/engine-parity-gate.test.ts
       - run: pnpm --filter api build
 
   api-integration:
@@ -53,4 +60,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter api migrate
-      - run: pnpm --filter api test
+      # Live-PG suites + rides coverage gate (≥80%, vitest.config.ts).
+      - run: pnpm --filter api test:coverage
