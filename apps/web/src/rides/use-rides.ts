@@ -2,8 +2,16 @@
  * Ride history state (WO-P1-A2): loads pages from the api when a session can
  * see one, falls back to the seeded demo rides when it cannot (P1 web has no
  * login surface yet — the fallback is explicit and visible, not silent).
+ *
+ * The initial load deliberately uses a per-effect `cancelled` token rather than
+ * a "have I started yet" ref. Under <StrictMode> (see src/main.tsx) React runs
+ * the effect twice in dev: a ref guard would let the first run start the fetch
+ * and then discard its result via the cleanup flag, leaving `loading` stuck
+ * true forever. The token pattern is safe because the second run owns the state
+ * update that lands. e2e/record-history.spec.ts guards against a regression of
+ * this, which unit tests could not see (they render without StrictMode).
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { RidesApiError, fetchRidesPage } from "./api.js";
 import type { RidesApi } from "./api.js";
 import type { Ride } from "./types.js";
@@ -33,7 +41,6 @@ export function useRideHistory(source: RideHistorySource): RideHistoryState {
   const [notice, setNotice] = useState<string | null>(null);
   const [origin, setOrigin] = useState<"api" | "demo">(api ? "api" : "demo");
   const [nextCursor, setNextCursor] = useState<string | null>(null);
-  const started = useRef(false);
 
   const toDemo = useCallback(
     (reason: string | null) => {
@@ -47,8 +54,6 @@ export function useRideHistory(source: RideHistorySource): RideHistoryState {
   );
 
   useEffect(() => {
-    if (started.current) return;
-    started.current = true;
     if (!api) {
       toDemo(null);
       return;
