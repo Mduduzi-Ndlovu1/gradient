@@ -1,0 +1,96 @@
+/* Gradient design tokens — dark by default. */
+:root {
+  --bg: #0b0f12;
+  --bg-elev: #141a1f;
+  --bg-elev-2: #1c242b;
+  --border: #263038;
+  --border-strong: #3a4650;
+  --text: #e8edf2;
+  --text-muted: #9aa6b2;
+  --text-dim: #6b7785;
+  --accent: #3ddc97;
+  --accent-strong: #2bb87a;
+  --accent-contrast: #062014;
+  --danger: #ff5a5f;
+  --warn: #ffb020;
+  --ok: #3ddc97;
+  --stop: #ff5a5f;
+
+  --grade-flat: #3ddc97;
+  --grade-moderate: #ffb020;
+  --grade-steep: #ff7a3d;
+  --grade-extreme: #ff3d4a;
+  --grade-descent: #4a9eff;
+
+  --font-sans: "Inter", "SF Pro Text", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 40px;
+  --text-display: 56px;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --s-5: 20px; --s-6: 24px; --s-7: 32px; --s-8: 48px;
+
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.5);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,.6);
+
+  --dur-fast: 120ms; --dur-base: 200ms; --dur-slow: 320ms;
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f4f6f8;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #eef1f4;
+  --border: #d8dee4;
+  --border-strong: #b8c2cc;
+  --text: #0e1419;
+  --text-muted: #4a5560;
+  --text-dim: #7a8590;
+  --accent: #1fa86a;
+  --accent-strong: #178a56;
+  --accent-contrast: #ffffff;
+  --danger: #d93a3f;
+  --warn: #c98a00;
+  --ok: #1fa86a;
+  --stop: #d93a3f;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) { /* inherit light if no explicit choice */ }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+button { font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+a { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
