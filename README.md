@@ -1,5 +1,7 @@
 # Gradient
 
+**Live app (working prototype):** [mduduzi-ndlovu1.github.io/gradient](https://mduduzi-ndlovu1.github.io/gradient/) — hosted on GitHub Pages from the `gh-pages` branch (`index.html`, `manifest.webmanifest`, `sw.js`).
+
 Strava-class activity tracking for electric skateboards — with
 battery-physics-on-route instead of just speed. See **PLAN.md** (source of
 truth: architecture, stack, delivery plan, risks) and **SPEC.md** (physics
