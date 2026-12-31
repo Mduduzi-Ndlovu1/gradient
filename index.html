@@ -1,0 +1,3032 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient — micromobility route lab</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#131719">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0%25'%20stop-color='%23C3D9CB'/%3E%3Cstop%20offset='45%25'%20stop-color='%238FB39C'/%3E%3Cstop%20offset='100%25'%20stop-color='%235F7F6C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='512'%20height='512'%20rx='85'%20fill='%23131719'/%3E%3Crect%20x='96'%20y='96'%20width='320'%20height='320'%20rx='70'%20fill='url(%23g)'/%3E%3Cg%20transform='translate(162,160)%20scale(8)'%3E%3Cpath%20d='M13%202%204.5%2013.5H11L9.5%2022%2019%2010h-6.5L13%202z'%20fill='%230E1712'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gradient">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+  :root{
+    --surface:#131719; --surface-2:#1b2125; --surface-hover:#242c31;
+    --border:#2d353b; --ink:#edf2ef; --dim:#9aa8ad;
+    --green:#2fbf71; --green-tint:rgba(47,191,113,.14);
+    --amber:#ffb224; --amber-tint:rgba(255,178,36,.14);
+    --red:#ff5a52; --red-tint:rgba(255,90,82,.14);
+    --oxblood:#4a1420; --rust:#b5502e; --ochre:#c98a2c; --moss:#6b8f4e; --sage:#8fae7a;
+    /* Primary accent: a muted, desaturated green — brand colour is back,
+       but blended into the dark surfaces rather than a bright/neon pop.
+       Deliberately more muted and a touch cooler than --green (#2fbf71,
+       the vivid emerald used for verdict OK / online status) so the two
+       stay visually distinct: bright saturated emerald reads as "status:
+       good", muted sage-forest reads as "brand/interactive". Filled
+       surfaces use the gradient, text/icons/borders use the flat
+       --accent. Semantic status colours (green/amber/red above) stay
+       untouched regardless — those carry meaning, brand colour shouldn't
+       borrow their signal. */
+    --accent:#8FB39C; --accent-dim:#5F7F6C; --accent-ink:#0E1712;
+    --accent-soft:rgba(143,179,156,.14);
+    --accent-gradient:linear-gradient(135deg,#C3D9CB 0%,#8FB39C 45%,#5F7F6C 100%);
+    --accent-gradient-hover:linear-gradient(135deg,#D2E4D8 0%,#9FC1AB 45%,#6E907B 100%);
+    --accent-gradient-soft:linear-gradient(135deg,rgba(143,179,156,.16),rgba(95,127,108,.06));
+    --ease-spring:cubic-bezier(.32,.72,0,1); --ease-out:cubic-bezier(.2,.7,.3,1);
+    --dur-1:.15s; --dur-2:.3s; --dur-3:.45s;
+    --shadow:0 8px 28px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.06) inset;
+    --radius-panel:16px; --radius-card:10px; --radius-pill:999px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;background:#0c0f10;color:var(--ink);
+    font-family:"Roboto",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;}
+  body{overflow:hidden;}
+  a{color:var(--accent);}
+
+  /* full-bleed night map — dark asphalt base so the volt UI + gradient route glow */
+  #map{position:fixed;inset:0;z-index:0;background:#0c0f10;}
+  /* OSM tiles are light by default — invert to derive the dark look
+     instead of depending on a paid dark basemap (see ensureMap()). */
+  #map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.94) contrast(.88) saturate(.7);}
+  #map::after{content:"";position:absolute;inset:0;z-index:500;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.42) 100%);}
+  .leaflet-control-zoom{box-shadow:var(--shadow) !important;border:1px solid var(--border) !important;border-radius:10px !important;overflow:hidden;}
+  .leaflet-control-zoom a{background:var(--surface-2) !important;color:var(--ink) !important;border-color:var(--border) !important;}
+  .leaflet-control-zoom a:hover{background:var(--surface-hover) !important;color:var(--accent) !important;}
+  .leaflet-control-attribution{font-size:10px;background:rgba(12,15,16,.85) !important;color:var(--dim) !important;}
+  .leaflet-control-attribution a{color:var(--dim) !important;}
+  .route-glow{filter:drop-shadow(0 0 6px rgba(0,0,0,.7));}
+  .route-casing{filter:drop-shadow(0 0 8px rgba(0,0,0,.8));}
+
+  .panel{
+    position:fixed;top:12px;left:12px;bottom:12px;width:400px;max-width:calc(100vw - 24px);
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-panel);box-shadow:var(--shadow);
+    z-index:10;display:flex;flex-direction:column;overflow:hidden;
+  }
+  .panel::before{content:"";display:block;height:3px;background:var(--accent-gradient);
+    box-shadow:0 0 12px rgba(143,179,156,.55);}
+  .panel-scroll{overflow-y:auto;flex:1;scrollbar-color:var(--border) transparent;}
+
+  /* Stop inputs stay pinned to the top of the scrollable panel — otherwise
+     scrolling down through presets/saved trips/ride modes carries the
+     location fields out of view with nothing marking where they went. */
+  .stickystops{position:sticky;top:0;z-index:6;background:var(--surface);
+    padding-top:2px;box-shadow:0 12px 16px -12px rgba(0,0,0,.6);}
+
+  .brand{display:flex;align-items:center;gap:12px;padding:16px 16px 10px;}
+  .brand .dot{width:34px;height:34px;border-radius:10px;background:var(--accent-gradient);
+    display:flex;align-items:center;justify-content:center;flex:none;
+    box-shadow:0 0 0 1px rgba(143,179,156,.4), 0 0 16px rgba(143,179,156,.25);}
+  .brand .dot svg{width:19px;height:19px;fill:var(--accent-ink);}
+  .brand h1{margin:0;font-size:1.05rem;font-weight:700;color:var(--ink);letter-spacing:.14em;text-transform:uppercase;}
+  .brand p{margin:2px 0 0;font-size:.7rem;color:var(--dim);letter-spacing:.02em;text-transform:uppercase;}
+
+  .netbadge{flex:none;display:flex;align-items:center;gap:5px;font-size:.62rem;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:var(--radius-pill);
+    border:1px solid var(--border);color:var(--dim);background:var(--surface-2);white-space:nowrap;}
+  .netbadge .pip{width:6px;height:6px;border-radius:50%;background:var(--green);}
+  .netbadge.off{color:var(--amber);border-color:rgba(255,178,36,.4);}
+  .netbadge.off .pip{background:var(--amber);box-shadow:0 0 6px rgba(255,178,36,.7);}
+
+  .installcard{position:relative;display:flex;gap:12px;align-items:flex-start;margin:0 16px 14px;
+    padding:14px 40px 14px 14px;background:var(--surface-2);border:1px solid var(--border);
+    border-radius:var(--radius-card);animation:rise var(--dur-2) var(--ease-spring);}
+  .installcard .dot{flex:none;width:38px;height:38px;border-radius:10px;background:var(--accent-gradient);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 1px rgba(143,179,156,.4), 0 0 16px rgba(143,179,156,.2);}
+  .installcard .dot svg{width:21px;height:21px;fill:var(--accent-ink);}
+  .installcard-body{flex:1;min-width:0;}
+  .installcard-body strong{display:block;font-size:.88rem;color:var(--ink);}
+  .installcard-body p{margin:3px 0 10px;font-size:.78rem;color:var(--dim);line-height:1.4;}
+  .installcard-actions{display:flex;gap:8px;align-items:center;}
+  .installcard-go{width:auto;padding:9px 16px;font-size:.78rem;}
+  .installcard-dismiss{background:none;border:none;color:var(--dim);font-size:.78rem;font-weight:600;
+    cursor:pointer;font-family:inherit;padding:9px 4px;}
+  .installcard-dismiss:hover{color:var(--ink);}
+  .installcard-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:none;background:none;
+    border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--dim);}
+  .installcard-x:hover{color:var(--ink);background:var(--surface-hover);}
+  .installcard-x svg{width:13px;height:13px;fill:currentColor;}
+
+  .trips{display:flex;flex-direction:column;gap:6px;padding:2px 0 12px;}
+  .trip{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--border);
+    border-radius:var(--radius-card);background:var(--surface-2);cursor:pointer;text-align:left;width:100%;}
+  .trip:hover{border-color:var(--accent);}
+  .trip svg{flex:none;width:15px;height:15px;fill:var(--accent);}
+  .trip .tmain{flex:1;min-width:0;}
+  .trip .troute{display:block;max-width:100%;font-size:.78rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .trip .tmeta{display:block;max-width:100%;font-size:.66rem;color:var(--dim);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .trip .del{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;color:var(--dim);font-size:14px;}
+  .trip .del:hover{background:var(--surface-hover);color:var(--red);}
+  .offlinehint{font-size:.7rem;color:var(--amber);background:var(--amber-tint);border:1px solid rgba(255,178,36,.4);
+    border-radius:var(--radius-card);padding:9px 10px;margin-bottom:10px;line-height:1.4;}
+
+  form.plan{padding:4px 16px 12px;}
+
+  .searchbox{position:relative;padding:4px 0;}
+  .searchrow{display:flex;align-items:center;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-card);
+    margin-bottom:8px;padding:0 4px 0 12px;transition:border-color .15s, background .15s;}
+  .searchrow:focus-within{background:#20272c;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+  .searchrow .marker{flex:none;width:18px;height:18px;display:flex;align-items:center;justify-content:center;}
+  .searchrow input{flex:1;min-width:0;border:none;background:transparent;padding:11px 6px;font-size:.9rem;
+    font-family:inherit;color:var(--ink);outline:none;}
+  .searchrow input::placeholder{color:var(--dim);}
+
+  .waypoint-dot{width:9px;height:9px;border-radius:50%;border:2px solid var(--dim);background:transparent;}
+
+  .rail{position:absolute;left:21px;width:0;border-left:2px dotted #3d464c;}
+
+  .rowbtn{flex:none;width:28px;height:28px;border:none;background:transparent;border-radius:50%;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--dim);}
+  .rowbtn:hover{background:var(--surface-hover);color:var(--ink);}
+  .rowbtn svg{width:15px;height:15px;fill:currentColor;}
+  .rowbtn.save.saved{color:#f9ab00;}
+  .rowbtn.save.saved svg{fill:#f9ab00;}
+
+  .add-stop{background:none;border:1px dashed var(--border);border-radius:var(--radius-card);cursor:pointer;color:var(--dim);font-size:.78rem;
+    font-family:inherit;font-weight:500;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:10px;padding:9px 10px 9px;width:100%;text-align:left;}
+  .add-stop:hover{color:var(--accent);border-color:var(--accent);}
+  .add-stop .plus{flex:none;width:18px;height:18px;display:flex;align-items:center;justify-content:center;}
+  .add-stop svg{width:16px;height:16px;fill:currentColor;}
+
+  /* Distinct cards per logical group — spacing scale is 8/10/14px
+     throughout, matching the rest of the panel rather than inventing new
+     values. Sections that can be empty (Saved trips) toggle .hidden on the
+     whole card via JS, not just an inner label, so no empty shell lingers. */
+  .panel-card{background:var(--surface-2);border:1px solid var(--border);
+    border-radius:var(--radius-card);padding:14px;margin:0 0 14px;}
+  .panel-card > .sectionlabel:first-child{margin-top:0;}
+  .panel-card .presets{padding:0;}
+  .panel-card .tmodes{padding:0;}
+
+  .stops-actions{display:flex;gap:8px;align-items:stretch;}
+  .stops-actions .add-stop{flex:1 1 auto;width:auto;}
+
+  .swapbtn{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;
+    border:1px solid var(--border);background:var(--surface-2);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);color:var(--dim);}
+  .swapbtn:hover{background:var(--surface-hover);color:var(--accent);border-color:var(--accent);}
+  .swapbtn svg{width:16px;height:16px;fill:currentColor;}
+
+  .presets{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px;}
+  .preset-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 8px 6px 10px;
+    border:1px solid var(--border);border-radius:var(--radius-pill);font-size:.78rem;color:var(--ink);
+    background:var(--surface-2);cursor:pointer;}
+  .preset-chip:hover{border-color:var(--accent);}
+  .preset-chip svg{width:12px;height:12px;fill:var(--accent);}
+  .preset-chip .del{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;color:var(--dim);font-size:14px;}
+  .preset-chip .del:hover{background:var(--surface-hover);color:var(--red);}
+
+  .locatebtn{flex:none;background:none;border:1px dashed var(--border);border-radius:var(--radius-card);
+    cursor:pointer;color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;font-family:inherit;display:inline-flex;align-items:center;gap:6px;
+    padding:9px 12px;white-space:nowrap;}
+  .locatebtn svg{width:14px;height:14px;fill:currentColor;}
+  .locatebtn:hover{border-color:var(--accent);background:var(--accent-soft);}
+
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;}
+  .chip{flex:none;}
+  .chip input{position:absolute;opacity:0;pointer-events:none;}
+  .chip label{display:block;padding:8px 14px;border:1px solid var(--border);border-radius:var(--radius-pill);
+    font-size:.78rem;color:var(--dim);cursor:pointer;white-space:nowrap;user-select:none;background:var(--surface-2);}
+  .chip label strong{color:var(--ink);font-weight:700;}
+  .chip input:checked + label{background:var(--accent-gradient);border-color:var(--accent);color:var(--accent-ink);font-weight:700;}
+  .chip input:checked + label strong{color:var(--accent-ink);}
+  .chip input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .tmodes{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 12px;}
+  .tmode{position:relative;flex:1 1 0;min-width:70px;}
+  .tmode input{position:absolute;opacity:0;pointer-events:none;}
+  .tmode label{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px;
+    border:1px solid var(--border);border-radius:var(--radius-card);font-size:.68rem;font-weight:700;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--dim);cursor:pointer;background:var(--surface-2);}
+  .tmode label svg{width:20px;height:20px;fill:currentColor;}
+  .tmode input:checked + label{background:var(--accent-gradient);border-color:var(--accent);color:var(--accent-ink);}
+  .tmode input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .onboard{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(6,8,9,.72);padding:16px;}
+  .ocard{width:440px;max-width:100%;max-height:88vh;overflow-y:auto;background:var(--surface);
+    border:1px solid var(--border);border-radius:var(--radius-panel);box-shadow:var(--shadow);
+    padding:20px 18px 18px;}
+  .ocard::before{content:"";display:block;height:3px;margin:-20px -18px 14px;background:var(--accent-gradient);
+    border-radius:var(--radius-panel) var(--radius-panel) 0 0;}
+  .osection{font-size:.66rem;color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-weight:700;margin:0 0 6px;}
+  .ocard h2{margin:0;font-size:1.3rem;letter-spacing:.02em;}
+  .osub{font-size:.82rem;color:var(--dim);line-height:1.5;margin:8px 0 14px;}
+  .omodes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px;}
+  .ogroup{grid-column:1 / -1;font-size:.66rem;color:var(--accent);text-transform:uppercase;
+    letter-spacing:.16em;font-weight:700;margin:6px 0 -2px;}
+  .ogroup:first-child{margin-top:0;}
+  .omode{position:relative;}
+  .omode input{position:absolute;opacity:0;pointer-events:none;}
+  .omode label{display:block;padding:12px;border:1px solid var(--border);border-radius:var(--radius-card);
+    cursor:pointer;background:var(--surface-2);}
+  .omode label svg{width:22px;height:22px;fill:var(--accent);}
+  .omode label strong{display:block;font-size:.86rem;margin:6px 0 2px;}
+  .omode label span{font-size:.72rem;color:var(--dim);line-height:1.4;display:block;}
+  .omode input:checked + label{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:#20272c;}
+  .omode input:checked + label strong{color:var(--accent);}
+  .omode input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px;}
+  @media (min-width:641px){ .onboard{align-items:center;} }
+
+  button.go{
+    width:100%;padding:13px;border:none;border-radius:var(--radius-card);background:var(--accent-gradient);
+    color:var(--accent-ink);font-weight:700;font-size:.88rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  button.go:disabled{opacity:.5;cursor:wait;}
+  button.go:hover:not(:disabled){background:var(--accent-gradient-hover);}
+  button.go .bolt{width:16px;height:16px;fill:currentColor;flex:none;}
+  button.go{transition:transform var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);}
+  button.go:active:not(:disabled){transform:scale(.98);}
+  .chip label, .tmode label, .omode label{transition:transform var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);}
+  .chip label:active, .tmode label:active, .omode label:active{transform:scale(.97);}
+  .preset-chip, .rowbtn, .swapbtn, .add-stop, .locatebtn, .locate-fab{transition:transform var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);}
+  .locate-fab:active, .swapbtn:active{transform:scale(.94);}
+  input:focus-visible, select:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .status.busy::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 1s steps(4) infinite;}
+  @keyframes dots{0%{content:"";}25%{content:".";}50%{content:"..";}75%{content:"...";}}
+
+  .results:not(.hidden) .verdict{animation:rise var(--dur-2) var(--ease-spring);}
+  .results:not(.hidden) .stat{animation:rise var(--dur-2) var(--ease-spring) backwards;}
+  .results:not(.hidden) .stat:nth-child(2){animation-delay:.05s;}
+  .results:not(.hidden) .stat:nth-child(3){animation-delay:.1s;}
+  .results:not(.hidden) .stat:nth-child(4){animation-delay:.15s;}
+  .results:not(.hidden) #profile{animation:fade var(--dur-3) var(--ease-out);}
+  .results:not(.hidden) #profile path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw .9s var(--ease-out) .1s forwards;}
+  @keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  @keyframes fade{from{opacity:0;}to{opacity:1;}}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px);}to{opacity:1;transform:none;}}
+  .ocard{animation:pop var(--dur-3) var(--ease-spring);}
+  .route-glow{filter:drop-shadow(0 0 6px rgba(0,0,0,.7));animation:fade var(--dur-3) var(--ease-out);}
+
+  .grabber{display:none;}
+
+  @media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+  }
+
+  .status{font-size:.78rem;color:var(--dim);margin-top:8px;min-height:1.1em;}
+  .status.err{color:var(--red);}
+
+  .divider{height:1px;background:var(--border);margin:4px 16px;}
+
+  .results{padding:12px 16px 20px;}
+  .hidden{display:none !important;}
+
+  .verdict{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:var(--radius-card);margin-bottom:12px;border:1px solid var(--border);}
+  .verdict.ok{background:var(--green-tint);border-color:rgba(47,191,113,.4);}
+  .verdict.caution{background:var(--amber-tint);border-color:rgba(255,178,36,.4);}
+  .verdict.stop{background:var(--red-tint);border-color:rgba(255,90,82,.45);}
+  .verdict .badge{font-weight:700;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;
+    padding:3px 8px;border-radius:4px;white-space:nowrap;flex:none;margin-top:1px;}
+  .verdict.ok .badge{background:var(--green);color:#06130c;}
+  .verdict.caution .badge{background:var(--amber);color:#1a1200;}
+  .verdict.stop .badge{background:var(--red);color:#1c0605;}
+  .verdict p{margin:0;font-size:.83rem;line-height:1.45;color:var(--ink);}
+
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px;}
+  .stat{background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius-card);padding:10px 11px;}
+  .stat .v{font-size:1.1rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .stat .k{font-size:.66rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+
+  .sectionlabel{font-size:.68rem;color:var(--accent);text-transform:uppercase;letter-spacing:.14em;
+    font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:8px;}
+  .sectionlabel::after{content:"";flex:1;height:1px;background:var(--border);}
+
+  .routeopts{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+  .routeopt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;
+    background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-card);
+    padding:9px 11px;cursor:pointer;transition:border-color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);}
+  .routeopt:hover{border-color:var(--accent);}
+  .routeopt.active{border-color:var(--accent);background:var(--surface-3, var(--surface-2));}
+  .routeopt .rmain{flex:1;min-width:0;}
+  .routeopt .rname{font-size:.78rem;font-weight:700;color:var(--ink);}
+  .routeopt .rmeta{font-size:.68rem;color:var(--dim);margin-top:1px;}
+  .routeopt .rbadge{flex:none;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    padding:3px 8px;border-radius:var(--radius-pill);}
+  .routeopt .rbadge.ok{background:var(--green);color:#06130c;}
+  .routeopt .rbadge.caution{background:var(--amber);color:#1a1200;}
+  .routeopt .rbadge.stop{background:var(--red);color:#1c0605;}
+
+  /* ---------- Strava-style layer: tab bar, views, rides, stats, segments ---------- */
+  .tabbar{flex:none;display:flex;gap:4px;padding:8px 12px 10px;border-top:1px solid var(--border);background:var(--surface-2);}
+  .tabbtn{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;border:none;background:transparent;
+    color:var(--dim);font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+    font-family:inherit;padding:6px 2px;border-radius:var(--radius-card);}
+  .tabbtn svg{width:18px;height:18px;fill:currentColor;}
+  .tabbtn:hover{color:var(--ink);background:var(--surface-hover);}
+  .tabbtn.active{color:var(--accent-ink);background:var(--accent-gradient);}
+  .tabbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .view{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,8,9,.7);padding:16px;}
+  .view-card{width:520px;max-width:100%;max-height:92dvh;display:flex;flex-direction:column;background:var(--surface);
+    border:1px solid var(--border);border-radius:var(--radius-panel);box-shadow:var(--shadow);overflow:hidden;animation:pop var(--dur-3) var(--ease-spring);}
+  .view-card::before{content:"";display:block;height:3px;background:var(--accent-gradient);}
+  .view-head{display:flex;align-items:center;gap:10px;padding:12px 14px 10px;border-bottom:1px solid var(--border);}
+  .view-head h2{margin:0;font-size:1rem;letter-spacing:.02em;flex:1;min-width:0;}
+  .view-back{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface-2);
+    color:var(--ink);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+    font-family:inherit;padding:6px 10px;border-radius:var(--radius-pill);}
+  .view-back svg{width:12px;height:12px;fill:currentColor;}
+  .view-back:hover{border-color:var(--accent);color:var(--accent);}
+  .view-back:disabled{opacity:.45;cursor:not-allowed;}
+  .view-back:disabled:hover{border-color:var(--border);color:var(--ink);}
+  .view-body{overflow-y:auto;padding:12px 14px 16px;scrollbar-color:var(--border) transparent;}
+  @media (min-width:641px){.view{align-items:center;}}
+
+  .ride-row{position:relative;margin-bottom:8px;}
+  .ride{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;
+    background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-card);
+    padding:10px 44px 10px 11px;cursor:pointer;transition:border-color var(--dur-1) var(--ease-out),background var(--dur-1) var(--ease-out);}
+  .ride:hover{border-color:var(--accent);}
+  .ride .rdot{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .ride .rdot svg{width:16px;height:16px;fill:var(--accent-ink);}
+  .ride .rdot.ok{background:var(--green);} .ride .rdot.caution{background:var(--amber);} .ride .rdot.stop{background:var(--red);}
+  .ride .rmain{flex:1;min-width:0;}
+  .ride .rname2{display:block;font-size:.82rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ride .rmeta2{display:block;font-size:.66rem;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ride .rstat{flex:none;text-align:right;}
+  .ride .rstat b{display:block;font-size:.78rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .ride .rstat span{font-size:.6rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;}
+  .ride-share{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--surface-hover);}
+
+  .statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px;}
+  .statgrid .stat{border-left-width:3px;}
+  .sectiontitle{font-size:.66rem;color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:8px;}
+  .sectiontitle::after{content:"";flex:1;height:1px;background:var(--border);}
+
+  .weekbar{height:8px;border-radius:999px;background:var(--surface-hover);overflow:hidden;margin:6px 0 14px;}
+  .weekbar i{display:block;height:100%;border-radius:999px;background:var(--accent-gradient);transition:width var(--dur-2) var(--ease-out);}
+
+  .ach{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--border);border-radius:var(--radius-card);
+    background:var(--surface-2);margin-bottom:8px;}
+  .ach .aico{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent-gradient);}
+  .ach .aico svg{width:16px;height:16px;fill:var(--accent-ink);}
+  .ach.locked{opacity:.55;filter:saturate(.2);}
+  .ach.locked .aico{background:var(--surface-hover);}
+  .ach.locked .aico svg{fill:var(--dim);}
+  .ach .aname{flex:1;min-width:0;}
+  .ach .aname b{display:block;font-size:.8rem;color:var(--ink);}
+  .ach .aname span{display:block;font-size:.68rem;color:var(--dim);line-height:1.35;}
+  .ach .adate{flex:none;font-size:.62rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;}
+
+  .seg{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;
+    background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 11px;cursor:pointer;margin-bottom:8px;}
+  .seg:hover{border-color:var(--accent);}
+  .seg .sflag{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-gradient);display:flex;align-items:center;justify-content:center;}
+  .seg .sflag svg{width:15px;height:15px;fill:var(--accent-ink);}
+  .seg .smain{flex:1;min-width:0;}
+  .seg .sname{display:block;font-size:.82rem;font-weight:700;color:var(--ink);}
+  .seg .smeta{display:block;font-size:.66rem;color:var(--dim);margin-top:2px;}
+  .seg .spr{flex:none;text-align:right;}
+  .seg .spr b{display:block;font-size:.8rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;}
+  .seg .spr span{display:block;font-size:.6rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;}
+
+  .lb{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-card);
+    margin-bottom:6px;background:var(--surface-2);}
+  .lb.pr{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+  .lb .lrank{flex:none;width:22px;text-align:center;font-weight:700;font-size:.8rem;color:var(--dim);font-variant-numeric:tabular-nums;}
+  .lb.pr .lrank{color:var(--accent);}
+  .lb .lmain{flex:1;min-width:0;}
+  .lb .lname{display:block;font-size:.74rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .lb .lmeta{display:block;font-size:.62rem;color:var(--dim);margin-top:1px;}
+  .lb .ltime{flex:none;font-size:.8rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .lb .lest{flex:none;font-size:.56rem;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.05em;
+    border:1px solid rgba(255,178,36,.4);padding:2px 5px;border-radius:4px;}
+
+  /* Collapsible section — grid-template-rows 0fr<->1fr animates to/from a
+     dynamic, content-dependent height with no JS scrollHeight measuring.
+     prefers-reduced-motion is already handled globally further up. */
+  .collapse-header{width:100%;display:flex;align-items:center;gap:8px;background:none;
+    border:none;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;text-align:left;}
+  .collapse-header .sectionlabel{margin:0;flex:1;}
+  .collapse-header .sectionlabel::after{display:none;}
+  .collapse-header .chev{flex:none;width:16px;height:16px;fill:var(--dim);
+    transition:transform var(--dur-2) var(--ease-spring), fill var(--dur-1) var(--ease-out);}
+  .collapse-header[aria-expanded="false"] .chev{transform:rotate(-90deg);}
+  .collapse-header:hover .chev{fill:var(--accent);}
+  .collapse-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--dur-2) var(--ease-spring);}
+  .collapse-body.collapsed{grid-template-rows:0fr;}
+  .collapse-inner{overflow:hidden;min-height:0;}
+  .collapse-inner > .trips{padding:10px 0 0;}
+
+  #profile{width:100%;height:130px;display:block;background:#0c0f10;border:1px solid var(--border);border-radius:var(--radius-card);}
+
+  .legend{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:10px;font-size:.68rem;color:var(--dim);}
+  .legend span{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);padding:3px 8px;border-radius:var(--radius-pill);}
+  .legend i{width:8px;height:8px;border-radius:50%;display:inline-block;}
+
+  .legal{position:relative;font-size:.7rem;line-height:1.5;color:var(--dim);padding:12px 44px 16px 16px;border-top:1px solid var(--border);background:#101415;}
+  .legal strong{color:var(--ink);}
+  .legal-x{position:absolute;top:4px;right:4px;width:40px;height:40px;border:none;background:transparent;
+    border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--dim);}
+  .legal-x:hover{color:var(--ink);background:var(--surface-hover);}
+  .legal-x svg{width:14px;height:14px;fill:currentColor;}
+  .legal-mini{width:100%;border:none;border-top:1px solid var(--border);background:#101415;color:var(--dim);
+    font-size:.72rem;font-family:inherit;padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    cursor:pointer;text-align:left;}
+  .legal-mini:hover{color:var(--accent);}
+  .legal-mini strong{color:var(--ink);}
+
+  .locate-fab{position:fixed;z-index:10;width:42px;height:42px;border-radius:50%;background:var(--surface-2);
+    border:1px solid var(--border);box-shadow:var(--shadow);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--dim);}
+  .locate-fab svg{width:20px;height:20px;fill:currentColor;}
+  .locate-fab:hover{color:var(--accent);border-color:var(--accent);}
+  .recenter-fab{color:var(--accent-ink);background:var(--accent-gradient);border-color:var(--accent);}
+  .recenter-fab:hover{color:var(--accent-ink);border-color:var(--accent);filter:brightness(1.08);}
+
+  #drawToggleBtn.active{color:var(--accent-ink);background:var(--accent-gradient);border-color:var(--accent);border-style:solid;}
+
+  .draw-toolbar{position:fixed;z-index:20;left:50%;bottom:16px;transform:translateX(-50%);
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:calc(100vw - 24px);
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-pill);
+    box-shadow:var(--shadow);padding:8px 8px 8px 16px;}
+  .draw-toolbar #drawCount{font-size:.78rem;font-weight:700;color:var(--accent);white-space:nowrap;}
+  .draw-toolbar .draw-hint{font-size:.76rem;color:var(--dim);white-space:nowrap;}
+  .draw-toolbar .draw-actions{display:flex;gap:6px;}
+  .draw-toolbar button{border:1px solid var(--border);background:var(--surface-2);color:var(--ink);
+    font-size:.76rem;font-weight:600;padding:7px 12px;border-radius:var(--radius-pill);cursor:pointer;
+    font-family:inherit;white-space:nowrap;}
+  .draw-toolbar button:hover{border-color:var(--accent);color:var(--accent);}
+  .draw-toolbar #drawFinishBtn{background:var(--accent-gradient);color:var(--accent-ink);border-color:var(--accent);}
+  .draw-toolbar #drawFinishBtn:hover{filter:brightness(1.08);color:var(--accent-ink);}
+  .draw-toolbar button:disabled{opacity:.4;cursor:not-allowed;}
+  .draw-toolbar button:disabled:hover{border-color:var(--border);color:var(--ink);filter:none;}
+  .rec-dot{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;
+    animation:rec-pulse 1.2s ease-in-out infinite;}
+  @keyframes rec-pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  #recordToggleBtn.active{color:var(--red);border-color:var(--red);}
+  @media (max-width:640px){ .draw-toolbar .draw-hint{display:none;} }
+
+  .ac-list{position:fixed;z-index:40;background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius-card);box-shadow:var(--shadow);overflow:hidden;max-height:240px;overflow-y:auto;}
+  .ac-item{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;cursor:pointer;
+    font-size:.82rem;color:var(--ink);line-height:1.35;border-bottom:1px solid var(--border);}
+  .ac-item:last-child{border-bottom:none;}
+  .ac-item svg{flex:none;width:14px;height:14px;fill:var(--dim);margin-top:2px;}
+  .ac-item:hover, .ac-item.active{background:var(--surface-2);}
+  .ac-item.active{color:var(--accent);}
+  .ac-item.active svg{fill:var(--accent);}
+  .ac-empty{padding:10px 11px;font-size:.78rem;color:var(--dim);}
+
+  .tracker{margin-bottom:14px;}
+  .trackbtn{width:100%;padding:11px;border-radius:var(--radius-card);border:1px solid var(--accent);
+    background:transparent;color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:.08em;
+    text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    gap:8px;font-family:inherit;}
+  .trackbtn svg{width:15px;height:15px;fill:currentColor;}
+  .trackbtn:hover{background:rgba(255,255,255,.08);}
+  .trackbtn.active{background:var(--accent-gradient);color:var(--accent-ink);}
+  .trackstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;}
+  .trackstats .stat{padding:8px 9px;}
+  .trackstats .v{font-size:.95rem;}
+  .trackmsg{font-size:.72rem;color:var(--dim);margin-top:6px;min-height:1.1em;}
+  .trackmsg.warn{color:var(--amber);}
+
+  .origin-dot{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--accent-ink);
+    box-shadow:0 0 0 2px var(--accent), 0 0 10px rgba(143,179,156,.7);}
+  .dest-pin{width:18px;height:18px;}
+
+  @media (max-width:640px){
+    .panel{top:auto;left:0;right:0;bottom:0;width:100%;max-width:100%;height:74dvh;
+      border-radius:var(--radius-panel) var(--radius-panel) 0 0;
+      border-left:none;border-right:none;border-bottom:none;
+      padding-bottom:env(safe-area-inset-bottom);
+      transform:translateY(calc(100% - 152px));
+      transition:transform var(--dur-3) var(--ease-spring);}
+    .panel.sheet-open{transform:translateY(0);}
+    .panel::before{display:none;}
+    .grabber{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;
+      padding:12px 0 8px;border:none;background:transparent;cursor:pointer;touch-action:pan-y;flex:none;}
+    .grabber span{width:40px;height:5px;border-radius:999px;background:#3d464c;}
+    .grabber:active span{background:var(--accent);}
+    .panel-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+    .locate-fab{right:12px;bottom:calc(164px + env(safe-area-inset-bottom));z-index:9;}
+    .recenter-fab{right:12px;bottom:calc(216px + env(safe-area-inset-bottom));z-index:9;}
+    .onboard{padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom));}
+    .brand{padding:6px 16px 10px;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:380px){
+    .stops-actions{flex-direction:column;}
+  }
+  @media (min-width:641px){
+    .locate-fab{left:12px;bottom:12px;}
+    .recenter-fab{left:12px;bottom:64px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<div class="onboard hidden" id="onboard">
+  <div class="ocard" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+    <p class="osection">First — what are you riding?</p>
+    <h2 id="onboardTitle">Pick your machine</h2>
+    <p class="osub">Gradient tunes drag, rolling resistance, cruise speed and battery math to the vehicle class. You can switch anytime under “Ride”.</p>
+    <div class="omodes" id="omodes" role="radiogroup" aria-label="Transport mode"></div>
+    <button type="button" class="go" id="onboardGo"><svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Start planning</button>
+  </div>
+</div>
+
+<button type="button" class="locate-fab" id="locateFab" aria-label="Use my location" title="Use my location">
+  <svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm9-1h-2.06A7.002 7.002 0 0013 1.06V-1h-2v2.06A7.002 7.002 0 003.06 8H1v2h2.06A7.002 7.002 0 0011 16.94V19h2v-2.06A7.002 7.002 0 0019.94 10H21V8zm-9 8a5 5 0 110-10 5 5 0 010 10z"/></svg>
+</button>
+
+<button type="button" class="locate-fab recenter-fab hidden" id="recenterFab" aria-label="Re-center on live position" title="Re-center">
+  <svg viewBox="0 0 24 24"><path d="M12 2 4 21l8-4.5L20 21 12 2z"/></svg>
+</button>
+
+<div class="ac-list hidden" id="acList" role="listbox"></div>
+
+<div class="draw-toolbar hidden" id="drawToolbar" role="status" aria-live="polite">
+  <span id="drawCount">0 points</span>
+  <span class="draw-hint">Tap the map to trace your route</span>
+  <span class="draw-actions">
+    <button type="button" id="drawUndoBtn" title="Remove last point">Undo</button>
+    <button type="button" id="drawFinishBtn" title="Finish and score this route">Finish</button>
+    <button type="button" id="drawCancelBtn" title="Cancel drawing">Cancel</button>
+  </span>
+</div>
+
+<div class="draw-toolbar hidden" id="recordToolbar" role="status" aria-live="polite">
+  <span class="rec-dot" aria-hidden="true"></span>
+  <span id="recordCount">0.00 km</span>
+  <span class="draw-hint">Recording your live path — move to trace it</span>
+  <span class="draw-actions">
+    <button type="button" id="recordFinishBtn" title="Finish and score this route">Finish</button>
+    <button type="button" id="recordCancelBtn" title="Cancel recording">Cancel</button>
+  </span>
+</div>
+
+<div class="panel" id="panel">
+  <button type="button" class="grabber" id="sheetGrab" aria-expanded="false" aria-controls="panelScroll" aria-label="Expand route panel"><span aria-hidden="true"></span></button>
+  <div class="panel-scroll" id="panelScroll">
+    <div class="brand">
+      <span class="dot" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+      </span>
+      <div style="flex:1;min-width:0;">
+        <h1>Gradient</h1>
+        <p>Micromobility route lab — climb / brake / range</p>
+      </div>
+      <span class="netbadge" id="netBadge"><span class="pip"></span><span id="netBadgeText">Online</span></span>
+    </div>
+
+    <div class="installcard hidden" id="installCard" role="region" aria-label="Install app">
+      <span class="dot" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+      </span>
+      <div class="installcard-body">
+        <strong>Install Gradient</strong>
+        <p id="installCardText">Add it to your home screen — opens like an app, works offline, no browser chrome.</p>
+        <div class="installcard-actions">
+          <button type="button" class="go installcard-go" id="installBtn">Install</button>
+          <button type="button" class="installcard-dismiss" id="installDismiss">Not now</button>
+        </div>
+      </div>
+      <button type="button" class="installcard-x" id="installCardX" aria-label="Dismiss install prompt">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+
+    <form class="plan" id="planForm">
+      <div class="stickystops">
+        <div class="searchbox" id="searchbox">
+          <div class="rail" id="rail"></div>
+          <div id="stopRows"></div>
+          <button type="button" class="swapbtn" id="swapBtn" aria-label="Reverse stop order" title="Reverse stop order">
+            <svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3 1.4-1.4L21.8 8l-5.4 5.4L15 12l3-3H7V7zm10 10H6l3 3-1.4 1.4L2.2 16l5.4-5.4L9 12l-3 3h11v2z"/></svg>
+          </button>
+        </div>
+
+        <div class="stops-actions">
+          <button type="button" class="add-stop" id="addStopBtn">
+            <span class="plus"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></span>
+            Add stop
+          </button>
+          <button type="button" class="locatebtn" id="locateBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm9-1h-2.06A7.002 7.002 0 0013 1.06V-1h-2v2.06A7.002 7.002 0 003.06 8H1v2h2.06A7.002 7.002 0 0011 16.94V19h2v-2.06A7.002 7.002 0 0019.94 10H21V8zm-9 8a5 5 0 110-10 5 5 0 010 10z"/></svg>
+            Use my location
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <p class="sectionlabel">Saved places</p>
+        <div class="presets" id="presets"></div>
+      </div>
+
+      <div id="offlineHint"></div>
+
+      <div class="panel-card">
+        <button type="button" class="collapse-header" id="tripsToggle" aria-expanded="true" aria-controls="tripsBody">
+          <span class="sectionlabel" id="tripsLabel">Saved trips (offline)</span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <div class="collapse-body" id="tripsBody">
+          <div class="collapse-inner">
+            <div class="trips" id="trips"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <p class="sectionlabel">Ride</p>
+        <div class="tmodes" id="tmodes" role="radiogroup" aria-label="Transport mode"></div>
+      </div>
+
+      <div class="panel-card" id="planControls">
+        <p class="sectionlabel">Board // Powertrain</p>
+        <div class="chips" role="radiogroup" aria-label="Board" id="boards"></div>
+
+        <button type="submit" class="go" id="planBtn"><svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Plan route</button>
+
+        <button type="button" class="add-stop" id="drawToggleBtn">
+          <span class="plus"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span>
+          Draw a route — for shortcuts routing won't find
+        </button>
+
+        <button type="button" class="add-stop" id="recordToggleBtn">
+          <span class="plus"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg></span>
+          Record live — trace it as you ride
+        </button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <div class="results hidden" id="results">
+      <div class="divider"></div>
+      <div class="routeopts hidden" id="routeOpts"></div>
+      <div class="verdict" id="verdict">
+        <span class="badge" id="verdictBadge"></span>
+        <p id="verdictText"></p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="v" id="statDist">—</div><div class="k">Distance</div></div>
+        <div class="stat"><div class="v" id="statClimb">—</div><div class="k">Total climb</div></div>
+        <div class="stat"><div class="v" id="statWh">—</div><div class="k" id="statWhK">Energy used</div></div>
+        <div class="stat"><div class="v" id="statPct">—</div><div class="k" id="statPctK">Of usable battery</div></div>
+      </div>
+
+      <div class="tracker">
+        <button type="button" class="trackbtn" id="trackBtn">
+          <svg viewBox="0 0 24 24" id="trackBtnIcon"><path d="M8 5v14l11-7z"/></svg>
+          <span id="trackBtnLabel">Start live tracking</span>
+        </button>
+        <div class="trackstats hidden" id="trackStats">
+          <div class="stat"><div class="v" id="trackPct">0%</div><div class="k">Progress</div></div>
+          <div class="stat"><div class="v" id="trackRemaining">—</div><div class="k">Remaining</div></div>
+          <div class="stat"><div class="v" id="trackAcc">—</div><div class="k">GPS accuracy</div></div>
+        </div>
+        <div class="trackmsg" id="trackMsg" role="status" aria-live="polite"></div>
+      </div>
+
+      <p class="sectionlabel">Terrain profile</p>
+      <svg id="profile" viewBox="0 0 900 180" preserveAspectRatio="none" role="img" aria-label="Elevation profile"></svg>
+
+      <div class="legend">
+        <span><i style="background:#4a1420"></i>past braking</span>
+        <span><i style="background:#b5502e"></i>steep descent / motor limit</span>
+        <span><i style="background:#c98a2c"></i>watch your speed / hard climb</span>
+        <span><i style="background:#6b8f4e"></i>easy going</span>
+        <span><i style="background:#8fae7a"></i>working climb</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tabbar" id="tabBar" aria-label="Sections">
+    <button type="button" class="tabbtn active" data-tab="plan" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+      Plan
+    </button>
+    <button type="button" class="tabbtn" data-tab="rides" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4zM4 11h16v2H4zM4 17h10v2H4z"/></svg>
+      Rides
+    </button>
+    <button type="button" class="tabbtn" data-tab="segments" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16h2V4h11l-2.5 3L19 10H8v8H6V4z"/></svg>
+      Segments
+    </button>
+    <button type="button" class="tabbtn" data-tab="stats" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10h3v10H5zm5 0V4h3v16h-3zm6 0v-8h3v8h-3z"/></svg>
+      Stats
+    </button>
+  </nav>
+
+  <div class="legal" id="legal">
+    <button type="button" class="legal-x" id="legalX" aria-label="Dismiss legal note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+    <strong>Legal note.</strong> Electric skateboards cannot legally be ridden on public roads or
+    pavements in South Africa — no registration category exists for a motorised skateboard under the
+    National Road Traffic Act 93 of 1996, and pavements form part of the public road reserve. Treat
+    this as planning for private property, estates, campuses and trails unless you've confirmed your
+    own legal position.
+  </div>
+  <button type="button" class="legal-mini hidden" id="legalMini"><strong>Legal note hidden</strong> — Show</button>
+</div>
+
+<div class="view hidden" id="viewRides" role="dialog" aria-modal="true" aria-labelledby="ridesTitle">
+    <div class="view-card">
+      <div class="view-head">
+        <button type="button" class="view-back" data-tabto="plan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.42-1.41L7.83 13H20v-2z"/></svg>
+          Plan
+        </button>
+        <h2 id="ridesTitle">Rides</h2>
+      </div>
+      <div class="view-body" id="ridesBody"></div>
+    </div>
+  </div>
+
+  <div class="view hidden" id="viewSegments" role="dialog" aria-modal="true" aria-labelledby="segmentsTitle">
+    <div class="view-card">
+      <div class="view-head">
+        <button type="button" class="view-back" data-tabto="plan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.42-1.41L7.83 13H20v-2z"/></svg>
+          Plan
+        </button>
+        <h2 id="segmentsTitle">Segments</h2>
+        <button type="button" class="view-back" id="newSegBtn" disabled>+ New</button>
+      </div>
+      <div class="view-body" id="segmentsBody"></div>
+    </div>
+  </div>
+
+  <div class="view hidden" id="viewStats" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+    <div class="view-card">
+      <div class="view-head">
+        <button type="button" class="view-back" data-tabto="plan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.42-1.41L7.83 13H20v-2z"/></svg>
+          Plan
+        </button>
+        <h2 id="statsTitle">Stats</h2>
+      </div>
+      <div class="view-body" id="statsBody"></div>
+    </div>
+  </div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+'use strict';
+
+/* ---------- constants ---------- */
+const G = 9.81, RHO = 1.2;
+const RIDER_KIT_KG = 110; // rider + kit; vehicle mass comes from the active mode
+const NOMINATIM_DELAY_MS = 1100; // respects 1 req/sec usage policy
+const CT_CENTER = [-33.9249, 18.4241]; // fallback only — used until/unless geolocation resolves (see initMapCenter())
+let mapCenter = CT_CENTER; // where the map opens and what geocode()/autocompleteSearch() bias toward
+
+/* ---------- transport modes ----------
+   E-skate defaults match the original validated model exactly
+   (CDA 0.65, CRR 0.02, EFF 0.80, USABLE 0.87 — see SPEC.md regression values).
+   Other modes retune drag, rolling resistance, drivetrain efficiency,
+   usable capacity share, cruise speed and vehicle mass for the class. */
+const MODES = {
+  eskate: {
+    label: 'E-skate', tag: 'Boards that grind uphill, brakes that fear downhill',
+    group: 'electric', unit: 'board',
+    climbNote: 'Expect the motors to labour, speed to drop sharply, and range to run worse than estimated on that stretch.',
+    phys: { cda: 0.65, crr: 0.02, eff: 0.80, usable: 0.87, speed: 22, vehicleKg: 6.8 },
+    boards: [
+      { label: 'Journ-E Phantom · 336 Wh', value: '336|30|12' },
+      { label: 'Budget single-motor · 200 Wh', value: '200|20|10' },
+      { label: 'Off-road dual-motor · 450 Wh', value: '450|35|15' },
+    ],
+    brakeNote: "That's a braking problem, not an effort problem — worst right after a full charge, when electronic braking is weakest. Don't ride this leg unless you know it and can footbrake it.",
+  },
+  ebike: {
+    label: 'E-bike', tag: 'Gears climb, hydraulic discs stop',
+    group: 'electric', unit: 'bike',
+    climbNote: 'Expect to drop to the granny gear and grind — speed will fall off and the battery will drain faster than estimated there.',
+    phys: { cda: 0.95, crr: 0.008, eff: 0.85, usable: 0.90, speed: 25, vehicleKg: 22 },
+    boards: [
+      { label: 'City commuter · 500 Wh', value: '500|25|22' },
+      { label: 'Cargo longtail · 750 Wh', value: '750|22|20' },
+      { label: 'Ultralight road · 360 Wh', value: '360|28|25' },
+    ],
+    brakeNote: "That's past what this bike's brakes can hold comfortably on a sustained descent — walk it, reroute, or expect serious brake fade.",
+  },
+  scooter: {
+    label: 'E-scooter', tag: 'Small wheels, short braking margin',
+    group: 'electric', unit: 'scooter',
+    climbNote: 'Expect the motors to bog down and speed to collapse on that pitch — small wheels stall fast on steep grades.',
+    phys: { cda: 0.80, crr: 0.012, eff: 0.82, usable: 0.88, speed: 22, vehicleKg: 14 },
+    boards: [
+      { label: 'Commuter · 350 Wh', value: '350|18|12' },
+      { label: 'Dual-motor · 600 Wh', value: '600|25|15' },
+      { label: 'Lightweight · 250 Wh', value: '250|15|10' },
+    ],
+    brakeNote: "Small wheels and short wheelbase make steep descents sketchy fast — past this limit the scooter can out-brake its own stability. Reroute.",
+  },
+  euc: {
+    label: 'EUC / Onewheel', tag: 'Climbs anything, nosedives downhill',
+    group: 'electric', unit: 'wheel',
+    climbNote: 'Expect tilt-back and beeping alarms on that pitch — the wheel will be at its torque limit.',
+    phys: { cda: 0.70, crr: 0.015, eff: 0.85, usable: 0.88, speed: 20, vehicleKg: 12 },
+    boards: [
+      { label: 'Onewheel-class · 500 Wh', value: '500|25|10' },
+      { label: 'EUC mid · 1000 Wh', value: '1000|30|12' },
+      { label: 'EUC long-range · 1500 Wh', value: '1500|30|12' },
+    ],
+    brakeNote: "Self-balancing wheels climb hard but overspeed downhill — past this grade you risk pedal tilt-back or cutout. Do not ride it.",
+  },
+  /* Human-powered modes: same energy integration, but the motor is you.
+     Muscular efficiency (~24%) replaces drivetrain efficiency, so Wh here is
+     metabolic energy; the UI shows it in kcal. The budget is a comfortable
+     day's output, fully available (usable 1.0) — no BMS cutoff on legs. */
+  push: {
+    label: 'Push skate', tag: 'Your legs are the motor, your shoe is the brake',
+    group: 'human', unit: 'board', human: true,
+    climbNote: "You won't be pushing up that — expect to walk the board up on foot.",
+    phys: { cda: 0.65, crr: 0.02, eff: 0.24, usable: 1.0, speed: 12, vehicleKg: 4 },
+    boards: [
+      { label: 'Longboard 38" · push', value: '1200|8|12' },
+      { label: 'Double-drop LDP · push', value: '1200|7|12' },
+      { label: 'Cruiser 30" · push', value: '1200|6|10' },
+    ],
+    brakeNote: "Footbraking has a hard limit — past this grade expect the shoe to smoke and the speed to keep building. Walk it.",
+  },
+  bike: {
+    label: 'Pedal bike', tag: 'Gears, lungs and lunch',
+    group: 'human', unit: 'bike', human: true,
+    climbNote: 'Expect to be out of the saddle — or off it, pushing — on that pitch.',
+    phys: { cda: 0.95, crr: 0.006, eff: 0.24, usable: 1.0, speed: 20, vehicleKg: 12 },
+    boards: [
+      { label: 'Road bike · 2×12', value: '1500|25|25' },
+      { label: 'Hardtail MTB · 1×12', value: '1500|30|30' },
+      { label: 'City 3-speed · coaster', value: '1500|15|20' },
+    ],
+    brakeNote: "Past this grade even good rim or disc brakes cook on a long descent — plan stops to let them cool or reroute.",
+  },
+  kick: {
+    label: 'Kick scooter', tag: 'Kick, coast, repeat',
+    group: 'human', unit: 'scooter', human: true,
+    climbNote: "You won't be scooting up that — expect to walk it.",
+    phys: { cda: 0.80, crr: 0.01, eff: 0.24, usable: 1.0, speed: 12, vehicleKg: 5 },
+    boards: [
+      { label: 'Adult big-wheel · 200 mm', value: '900|7|10' },
+      { label: 'Standard · 145 mm', value: '900|5|8' },
+      { label: 'Dirt scoot · 2×26"', value: '900|6|10' },
+    ],
+    brakeNote: "A heel brake on tiny wheels can only do so much — past this grade you'll be running it out or bailing. Walk it.",
+  },
+};
+const TRANSPORT_KEY = 'gradient-transport-v1';
+function loadMode() {
+  try {
+    const id = localStorage.getItem(TRANSPORT_KEY);
+    if (id && MODES[id]) return id;
+  } catch (e) { /* storage unavailable */ }
+  return 'eskate';
+}
+let modeId = loadMode();
+function saveMode(id) {
+  modeId = id;
+  try { localStorage.setItem(TRANSPORT_KEY, id); } catch (e) { /* storage unavailable */ }
+}
+
+/* ---------- geometry ---------- */
+function haversine(a, b) {
+  const R = 6371000;
+  const [lat1, lon1] = a, [lat2, lon2] = b;
+  const toRad = (d) => d * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+  const s = Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(s));
+}
+
+// Walks the polyline emitting a point every `step` metres, carrying the
+// remainder across vertices. Gaps are exactly `step` except the final
+// remainder point at the end of the line.
+function resample(coords, step) {
+  const out = [coords[0]];
+  let carry = 0;
+  for (let i = 1; i < coords.length; i++) {
+    let a = coords[i - 1], b = coords[i];
+    let segLen = haversine(a, b);
+    let pos = carry;
+    while (pos + step <= segLen) {
+      pos += step;
+      const t = pos / segLen;
+      out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+    }
+    carry = segLen - pos;
+  }
+  const last = coords[coords.length - 1];
+  const lastOut = out[out.length - 1];
+  if (!lastOut || haversine(lastOut, last) > 1) out.push(last);
+  return out;
+}
+
+/* ---------- elevation ---------- */
+async function elevations(pts) {
+  const out = [];
+  for (let i = 0; i < pts.length; i += 100) {
+    const chunk = pts.slice(i, i + 100);
+    const lats = chunk.map((p) => p[0].toFixed(6)).join(',');
+    const lons = chunk.map((p) => p[1].toFixed(6)).join(',');
+    const url = `https://api.open-meteo.com/v1/elevation?latitude=${lats}&longitude=${lons}`;
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error('Elevation lookup failed');
+    const data = await resp.json();
+    out.push(...data.elevation);
+  }
+  return smooth3(out);
+}
+
+function smooth3(arr) {
+  if (arr.length < 3) return arr.slice();
+  const out = arr.slice();
+  for (let i = 1; i < arr.length - 1; i++) {
+    out[i] = (arr[i - 1] + arr[i] + arr[i + 1]) / 3;
+  }
+  return out;
+}
+
+/* ---------- physics ---------- */
+// distance in metres, grade as a fraction (0.06 = 6%), v in km/h.
+// P defaults to the active transport mode's tuning; explicit vKmh keeps the
+// SPEC.md regression cases callable (e.g. segWh(1000, 0, 116.8, 25)).
+function segWh(distance, grade, mass, vKmh, P) {
+  const p = P || MODES[modeId].phys;
+  const v = (vKmh == null ? p.speed : vKmh) / 3.6;
+  const fRoll = p.crr * mass * G;
+  const fAir = 0.5 * RHO * p.cda * v * v;
+  const fGrav = mass * G * Math.sin(Math.atan(grade));
+  const f = Math.max(0, fRoll + fAir + fGrav); // clamped: no regen credited
+  return (f * distance) / p.eff / 3600;
+}
+
+/* ---------- gradient bands (deliberately asymmetric — see SPEC.md) ---------- */
+function band(gradePct) {
+  const g = gradePct;
+  if (g <= -12) return { c: '#4a1420', k: 'past braking' };
+  if (g <= -8)  return { c: '#b5502e', k: 'steep descent' };
+  if (g <= -4)  return { c: '#c98a2c', k: 'watch your speed' };
+  if (g < 4)    return { c: '#6b8f4e', k: 'easy going' };
+  if (g < 10)   return { c: '#8fae7a', k: 'working climb' };
+  if (g < 15)   return { c: '#c98a2c', k: 'hard climb' };
+  return          { c: '#b5502e', k: 'at the motor limit' };
+}
+
+/* ---------- geocoding ----------
+   Bound to the user's whole country, not a small box around them — a
+   rectangular box around mapCenter would cut off results near the edges
+   of a big country, or near a national border pull in a neighbouring one.
+   countrycodes is a proper administrative-boundary filter, not a
+   rectangle: verified by hand that countrycodes=za still resolves "Table
+   Mountain" correctly with no city/box bias at all needed.
+   countryCode defaults to 'za' (matching the CT_CENTER fallback) and is
+   replaced by detectCountry() once the user's real location resolves. */
+let countryCode = 'za';
+async function detectCountry(center) {
+  try {
+    const [lat, lon] = center;
+    // zoom=3 asks Nominatim for country-level detail only — lighter and
+    // faster than a full address reverse-lookup, since that's all this needs.
+    const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&addressdetails=1&zoom=3`;
+    const resp = await fetch(url, { headers: { 'Accept-Language': 'en' } });
+    if (!resp.ok) return;
+    const data = await resp.json();
+    if (data.address && data.address.country_code) countryCode = data.address.country_code.toLowerCase();
+  } catch (e) { /* keep whatever countryCode we already had */ }
+}
+
+async function geocode(query) {
+  const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1` +
+    `&countrycodes=${countryCode}&q=${encodeURIComponent(query)}`;
+  const resp = await fetch(url, { headers: { 'Accept-Language': 'en' } });
+  if (!resp.ok) throw new Error('Geocoding failed');
+  const data = await resp.json();
+  if (!data.length) throw new Error(`Could not find "${query}"`);
+  return [parseFloat(data[0].lat), parseFloat(data[0].lon)];
+}
+
+async function reverseGeocode(lat, lon) {
+  const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`;
+  const resp = await fetch(url, { headers: { 'Accept-Language': 'en' } });
+  if (!resp.ok) throw new Error('Reverse geocoding failed');
+  const data = await resp.json();
+  return data.display_name || `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+}
+
+// Type-ahead suggestions via Photon (photon.komoot.io) — free, keyless,
+// CORS-open, and unlike Nominatim's /search (used for geocode() below) it
+// does real prefix matching: "Tygerb" mid-word returns results, where
+// Nominatim's tokenized full-word search returns nothing until the word is
+// complete. Confirmed by hand before wiring this in — Nominatim gave 5
+// results for "Tyger", 0 for "Tygerb"/"Tygerber", then 2 again for the full
+// "Tygerberg", which would make the dropdown flicker empty mid-word.
+// Each result carries its own lat/lon, so picking one sets an exact coords
+// fix on the stop (same mechanism as geolocation/presets) — no fuzzy
+// re-geocoding of typed text at plan time.
+function photonLabel(p) {
+  const parts = [p.name];
+  if (p.housenumber && p.street) parts.push(`${p.street} ${p.housenumber}`);
+  else if (p.street) parts.push(p.street);
+  const locality = p.city || p.district || p.county;
+  if (locality && locality !== p.name) parts.push(locality);
+  if (p.state) parts.push(p.state);
+  return parts.filter(Boolean).join(', ');
+}
+
+// Photon has no countrycodes-style param, so country-wide bounding is a
+// client-side filter instead of a query param — each feature already
+// carries its own properties.countrycode (verified by hand: every
+// "Tygerberg" result came back tagged "ZA"). lat/lon stays as a soft
+// ranking bias within the country (nearer results first), not a hard box —
+// a rectangle would still cut off results near a big country's edges.
+async function autocompleteSearch(query, signal) {
+  const [lat, lon] = mapCenter;
+  const url = `https://photon.komoot.io/api/?limit=8&lat=${lat}&lon=${lon}&q=${encodeURIComponent(query)}`;
+  const resp = await fetch(url, { signal });
+  if (!resp.ok) throw new Error('Autocomplete lookup failed');
+  const data = await resp.json();
+  return data.features
+    .filter((f) => f.properties.name) // unnamed features (bare address points) make poor suggestions
+    .filter((f) => !countryCode || (f.properties.countrycode || '').toLowerCase() === countryCode)
+    .slice(0, 5)
+    .map((f) => ({
+      label: photonLabel(f.properties),
+      lat: f.geometry.coordinates[1],
+      lon: f.geometry.coordinates[0]
+    }));
+}
+
+/* ---------- routing ----------
+   Every mode here is human-scale (boards, bikes, scooters, wheels, feet) —
+   none of them is a car. Bike is tried first since it best matches wheeled
+   devices' need for a continuous, ridable surface; foot is the fallback,
+   not driving — a car profile routes onto highways and one-way carriageways
+   with no path for any of these modes at all. alternatives=true asks OSRM
+   for more than its single best guess so the rider can pick, e.g., the
+   longer but flatter way round instead of the short steep one. */
+async function fetchRouteAlternatives(a, b, limit = 3) {
+  const coordStr = `${a[1]},${a[0]};${b[1]},${b[0]}`;
+  const tryProfile = async (profile) => {
+    const url = `https://routing.openstreetmap.de/routed-${profile}/route/v1/${profile}/${coordStr}?overview=full&geometries=geojson&alternatives=true`;
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error(`${profile} router failed`);
+    const data = await resp.json();
+    if (!data.routes || !data.routes.length) throw new Error('no route');
+    return data.routes.slice(0, limit).map((r) => ({
+      coords: r.geometry.coordinates.map(([lon, lat]) => [lat, lon]),
+      distance: r.distance,
+      duration: r.duration
+    }));
+  };
+  try {
+    return await tryProfile('bike');
+  } catch (e) {
+    return await tryProfile('foot');
+  }
+}
+
+async function route(a, b) {
+  const alts = await fetchRouteAlternatives(a, b, 1);
+  return alts[0].coords;
+}
+
+/* ---------- profile SVG ---------- */
+function profileSVG(pts, elev, cum) {
+  const W = 900, H = 180, pad = 4;
+  const minE = Math.min(...elev), maxE = Math.max(...elev);
+  const range = Math.max(1, maxE - minE);
+  const totalDist = cum[cum.length - 1] || 1;
+
+  const x = (d) => pad + (d / totalDist) * (W - 2 * pad);
+  const y = (e) => H - pad - ((e - minE) / range) * (H - 2 * pad);
+
+  let bars = '';
+  for (let i = 1; i < pts.length; i++) {
+    const grade = ((elev[i] - elev[i - 1]) / Math.max(1, cum[i] - cum[i - 1])) * 100;
+    const { c } = band(grade);
+    const x0 = x(cum[i - 1]), x1 = x(cum[i]);
+    bars += `<rect x="${x0.toFixed(1)}" y="0" width="${Math.max(1, x1 - x0).toFixed(1)}" height="${H}" fill="${c}" opacity="0.35"/>`;
+  }
+
+  let line = `M ${x(cum[0]).toFixed(1)} ${y(elev[0]).toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) {
+    line += ` L ${x(cum[i]).toFixed(1)} ${y(elev[i]).toFixed(1)}`;
+  }
+
+  return `${bars}<path d="${line}" fill="none" stroke="#edf2ef" stroke-width="2"/>`;
+}
+
+/* ---------- gradient -> route colouring on the map ----------
+   The map must hug the actual road geometry, not the coarser 50 m sample
+   points used for elevation. So we colour every sub-segment of the
+   full-resolution route line, looking up its grade by binary-searching the
+   distance-along-route into the resampled elevation profile. */
+function cumulative(line) {
+  const cum = [0];
+  for (let i = 1; i < line.length; i++) cum.push(cum[i - 1] + haversine(line[i - 1], line[i]));
+  return cum;
+}
+
+function gradeAt(dist, cum, elev) {
+  // binary search for the bracket [cum[i-1], cum[i]] containing `dist`
+  let lo = 1, hi = cum.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (cum[mid] < dist) lo = mid + 1; else hi = mid;
+  }
+  const i = Math.min(lo, cum.length - 1);
+  const d = Math.max(1, cum[i] - cum[i - 1]);
+  return ((elev[i] - elev[i - 1]) / d) * 100;
+}
+
+function routeSegments(line, lineCum, pts, elev, cum) {
+  const segs = [];
+  for (let i = 1; i < line.length; i++) {
+    const mid = (lineCum[i - 1] + lineCum[i]) / 2;
+    const grade = gradeAt(mid, cum, elev);
+    segs.push({ a: line[i - 1], b: line[i], ...band(grade), grade });
+  }
+  return segs;
+}
+
+/* ---------- verdict ---------- */
+function verdictFor(segs, totalWh, usableWh, climbLimit, brakeLimit, mode) {
+  const m = mode || MODES[modeId];
+  const worstDescent = Math.min(0, ...segs.map((s) => s.grade));
+  const worstClimb = Math.max(0, ...segs.map((s) => s.grade));
+  const kcal = (wh) => (wh * 0.86).toFixed(0);
+
+  if (Math.abs(worstDescent) >= brakeLimit) {
+    return {
+      level: 'stop',
+      badge: 'Stop',
+      text: `This route drops at up to ${Math.abs(worstDescent).toFixed(0)}%, past this ${m.unit}'s ${brakeLimit}% braking limit. ${m.brakeNote}`
+    };
+  }
+  if (totalWh > usableWh) {
+    return {
+      level: 'stop',
+      badge: 'Stop',
+      text: m.human
+        ? `Estimated effort (${kcal(totalWh)} kcal) is beyond a comfortable day's output (${kcal(usableWh)} kcal). Shorten the route or plan a proper food stop.`
+        : `Estimated energy use (${totalWh.toFixed(0)} Wh) exceeds this ${m.unit}'s usable capacity (${usableWh.toFixed(0)} Wh). You will not make this distance on one charge.`
+    };
+  }
+  if (worstClimb >= climbLimit) {
+    return {
+      level: 'caution',
+      badge: 'Caution',
+      text: `Peak climb of ${worstClimb.toFixed(0)}% is at or beyond this ${m.unit}'s rated climb limit (${climbLimit}%). ${m.climbNote}`
+    };
+  }
+  if (totalWh > usableWh * 0.7) {
+    return {
+      level: 'caution',
+      badge: 'Caution',
+      text: m.human
+        ? `This route burns ${(totalWh / usableWh * 100).toFixed(0)}% of a comfortable day's effort one way. Fine as a single leg, heavy as a round trip.`
+        : `This route uses ${(totalWh / usableWh * 100).toFixed(0)}% of usable battery one way. Fine for a single leg, tight for a round trip without charging in between.`
+    };
+  }
+  return {
+    level: 'ok',
+    badge: 'OK',
+    text: m.human
+      ? `Comfortably within a day's effort and within this ${m.unit}'s climb and braking limits — ${kcal(totalWh)} kcal, ${(totalWh / usableWh * 100).toFixed(0)}% of the day's budget.`
+      : `Comfortably within range and within this ${m.unit}'s climb and braking limits — ${totalWh.toFixed(0)} Wh, ${(totalWh / usableWh * 100).toFixed(0)}% of usable battery.`
+  };
+}
+
+/* ---------- UI wiring ---------- */
+const $ = (id) => document.getElementById(id);
+let map, routeLayer, stopMarkers = [];
+let currentRoute = null; // {line, lineCum} of the route currently shown — what live tracking measures progress against
+let tracking = { watchId: null, marker: null, accCircle: null, following: true, lastLatLng: null };
+
+function setStatus(msg, isErr) {
+  const el = $('status');
+  const busy = !!(msg && !isErr);
+  el.textContent = busy ? msg.replace(/…+$/, '') : msg;
+  el.className = 'status' + (isErr ? ' err' : '') + (busy ? ' busy' : '');
+}
+
+/* ---------- stops (origin, any number of waypoints, destination) ---------- */
+// coords, when set, is an exact [lat, lon] fix (from geolocation or a saved
+// preset) that bypasses geocode() entirely at plan time — text geocoding is
+// approximate and would otherwise throw away GPS precision. Typing into the
+// field invalidates it, since the text no longer necessarily matches.
+let stops = [{ value: '', coords: null }, { value: '', coords: null }];
+let activeStopIndex = 0;
+
+function stopIcon(i, n) {
+  if (i === 0) return '<span class="marker"><span class="origin-dot"></span></span>';
+  if (i === n - 1) return '<span class="marker"><svg class="dest-pin" viewBox="0 0 24 24"><path fill="#ff5a52" d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.62 6.5 12 7.09 12.56a.55.55 0 00.82 0C13 21.5 19.5 15.12 19.5 9.5 19.5 5.36 16.14 2 12 2zm0 10.25A2.75 2.75 0 1112 6.75a2.75 2.75 0 010 5.5z"/></svg></span>';
+  return '<span class="marker"><span class="waypoint-dot"></span></span>';
+}
+
+function stopPlaceholder(i, n) {
+  if (i === 0) return 'Choose starting point';
+  if (i === n - 1) return 'Choose destination';
+  return `Add stop ${i}`;
+}
+
+/* ---------- address autocomplete ----------
+   Debounced + throttled against Photon's public instance (see
+   autocompleteSearch() above) — a request only fires 450ms after typing
+   stops, and even then waits out any remainder of a 500ms window since the
+   last real request. Photon is built for exactly this rapid-fire use case,
+   unlike Nominatim's documented 1 req/sec ceiling (used for geocode()
+   instead), so the interval is shorter but still throttled, not unbounded. */
+const AC_MIN_CHARS = 3;
+const AC_DEBOUNCE_MS = 450;
+const AC_MIN_INTERVAL_MS = 500;
+
+let acState = { idx: null, results: [], activeIndex: -1, controller: null, timer: null, lastFetchAt: 0 };
+
+function scheduleAutocomplete(idx, input) {
+  clearTimeout(acState.timer);
+  const query = input.value.trim();
+  if (query.length < AC_MIN_CHARS) { hideAcList(); return; }
+  acState.timer = setTimeout(() => runAutocomplete(idx, query, input), AC_DEBOUNCE_MS);
+}
+
+async function runAutocomplete(idx, query, input) {
+  const wait = AC_MIN_INTERVAL_MS - (Date.now() - acState.lastFetchAt);
+  if (wait > 0) {
+    acState.timer = setTimeout(() => runAutocomplete(idx, query, input), wait);
+    return;
+  }
+  if (acState.controller) acState.controller.abort();
+  const controller = new AbortController();
+  acState.controller = controller;
+  acState.lastFetchAt = Date.now();
+
+  try {
+    const results = await autocompleteSearch(query, controller.signal);
+    if (controller.signal.aborted) return;
+    // The field may have moved on to different text while this was in
+    // flight (fast typer) — only render if it's still current.
+    if (!stops[idx] || stops[idx].value.trim() !== query) return;
+    showAcList(idx, input, results);
+  } catch (err) {
+    if (err.name !== 'AbortError') hideAcList();
+  }
+}
+
+function showAcList(idx, input, results) {
+  acState.idx = idx;
+  acState.results = results;
+  acState.activeIndex = -1;
+  const box = $('acList');
+  if (!results.length) {
+    box.innerHTML = '<div class="ac-empty">No matches nearby</div>';
+  } else {
+    box.innerHTML = results.map((r, i) => `
+      <div class="ac-item" data-i="${i}" role="option">
+        <svg viewBox="0 0 24 24"><path d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.62 6.5 12 7.09 12.56a.55.55 0 00.82 0C13 21.5 19.5 15.12 19.5 9.5 19.5 5.36 16.14 2 12 2zm0 10.25A2.75 2.75 0 1112 6.75a2.75 2.75 0 010 5.5z"/></svg>
+        <span>${r.label}</span>
+      </div>
+    `).join('');
+    box.querySelectorAll('.ac-item').forEach((el) => {
+      // mousedown, not click — fires before the input's blur handler hides
+      // the list, so the selection lands before the row disappears.
+      el.addEventListener('mousedown', (e) => { e.preventDefault(); selectAcItem(Number(el.dataset.i)); });
+    });
+  }
+  positionAcList(input);
+  box.classList.remove('hidden');
+  input.setAttribute('aria-expanded', 'true');
+}
+
+function positionAcList(input) {
+  const r = input.getBoundingClientRect();
+  const box = $('acList');
+  box.style.left = r.left + 'px';
+  box.style.top = (r.bottom + 4) + 'px';
+  box.style.width = r.width + 'px';
+}
+
+function hideAcList() {
+  const box = $('acList');
+  box.classList.add('hidden');
+  box.innerHTML = '';
+  document.querySelectorAll('.stopInput').forEach((el) => el.setAttribute('aria-expanded', 'false'));
+  acState.idx = null; acState.results = []; acState.activeIndex = -1;
+}
+
+function selectAcItem(i) {
+  const r = acState.results[i];
+  const idx = acState.idx;
+  if (!r || idx == null || !stops[idx]) return;
+  stops[idx].value = r.label;
+  stops[idx].coords = [r.lat, r.lon];
+  const input = document.querySelector(`.stopInput[data-idx="${idx}"]`);
+  if (input) input.value = r.label;
+  hideAcList();
+}
+
+function acHandleKeydown(e, idx, input) {
+  if ($('acList').classList.contains('hidden') || acState.idx !== idx) return;
+  const items = $('acList').querySelectorAll('.ac-item');
+  if (!items.length) return;
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    acState.activeIndex = Math.min(acState.activeIndex + 1, items.length - 1);
+    acHighlight(items);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    acState.activeIndex = Math.max(acState.activeIndex - 1, 0);
+    acHighlight(items);
+  } else if (e.key === 'Enter') {
+    if (acState.activeIndex >= 0) {
+      e.preventDefault();
+      selectAcItem(acState.activeIndex);
+    }
+  } else if (e.key === 'Escape') {
+    hideAcList();
+  }
+}
+
+function acHighlight(items) {
+  items.forEach((el, i) => el.classList.toggle('active', i === acState.activeIndex));
+  const active = items[acState.activeIndex];
+  if (active) active.scrollIntoView({ block: 'nearest' });
+}
+
+function renderStops() {
+  hideAcList();
+  const n = stops.length;
+  const rows = $('stopRows');
+  rows.innerHTML = stops.map((s, i) => `
+    <div class="searchrow">
+      ${stopIcon(i, n)}
+      <input type="text" data-idx="${i}" class="stopInput" placeholder="${stopPlaceholder(i, n)}" autocomplete="off" required
+        role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="acList">
+      <button type="button" class="rowbtn save" data-idx="${i}" aria-label="Save this place" title="Save this place">
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      </button>
+      ${(i > 0 && i < n - 1) ? `<button type="button" class="rowbtn remove" data-idx="${i}" aria-label="Remove this stop" title="Remove this stop">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>` : ''}
+    </div>
+  `).join('');
+
+  rows.querySelectorAll('.stopInput').forEach((input, i) => {
+    input.value = stops[i].value;
+    input.addEventListener('input', (e) => {
+      stops[i].value = e.target.value;
+      stops[i].coords = null;
+      scheduleAutocomplete(i, input);
+    });
+    input.addEventListener('focus', () => {
+      activeStopIndex = i;
+      input.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+    input.addEventListener('keydown', (e) => acHandleKeydown(e, i, input));
+    // Delay so a click on a suggestion (which blurs the input first) still
+    // registers before the list disappears.
+    input.addEventListener('blur', () => { setTimeout(() => hideAcList(), 150); });
+  });
+  rows.querySelectorAll('.rowbtn.save').forEach((btn) => {
+    btn.addEventListener('click', () => saveStopAsPreset(Number(btn.dataset.idx)));
+  });
+  rows.querySelectorAll('.rowbtn.remove').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      stops.splice(Number(btn.dataset.idx), 1);
+      renderStops();
+    });
+  });
+
+  positionRail();
+}
+
+function positionRail() {
+  const box = $('searchbox');
+  const markers = box.querySelectorAll('.marker');
+  if (markers.length < 2) { $('rail').style.display = 'none'; return; }
+  const boxTop = box.getBoundingClientRect().top;
+  const first = markers[0].getBoundingClientRect();
+  const last = markers[markers.length - 1].getBoundingClientRect();
+  const rail = $('rail');
+  rail.style.display = '';
+  rail.style.top = (first.top - boxTop + first.height / 2 + 6) + 'px';
+  rail.style.height = Math.max(0, (last.top - boxTop + last.height / 2 - 6) - (first.top - boxTop + first.height / 2 + 6)) + 'px';
+}
+
+$('addStopBtn').addEventListener('click', () => {
+  stops.splice(stops.length - 1, 0, { value: '', coords: null });
+  renderStops();
+  const inputs = document.querySelectorAll('.stopInput');
+  if (inputs[stops.length - 2]) inputs[stops.length - 2].focus();
+});
+
+$('swapBtn').addEventListener('click', () => {
+  stops.reverse();
+  renderStops();
+});
+
+/* ---------- saved places (localStorage) ---------- */
+const PRESETS_KEY = 'gradient-presets-v1';
+function loadPresets() {
+  try { return JSON.parse(localStorage.getItem(PRESETS_KEY)) || []; }
+  catch (e) { return []; }
+}
+function savePresets(list) {
+  try { localStorage.setItem(PRESETS_KEY, JSON.stringify(list)); } catch (e) { /* storage unavailable */ }
+}
+
+function saveStopAsPreset(idx) {
+  const val = (stops[idx] && stops[idx].value || '').trim();
+  if (!val) { setStatus('Type a place into that field before saving it.', true); return; }
+  const suggested = val.length > 28 ? val.slice(0, 28) + '…' : val;
+  const label = window.prompt('Save this place as:', suggested);
+  if (!label) return;
+  const list = loadPresets();
+  // Carry the exact fix along if this stop was set via geolocation, so
+  // re-selecting the saved place later skips fuzzy text geocoding too.
+  list.push({ id: Date.now() + Math.random(), label: label.trim(), query: val, coords: stops[idx].coords || null });
+  savePresets(list);
+  renderPresets();
+}
+
+function renderPresets() {
+  const list = loadPresets();
+  const box = $('presets');
+  if (!list.length) {
+    box.innerHTML = '<span class="status" style="margin:0;">No saved places yet — tap ★ on a stop to save it.</span>';
+    return;
+  }
+  box.innerHTML = list.map((p) => `
+    <span class="preset-chip" data-id="${p.id}">
+      <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      ${p.label}
+      <span class="del" data-id="${p.id}" title="Remove saved place">&times;</span>
+    </span>
+  `).join('');
+
+  box.querySelectorAll('.preset-chip').forEach((chip) => {
+    chip.addEventListener('click', (e) => {
+      if (e.target.closest('.del')) return;
+      const p = list.find((x) => String(x.id) === chip.dataset.id);
+      if (!p) return;
+      stops[activeStopIndex].value = p.query;
+      stops[activeStopIndex].coords = p.coords || null;
+      renderStops();
+      const inputs = document.querySelectorAll('.stopInput');
+      if (inputs[activeStopIndex]) inputs[activeStopIndex].focus();
+    });
+  });
+  box.querySelectorAll('.del').forEach((del) => {
+    del.addEventListener('click', (e) => {
+      e.stopPropagation();
+      savePresets(list.filter((x) => String(x.id) !== del.dataset.id));
+      renderPresets();
+    });
+  });
+}
+
+/* ---------- offline network status ---------- */
+function updateNetBadge() {
+  const online = navigator.onLine;
+  const badge = $('netBadge');
+  badge.className = 'netbadge' + (online ? '' : ' off');
+  $('netBadgeText').textContent = online ? 'Online' : 'Offline';
+  const hint = $('offlineHint');
+  hint.className = online ? '' : 'offlinehint';
+  hint.textContent = online ? '' :
+    "You're offline. Planning a new route needs a connection (geocoding, roads and elevation are live lookups) — but any saved trip below still opens instantly, fully offline.";
+}
+window.addEventListener('online', updateNetBadge);
+window.addEventListener('offline', updateNetBadge);
+
+/* ---------- trip history (localStorage) ----------
+   Stores everything needed to redraw a computed route with zero network
+   calls: the road geometry, the elevation samples, and the inputs to
+   verdictFor(). segs/verdict are cheap pure functions, so they're
+   recomputed on load rather than duplicated into storage. */
+const TRIPS_KEY = 'gradient-trips-v1';
+// Raised from 15 so the ride log can accumulate a real history. Each trip
+// stores full geometry + elevation for offline redraw (~tens of KB each);
+// 50 stays comfortably inside localStorage's ~5MB budget.
+const TRIPS_MAX = 50;
+function loadTrips() {
+  try { return JSON.parse(localStorage.getItem(TRIPS_KEY)) || []; }
+  catch (e) { return []; }
+}
+function saveTrips(list) {
+  try { localStorage.setItem(TRIPS_KEY, JSON.stringify(list.slice(0, TRIPS_MAX))); }
+  catch (e) { /* storage full or unavailable — trip just won't persist */ }
+}
+function addTrip(trip) {
+  normalizeTrip(trip);
+  const list = loadTrips();
+  list.unshift(trip);
+  saveTrips(list);
+  renderTrips();
+  // Strava-style layer: score this new activity against every segment,
+  // refresh achievements/stats, and re-render any open view.
+  detectSegmentsForTrip(trip);
+  computeAchievements();
+  if (!$('viewStats').classList.contains('hidden')) renderStats();
+  if (!$('viewSegments').classList.contains('hidden')) renderSegments();
+  if (!$('viewRides').classList.contains('hidden')) renderRides();
+}
+
+function renderTrips() {
+  const list = loadTrips();
+  $('tripsToggle').closest('.panel-card').classList.toggle('hidden', !list.length);
+  const box = $('trips');
+  box.innerHTML = list.map((t, i) => `
+    <button type="button" class="trip" data-i="${i}">
+      ${t.recorded
+        ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#ff5a52"/></svg>'
+        : t.drawn
+        ? '<svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>'}
+      <span class="tmain">
+        <span class="troute">${t.recorded ? 'Recorded: ' : t.drawn ? 'Drawn: ' : ''}${esc(tripName(t))}</span>
+        <span class="tmeta">${MODES[t.modeId] ? MODES[t.modeId].label : t.modeId} · ${t.totalKm.toFixed(1)} km · ${new Date(t.ts).toLocaleString()}</span>
+      </span>
+      <span class="del" data-i="${i}" title="Delete saved trip">&times;</span>
+    </button>
+  `).join('');
+
+  box.querySelectorAll('.trip').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('.del')) return;
+      loadTrip(list[Number(el.dataset.i)]);
+    });
+  });
+  box.querySelectorAll('.del').forEach((del) => {
+    del.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = list.filter((_, i) => i !== Number(del.dataset.i));
+      saveTrips(next);
+      // A deleted ride disappears from every segment leaderboard too.
+      const removed = list[Number(del.dataset.i)];
+      if (removed) {
+        const res = loadSegResults();
+        let changed = false;
+        for (const k of Object.keys(res)) {
+          if (String(res[k].tripTs) === String(removed.ts)) { delete res[k]; changed = true; }
+        }
+        if (changed) saveSegResults(res);
+      }
+      renderTrips();
+    });
+  });
+}
+
+/* ---------- collapsible sections ----------
+   Generic accordion: a .collapse-header button controls a .collapse-body
+   sized via CSS grid-template-rows (0fr <-> 1fr) — that's what lets it
+   animate to/from a dynamic (unknown, content-dependent) height using only
+   the existing --dur-2/--ease-spring motion tokens, with no JS measuring
+   scrollHeight and no layout thrash. prefers-reduced-motion is already
+   handled globally (see the transition-duration override near the top of
+   the stylesheet), so this doesn't need its own guard. */
+const COLLAPSE_KEY_PREFIX = 'gradient-collapsed-';
+function initCollapsible(toggleId, bodyId, storageKey) {
+  const toggle = $(toggleId);
+  const body = $(bodyId);
+  let collapsed = false;
+  try { collapsed = localStorage.getItem(COLLAPSE_KEY_PREFIX + storageKey) === '1'; } catch (e) { /* default open */ }
+  applyCollapsed(toggle, body, collapsed);
+  toggle.addEventListener('click', () => {
+    collapsed = toggle.getAttribute('aria-expanded') === 'true';
+    applyCollapsed(toggle, body, collapsed);
+    try { localStorage.setItem(COLLAPSE_KEY_PREFIX + storageKey, collapsed ? '1' : '0'); } catch (e) { /* not persisted this time */ }
+  });
+}
+function applyCollapsed(toggle, body, collapsed) {
+  toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  body.classList.toggle('collapsed', collapsed);
+}
+
+// Redraws a saved trip with no network access at all — same rendering path
+// a live plan uses, fed from stored data instead of fresh API responses.
+function loadTrip(t) {
+  // A drawn or recorded route's `queries` is just its custom name, not
+  // from/to stops — there's nothing sensible to repopulate the search
+  // fields with, so leave them as they are rather than overwriting them.
+  if (!t.drawn && !t.recorded) {
+    stops = t.queries.map((q, i) => ({ value: q, coords: t.coords ? t.coords[i] : null }));
+    activeStopIndex = 0;
+    renderStops();
+  }
+  if (MODES[t.modeId]) selectMode(t.modeId, true);
+  const boardInput = document.querySelector(`input[name=board][value="${t.boardVal}"]`);
+  if (boardInput) boardInput.checked = true;
+
+  const lineCum = cumulative(t.line);
+  const segs = routeSegments(t.line, lineCum, t.pts, t.elev, t.cum);
+  const mode = MODES[t.modeId] || MODES[modeId];
+  const v = verdictFor(segs, t.totalWh, t.usableWh, t.climbLimit, t.brakeLimit, mode);
+  applyResult(v, t.pts, t.elev, t.cum, t.totalWh, t.totalClimb, t.usableWh, mode, segs, t.line, t.coords);
+  setStatus('Loaded from saved trips — no network used.');
+}
+
+function applyResult(v, pts, elev, cum, totalWh, totalClimb, usableWh, mode, segs, line, coords) {
+  $('verdict').className = 'verdict ' + v.level;
+  $('verdictBadge').textContent = v.badge;
+  $('verdictText').textContent = v.text;
+
+  $('statDist').textContent = (cum[cum.length - 1] / 1000).toFixed(1) + ' km';
+  $('statClimb').textContent = totalClimb.toFixed(0) + ' m';
+  if (mode.human) {
+    $('statWh').textContent = (totalWh * 0.86).toFixed(0) + ' kcal';
+    $('statWhK').textContent = 'Effort';
+    $('statPctK').textContent = "Of day's budget";
+  } else {
+    $('statWh').textContent = totalWh.toFixed(0) + ' Wh';
+    $('statWhK').textContent = 'Energy used';
+    $('statPctK').textContent = 'Of usable battery';
+  }
+  $('statPct').textContent = (totalWh / usableWh * 100).toFixed(0) + '%';
+
+  $('profile').innerHTML = profileSVG(pts, elev, cum);
+    $('results').classList.remove('hidden');
+    if (isMobileView()) setSheet(true);
+  renderMap(segs, line, coords);
+
+  // A fresh plan or a loaded trip both replace whatever route live tracking
+  // was following — stop any in-progress session before swapping the data
+  // out from under it.
+  stopTracking();
+  currentRoute = { line, lineCum: cumulative(line) };
+}
+
+function ensureMap() {
+  if (map) return map;
+  map = L.map('map', { zoomControl: false }).setView(mapCenter, 13);
+  L.control.zoom({ position: 'topright' }).addTo(map);
+  // Standard OSM raster tiles — free, keyless, no usage cap beyond the
+  // published tile policy. CARTO's dark_all basemap looked identical but
+  // now requires a paid API key (it silently returns a watermarked "API KEY
+  // REQUIRED" placeholder as an HTTP 200, so it looked fine in a status-code
+  // check). The dark look is re-derived with a CSS invert filter instead —
+  // see .leaflet-tile-pane above.
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  // Panning away from the live marker while tracking means the rider wants
+  // to look around — stop auto-recentring until they ask to jump back.
+  map.on('dragstart', () => {
+    if (tracking.watchId != null && tracking.following) {
+      tracking.following = false;
+      $('recenterFab').classList.remove('hidden');
+    }
+  });
+  return map;
+}
+
+/* ---------- live tracking ----------
+   watchPosition (not getCurrentPosition) — a continuous GPS stream, not a
+   one-shot fix. Progress is measured by nearest-vertex projection onto the
+   full-resolution route line already used for the road-hugging map render,
+   so it's consistent with what's drawn rather than a separate approximation. */
+function nearestOnLine(latlng, line, lineCum) {
+  let bestI = 0, bestD = Infinity;
+  for (let i = 0; i < line.length; i++) {
+    const d = haversine(latlng, line[i]);
+    if (d < bestD) { bestD = d; bestI = i; }
+  }
+  return { distAlong: lineCum[bestI], offRoute: bestD };
+}
+
+function setTrackMsg(msg, warn) {
+  const el = $('trackMsg');
+  el.textContent = msg;
+  el.className = 'trackmsg' + (warn ? ' warn' : '');
+}
+
+function startTracking() {
+  if (!currentRoute) return;
+  if (!navigator.geolocation) { setTrackMsg('Geolocation is not available in this browser.', true); return; }
+  if (drawMode) exitDrawMode();
+  if (recordMode) exitRecordMode();
+  tracking.following = true;
+  $('trackBtn').classList.add('active');
+  $('trackBtnLabel').textContent = 'Stop tracking';
+  $('trackStats').classList.remove('hidden');
+  // Riding, not planning — the board picker and Plan button just take up
+  // space you don't need until you stop. stopTracking() brings them back.
+  $('planControls').classList.add('hidden');
+  setTrackMsg('Starting GPS tracking — this uses more battery than normal use.');
+  tracking.watchId = navigator.geolocation.watchPosition(onTrackUpdate, onTrackError, {
+    enableHighAccuracy: true, maximumAge: 2000, timeout: 15000
+  });
+}
+
+function stopTracking() {
+  if (tracking.watchId != null) navigator.geolocation.clearWatch(tracking.watchId);
+  tracking.watchId = null;
+  tracking.following = true;
+  tracking.lastLatLng = null;
+  if (tracking.marker) { tracking.marker.remove(); tracking.marker = null; }
+  if (tracking.accCircle) { tracking.accCircle.remove(); tracking.accCircle = null; }
+  const btn = $('trackBtn');
+  if (btn) btn.classList.remove('active');
+  const label = $('trackBtnLabel');
+  if (label) label.textContent = 'Start live tracking';
+  const stats = $('trackStats');
+  if (stats) stats.classList.add('hidden');
+  const fab = $('recenterFab');
+  if (fab) fab.classList.add('hidden');
+  const controls = $('planControls');
+  if (controls) controls.classList.remove('hidden');
+  setTrackMsg('');
+}
+
+function onTrackError(err) {
+  const message = geoErrorMessage(err);
+  // Never got a first fix — this is a failed start, not a live session that
+  // hit a hiccup. Don't leave the panel stuck with planControls hidden and
+  // no live position to show for it.
+  if (!tracking.marker) stopTracking();
+  setTrackMsg(message, true);
+}
+
+function onTrackUpdate(pos) {
+  if (!currentRoute) return;
+  const { latitude, longitude, accuracy } = pos.coords;
+  const latlng = [latitude, longitude];
+  tracking.lastLatLng = latlng;
+  const m = ensureMap();
+
+  if (!tracking.marker) {
+    tracking.marker = L.circleMarker(latlng, {
+      radius: 8, color: '#fff', weight: 2, fillColor: '#1a73e8', fillOpacity: 0.95
+    }).addTo(m);
+  } else {
+    tracking.marker.setLatLng(latlng);
+  }
+  if (tracking.accCircle) tracking.accCircle.remove();
+  tracking.accCircle = L.circle(latlng, {
+    radius: accuracy, color: '#1a73e8', weight: 1, fillOpacity: 0.08
+  }).addTo(m);
+
+  const { distAlong, offRoute } = nearestOnLine(latlng, currentRoute.line, currentRoute.lineCum);
+  const totalDist = currentRoute.lineCum[currentRoute.lineCum.length - 1] || 1;
+  const pct = Math.min(100, Math.max(0, (distAlong / totalDist) * 100));
+  const remainingM = Math.max(0, totalDist - distAlong);
+
+  if (tracking.following) {
+    // Far from the route (testing away from it, or genuinely lost) — show
+    // both the live position AND the road, so there's something to
+    // navigate back toward, instead of zooming into an empty spot with a
+    // lone dot and no road in sight.
+    if (offRoute > 300) {
+      m.fitBounds(L.latLngBounds([...currentRoute.line, latlng]), { padding: [40, 40] });
+    } else {
+      m.setView(latlng, Math.max(m.getZoom(), 16));
+    }
+  }
+
+  $('trackPct').textContent = pct.toFixed(0) + '%';
+  $('trackRemaining').textContent = (remainingM / 1000).toFixed(1) + ' km';
+  $('trackAcc').textContent = `±${Math.round(accuracy)} m`;
+
+  setTrackMsg(offRoute > 50 ? `${Math.round(offRoute)} m from the planned route.` : '', offRoute > 50);
+}
+
+$('trackBtn').addEventListener('click', () => {
+  if (tracking.watchId != null) stopTracking();
+  else startTracking();
+});
+
+$('recenterFab').addEventListener('click', () => {
+  tracking.following = true;
+  $('recenterFab').classList.add('hidden');
+  if (tracking.lastLatLng) ensureMap().setView(tracking.lastLatLng, Math.max(map.getZoom(), 16));
+});
+
+/* ---------- draw a route manually ----------
+   OSRM only knows about mapped roads — an informal shortcut (a gap in a
+   fence, a path through a park, an unmapped pedestrian cut-through) will
+   never come back from route() no matter how good the routing gets. This
+   lets a rider trace one directly on the map instead. The traced line runs
+   through the exact same scoring pipeline as a computed route (resample,
+   elevation lookup, gradient/energy integration, verdict) — that pipeline
+   only needs an array of [lat, lon] points, it doesn't care where they
+   came from, so there's no separate scoring logic to build or maintain. */
+let drawMode = false;
+let drawPoints = [];
+let drawLayer = null;
+let drawMarkers = [];
+
+function updateDrawCount() {
+  $('drawCount').textContent = `${drawPoints.length} point${drawPoints.length === 1 ? '' : 's'}`;
+  $('drawFinishBtn').disabled = drawPoints.length < 2;
+}
+
+function clearDrawLayer() {
+  if (drawLayer) { drawLayer.remove(); drawLayer = null; }
+  drawMarkers.forEach((mk) => mk.remove());
+  drawMarkers = [];
+}
+
+function redrawDrawLayer() {
+  clearDrawLayer();
+  const m = ensureMap();
+  if (drawPoints.length > 1) {
+    drawLayer = L.polyline(drawPoints, { color: '#8FB39C', weight: 4, dashArray: '6 8' }).addTo(m);
+  }
+  drawPoints.forEach((p) => {
+    drawMarkers.push(L.circleMarker(p, {
+      radius: 5, color: '#0E1712', weight: 1, fillColor: '#8FB39C', fillOpacity: 1
+    }).addTo(m));
+  });
+  updateDrawCount();
+}
+
+function onDrawClick(e) {
+  drawPoints.push([e.latlng.lat, e.latlng.lng]);
+  redrawDrawLayer();
+}
+
+function enterDrawMode() {
+  if (tracking.watchId != null) stopTracking(); // can't trace a route and be riding one at the same time
+  drawMode = true;
+  drawPoints = [];
+  const m = ensureMap();
+  m.getContainer().style.cursor = 'crosshair';
+  m.on('click', onDrawClick);
+  $('drawToolbar').classList.remove('hidden');
+  $('drawToggleBtn').classList.add('active');
+  updateDrawCount();
+  setStatus('Tap the map to trace your route, then hit Finish.');
+}
+
+function exitDrawMode() {
+  drawMode = false;
+  const m = ensureMap();
+  m.getContainer().style.cursor = '';
+  m.off('click', onDrawClick);
+  $('drawToolbar').classList.add('hidden');
+  $('drawToggleBtn').classList.remove('active');
+  clearDrawLayer();
+  drawPoints = [];
+}
+
+// Shared by finishDrawing() (clicked points) and finishRecording() (live
+// GPS points) — both end up with nothing but an array of [lat, lon], and
+// from there it's identical to scoring a computed route: same elevation
+// lookup, same gradient/energy integration, same verdict, same render.
+async function scoreAndSaveCustomRoute(line, name, source, times) {
+  const boardVal = document.querySelector('input[name=board]:checked').value;
+  const [capWh, climbLimit, brakeLimit] = boardVal.split('|').map(Number);
+  const phys = MODES[modeId].phys;
+  const usableWh = capWh * phys.usable;
+  const mass = RIDER_KIT_KG + phys.vehicleKg;
+
+  setStatus(`Fetching elevation for your ${source} route…`);
+  try {
+    const pts = resample(line, 50);
+    const elev = await elevations(pts);
+
+    const cum = [0];
+    for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + haversine(pts[i - 1], pts[i]));
+
+    let totalWh = 0, totalClimb = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const d = cum[i] - cum[i - 1];
+      const rise = elev[i] - elev[i - 1];
+      const grade = rise / Math.max(1, d);
+      totalWh += segWh(d, grade, mass);
+      if (rise > 0) totalClimb += rise;
+    }
+
+    // Same colour-by-gradient road-hugging render a computed route gets —
+    // routeSegments() doesn't know or care that `line` didn't come from OSRM.
+    const lineCum = cumulative(line);
+    const segs = routeSegments(line, lineCum, pts, elev, cum);
+    const mode = MODES[modeId];
+    const v = verdictFor(segs, totalWh, usableWh, climbLimit, brakeLimit, mode);
+
+    applyResult(v, pts, elev, cum, totalWh, totalClimb, usableWh, mode, segs, line, [line[0], line[line.length - 1]]);
+
+    // Real elapsed time exists only when recording (GPS point timestamps).
+    // Planned/drawn routes fall back to a cruise-speed estimate and are
+    // flagged durationEst so stats/segments label them honestly.
+    let durationSec = null, durationEst = false;
+    if (source === 'recorded' && times && times.length > 1) {
+      durationSec = Math.max(0, (times[times.length - 1] - times[0]) / 1000);
+    } else {
+      const speed = (MODES[modeId].phys && MODES[modeId].phys.speed) || 20; // km/h cruise
+      durationSec = Math.round((cum[cum.length - 1] / 1000) / speed * 3600);
+      durationEst = true;
+    }
+
+    addTrip({
+      ts: Date.now(), name, modeId, boardVal, queries: [name], coords: [line[0], line[line.length - 1]],
+      line, pts, elev, cum, totalWh, totalClimb, usableWh, climbLimit, brakeLimit,
+      totalKm: cum[cum.length - 1] / 1000, drawn: source === 'drawn', recorded: source === 'recorded',
+      source, durationSec, durationEst, times: source === 'recorded' ? times : null
+    });
+
+    startTracking();
+    setStatus('');
+  } catch (err) {
+    setStatus(err.message || `Could not process the ${source} route — elevation lookup still needs a connection.`, true);
+  }
+}
+
+async function finishDrawing() {
+  if (drawPoints.length < 2) { setStatus('Add at least 2 points before finishing.', true); return; }
+  const name = window.prompt('Name this route:', 'Custom shortcut');
+  if (!name) return; // cancelled — stay in draw mode so nothing is lost
+  const line = drawPoints.slice();
+  exitDrawMode();
+  await scoreAndSaveCustomRoute(line, name, 'drawn');
+}
+
+$('drawToggleBtn').addEventListener('click', () => {
+  if (recordMode) exitRecordMode();
+  if (drawMode) exitDrawMode(); else enterDrawMode();
+});
+$('drawUndoBtn').addEventListener('click', () => {
+  drawPoints.pop();
+  redrawDrawLayer();
+});
+$('drawCancelBtn').addEventListener('click', exitDrawMode);
+$('drawFinishBtn').addEventListener('click', finishDrawing);
+
+/* ---------- record a route live ----------
+   Different from "draw" — this doesn't need you to see a shortcut on the
+   map and click it, it builds the route from your actual GPS movement as
+   you ride it, the way a fitness app records a track. Runs through the
+   same scoreAndSaveCustomRoute() as a drawn route once finished — a
+   [lat, lon] array is a [lat, lon] array regardless of source. */
+let recordMode = false;
+let recordWatchId = null;
+let recordPoints = [];
+let recordTimes = []; // epoch ms per kept point — real elapsed time for segments/stats
+let recordLayer = null;
+let recordMarker = null;
+
+function updateRecordStats() {
+  const dist = recordPoints.length > 1
+    ? cumulative(recordPoints)[recordPoints.length - 1]
+    : 0;
+  $('recordCount').textContent = (dist / 1000).toFixed(2) + ' km';
+  $('recordFinishBtn').disabled = recordPoints.length < 2;
+}
+
+function redrawRecordLayer() {
+  if (recordLayer) { recordLayer.remove(); recordLayer = null; }
+  if (recordPoints.length > 1) {
+    recordLayer = L.polyline(recordPoints, { color: '#ff5a52', weight: 4 }).addTo(ensureMap());
+  }
+}
+
+function onRecordUpdate(pos) {
+  const { latitude, longitude } = pos.coords;
+  const latlng = [latitude, longitude];
+  const last = recordPoints[recordPoints.length - 1];
+  // Ignore GPS jitter while stationary (waiting at a light, catching your
+  // breath) — under 5m of "movement" isn't real progress along the route.
+  if (last && haversine(last, latlng) < 5) return;
+
+  recordPoints.push(latlng);
+  recordTimes.push(Date.now());
+  redrawRecordLayer();
+  updateRecordStats();
+
+  const m = ensureMap();
+  if (!recordMarker) {
+    recordMarker = L.circleMarker(latlng, {
+      radius: 7, color: '#fff', weight: 2, fillColor: '#ff5a52', fillOpacity: 0.95
+    }).addTo(m);
+    m.setView(latlng, Math.max(m.getZoom(), 16));
+  } else {
+    recordMarker.setLatLng(latlng);
+    m.panTo(latlng);
+  }
+}
+
+function onRecordError(err) {
+  setStatus(geoErrorMessage(err), true);
+}
+
+function enterRecordMode() {
+  if (!navigator.geolocation) { setStatus('Geolocation is not available in this browser.', true); return; }
+  if (tracking.watchId != null) stopTracking(); // can't track an existing route and record a new one at once
+  recordMode = true;
+  recordPoints = [];
+  recordTimes = [];
+  $('recordToolbar').classList.remove('hidden');
+  $('recordToggleBtn').classList.add('active');
+  updateRecordStats();
+  setStatus('Recording your live path — move to trace the route, then hit Finish.');
+  recordWatchId = navigator.geolocation.watchPosition(onRecordUpdate, onRecordError, {
+    enableHighAccuracy: true, maximumAge: 2000, timeout: 15000
+  });
+}
+
+function exitRecordMode() {
+  recordMode = false;
+  if (recordWatchId != null) navigator.geolocation.clearWatch(recordWatchId);
+  recordWatchId = null;
+  if (recordLayer) { recordLayer.remove(); recordLayer = null; }
+  if (recordMarker) { recordMarker.remove(); recordMarker = null; }
+  $('recordToolbar').classList.add('hidden');
+  $('recordToggleBtn').classList.remove('active');
+  recordPoints = [];
+  recordTimes = [];
+}
+
+async function finishRecording() {
+  if (recordPoints.length < 2) { setStatus('Keep moving a bit before finishing — need at least 2 points.', true); return; }
+  const name = window.prompt('Name this route:', 'Recorded route');
+  if (!name) return; // cancelled — stay in record mode so nothing is lost
+  const line = recordPoints.slice();
+  const times = recordTimes.slice();
+  exitRecordMode();
+  await scoreAndSaveCustomRoute(line, name, 'recorded', times);
+}
+
+$('recordToggleBtn').addEventListener('click', () => {
+  if (drawMode) exitDrawMode();
+  if (recordMode) exitRecordMode(); else enterRecordMode();
+});
+$('recordCancelBtn').addEventListener('click', exitRecordMode);
+$('recordFinishBtn').addEventListener('click', finishRecording);
+
+// Merge consecutive same-colour segments into one polyline each — the
+// underlying points still trace every vertex of the full-resolution route,
+// so the line hugs the road exactly, but we don't create one DOM element
+// per OSRM vertex (a few km of route can be 1000+ points).
+function mergePolylines(segs) {
+  const groups = [];
+  let cur = null;
+  for (const s of segs) {
+    if (!cur || cur.c !== s.c) {
+      if (cur) groups.push(cur);
+      cur = { c: s.c, pts: [s.a, s.b] };
+    } else {
+      cur.pts.push(s.b);
+    }
+  }
+  if (cur) groups.push(cur);
+  return groups;
+}
+
+function stopMapIcon(i, n) {
+  if (i === 0) return L.divIcon({
+    className: '', html: '<div style="width:14px;height:14px;border-radius:50%;background:#8FB39C;border:2px solid #0E1712;box-shadow:0 0 0 2px #8FB39C, 0 0 10px rgba(143,179,156,.7);"></div>',
+    iconSize: [14, 14], iconAnchor: [7, 7]
+  });
+  if (i === n - 1) return L.divIcon({
+    className: '',
+    html: '<svg width="26" height="26" viewBox="0 0 24 24"><path fill="#ff5a52" stroke="#0E1712" stroke-width="1" d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.62 6.5 12 7.09 12.56a.55.55 0 00.82 0C13 21.5 19.5 15.12 19.5 9.5 19.5 5.36 16.14 2 12 2zm0 10.25A2.75 2.75 0 1112 6.75a2.75 2.75 0 010 5.5z"/></svg>',
+    iconSize: [26, 26], iconAnchor: [13, 24]
+  });
+  return L.divIcon({
+    className: '', html: `<div style="width:18px;height:18px;border-radius:50%;background:#1b2125;color:#8FB39C;border:1px solid #8FB39C;font:700 10px Roboto,sans-serif;display:flex;align-items:center;justify-content:center;">${i}</div>`,
+    iconSize: [16, 16], iconAnchor: [8, 8]
+  });
+}
+
+function renderMap(segs, line, coords) {
+  const m = ensureMap();
+  if (routeLayer) routeLayer.remove();
+  stopMarkers.forEach((mk) => mk.remove());
+  stopMarkers = [];
+
+  const group = L.layerGroup();
+  for (const g of mergePolylines(segs)) {
+    L.polyline(g.pts, { color: '#0c0f10', weight: 9, opacity: 0.95, lineCap: 'round', lineJoin: 'round', className: 'route-casing', interactive: false }).addTo(group);
+    L.polyline(g.pts, { color: g.c, weight: 5, opacity: 0.95, lineCap: 'round', lineJoin: 'round', className: 'route-glow' }).addTo(group);
+  }
+  group.addTo(m);
+  routeLayer = group;
+
+  coords.forEach((c, i) => {
+    stopMarkers.push(L.marker(c, { icon: stopMapIcon(i, coords.length) }).addTo(m));
+  });
+
+  m.fitBounds(L.latLngBounds(line), { padding: [40, 40] });
+}
+
+$('locateBtn').addEventListener('click', () => locateInto(activeStopIndex));
+$('locateFab').addEventListener('click', () => {
+  ensureMap();
+  locateInto(0, true);
+});
+
+let locateMarker = null, locateAccuracyCircle = null;
+
+function geoErrorMessage(err) {
+  // GeolocationPositionError codes: 1 PERMISSION_DENIED, 2 POSITION_UNAVAILABLE, 3 TIMEOUT
+  switch (err && err.code) {
+    case 1: return 'Location permission denied — allow it for this site in your browser settings and try again.';
+    case 2: return "Your device couldn't determine a position (no GPS/Wi-Fi fix available).";
+    case 3: return 'Location request timed out — try again, ideally with a clearer view of the sky or on Wi-Fi.';
+    default: return 'Could not get your location.';
+  }
+}
+
+function locateInto(idx, panMap) {
+  if (!navigator.geolocation) {
+    setStatus('Geolocation is not available in this browser.', true);
+    return;
+  }
+  setStatus('Finding your location…');
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      const { latitude, longitude, accuracy } = pos.coords;
+      // Store the exact fix — used directly at plan time instead of being
+      // re-geocoded from text, which would throw away this precision.
+      stops[idx].coords = [latitude, longitude];
+
+      if (panMap) {
+        const m = ensureMap();
+        m.setView([latitude, longitude], 16);
+        if (locateMarker) locateMarker.remove();
+        if (locateAccuracyCircle) locateAccuracyCircle.remove();
+        locateMarker = L.circleMarker([latitude, longitude], {
+          radius: 8, color: '#8FB39C', weight: 2, fillColor: '#8FB39C', fillOpacity: 0.35
+        }).addTo(m);
+        // A visible accuracy radius (metres -> map units via a real circle,
+        // not the marker's pixel radius) so a bad fix is visible, not just implied.
+        locateAccuracyCircle = L.circle([latitude, longitude], {
+          radius: accuracy, color: '#8FB39C', weight: 1, fillOpacity: 0.06, dashArray: '4 4'
+        }).addTo(m);
+      }
+
+      try {
+        stops[idx].value = await reverseGeocode(latitude, longitude);
+      } catch (err) {
+        stops[idx].value = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+      }
+      renderStops();
+
+      const precision = accuracy != null ? `±${Math.round(accuracy)} m` : 'unknown precision';
+      setStatus(
+        accuracy != null && accuracy > 200
+          ? `Located, but accuracy is low (${precision}) — check the pin/address before planning.`
+          : `Located to ${precision}.`
+      );
+    },
+    (err) => setStatus(geoErrorMessage(err), true),
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+  );
+}
+
+// Runs the shared resample -> elevation -> energy -> verdict pipeline over
+// one candidate route line, so every alternative can be scored the same
+// way before the rider picks between them.
+async function buildPlan(line, mass, climbLimit, brakeLimit, mode, usableWh) {
+  const pts = resample(line, 50);
+  const elev = await elevations(pts);
+
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + haversine(pts[i - 1], pts[i]));
+
+  let totalWh = 0, totalClimb = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const d = cum[i] - cum[i - 1];
+    const rise = elev[i] - elev[i - 1];
+    const grade = rise / Math.max(1, d);
+    totalWh += segWh(d, grade, mass);
+    if (rise > 0) totalClimb += rise;
+  }
+
+  const lineCum = cumulative(line);
+  const segs = routeSegments(line, lineCum, pts, elev, cum);
+  const v = verdictFor(segs, totalWh, usableWh, climbLimit, brakeLimit, mode);
+
+  return { line, pts, elev, cum, totalWh, totalClimb, segs, v };
+}
+
+// Holds the alternative routes for the trip currently on screen, so
+// switching between them just re-renders cached data instead of
+// re-fetching or re-scoring anything.
+let routeCandidates = null;
+let routeCandidateIdx = 0;
+let routeCandidateCtx = null; // { modeId, boardVal, queries, coords, usableWh }
+
+function renderRouteOptions() {
+  const box = $('routeOpts');
+  if (!routeCandidates || routeCandidates.length < 2) {
+    box.classList.add('hidden');
+    box.innerHTML = '';
+    return;
+  }
+  box.classList.remove('hidden');
+  box.innerHTML = routeCandidates.map((c, i) => `
+    <button type="button" class="routeopt${i === routeCandidateIdx ? ' active' : ''}" data-i="${i}">
+      <span class="rmain">
+        <span class="rname">${i === 0 ? 'Recommended' : `Option ${i + 1}`} · ${(c.cum[c.cum.length - 1] / 1000).toFixed(1)} km</span>
+        <span class="rmeta">${c.totalClimb.toFixed(0)} m climb · ${Math.round(c.duration / 60)} min</span>
+      </span>
+      <span class="rbadge ${c.v.level}">${c.v.badge}</span>
+    </button>
+  `).join('');
+  box.querySelectorAll('.routeopt').forEach((el) => {
+    el.addEventListener('click', () => selectRouteOption(Number(el.dataset.i)));
+  });
+}
+
+function selectRouteOption(idx) {
+  if (!routeCandidates || !routeCandidates[idx] || idx === routeCandidateIdx) return;
+  routeCandidateIdx = idx;
+  const c = routeCandidates[idx];
+  const { modeId: mId, boardVal, queries, coords, usableWh } = routeCandidateCtx;
+  applyResult(c.v, c.pts, c.elev, c.cum, c.totalWh, c.totalClimb, usableWh, MODES[mId], c.segs, c.line, coords);
+  renderRouteOptions();
+
+  // Keep the saved-trip entry in sync with whichever option is on screen —
+  // it was just added by this same plan, so replace it rather than piling
+  // up one saved entry per option the rider glanced at.
+  const [climbLimit, brakeLimit] = boardVal.split('|').slice(1).map(Number);
+  const list = loadTrips();
+  if (list.length) {
+    list[0] = {
+      ...list[0], line: c.line, pts: c.pts, elev: c.elev, cum: c.cum,
+      totalWh: c.totalWh, totalClimb: c.totalClimb, climbLimit, brakeLimit,
+      totalKm: c.cum[c.cum.length - 1] / 1000,
+      durationSec: Math.round(c.duration || 0), durationEst: true
+    };
+    saveTrips(list);
+    renderTrips();
+  }
+}
+
+$('planForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = $('planBtn');
+  btn.disabled = true;
+  $('results').classList.add('hidden');
+
+  try {
+    const queries = stops.map((s) => s.value.trim());
+    if (queries.length < 2 || queries.some((q) => !q)) {
+      throw new Error('Every stop needs a place before you can plan the route.');
+    }
+    if (!navigator.onLine) {
+      throw new Error("You're offline — planning a new route needs a connection. Pick a saved trip below instead.");
+    }
+    const boardVal = document.querySelector('input[name=board]:checked').value;
+    const [capWh, climbLimit, brakeLimit] = boardVal.split('|').map(Number);
+    const phys = MODES[modeId].phys;
+    const usableWh = capWh * phys.usable;
+    const mass = RIDER_KIT_KG + phys.vehicleKg;
+
+    // Geocode every stop in order, respecting Nominatim's 1 req/sec policy —
+    // except stops with an exact fix (from geolocation or a saved preset
+    // captured from one), which skip text geocoding entirely and use that
+    // fix directly. Re-deriving coordinates from reverse-geocoded text would
+    // throw away GPS precision for no reason.
+    const coords = [];
+    for (let i = 0; i < queries.length; i++) {
+      if (stops[i] && stops[i].coords) {
+        coords.push(stops[i].coords);
+        continue;
+      }
+      setStatus(`Geocoding stop ${i + 1} of ${queries.length}…`);
+      coords.push(await geocode(queries[i]));
+      if (i < queries.length - 1) await new Promise((r) => setTimeout(r, NOMINATIM_DELAY_MS));
+    }
+
+    const mode = MODES[modeId];
+    let line, pts, elev, cum, totalWh, totalClimb, segs, v;
+    let planDurationSec = null; // OSRM's travel-time estimate; null → speed fallback below
+    routeCandidates = null;
+    routeCandidateIdx = 0;
+
+    if (coords.length === 2) {
+      // A single leg is the common case, and the only one where "which
+      // route" is a real choice a rider benefits from seeing — offer the
+      // human-profile alternatives OSRM found, each scored the same way,
+      // instead of silently committing to its first guess.
+      setStatus('Fetching route options…');
+      const alts = await fetchRouteAlternatives(coords[0], coords[1], 3);
+      routeCandidates = [];
+      for (let i = 0; i < alts.length; i++) {
+        setStatus(`Evaluating route option ${i + 1} of ${alts.length}…`);
+        const plan = await buildPlan(alts[i].coords, mass, climbLimit, brakeLimit, mode, usableWh);
+        routeCandidates.push({ ...plan, distance: alts[i].distance, duration: alts[i].duration });
+      }
+      routeCandidateCtx = { modeId, boardVal, queries, coords, usableWh };
+      ({ line, pts, elev, cum, totalWh, totalClimb, segs, v } = routeCandidates[0]);
+      planDurationSec = Math.round(routeCandidates[0].duration || 0);
+    } else {
+      // Route each consecutive pair of stops and stitch the legs into one
+      // continuous line, dropping a leg's duplicated first point. Multiple
+      // route options per leg would multiply combinatorially across stops,
+      // so a multi-stop trip uses each leg's best (human-profile) route.
+      line = [];
+      planDurationSec = 0;
+      for (let i = 0; i < coords.length - 1; i++) {
+        setStatus(`Fetching leg ${i + 1} of ${coords.length - 1}…`);
+        const alts = await fetchRouteAlternatives(coords[i], coords[i + 1], 1);
+        const leg = alts[0].coords;
+        line = line.concat(line.length ? leg.slice(1) : leg);
+        if (alts[0].duration) planDurationSec += alts[0].duration;
+      }
+      setStatus('Resampling and fetching elevation…');
+      ({ pts, elev, cum, totalWh, totalClimb, segs, v } = await buildPlan(line, mass, climbLimit, brakeLimit, mode, usableWh));
+      if (!planDurationSec) planDurationSec = Math.round((cum[cum.length - 1] / 1000) / (mode.phys.speed || 20) * 3600);
+    }
+
+    applyResult(v, pts, elev, cum, totalWh, totalClimb, usableWh, mode, segs, line, coords);
+    renderRouteOptions();
+
+    // Cache everything needed to redraw this exact result with zero network
+    // calls, so it's still openable from "Saved trips" when offline. OSRM
+    // durations are estimates (not a real timer), so flagged durationEst.
+    addTrip({
+      ts: Date.now(), name: queries.join(' → '), source: 'planned', modeId, boardVal,
+      queries, coords, line, pts, elev, cum,
+      totalWh, totalClimb, usableWh, climbLimit, brakeLimit,
+      totalKm: cum[cum.length - 1] / 1000,
+      durationSec: planDurationSec, durationEst: true, times: null
+    });
+
+    // A plan you just made is a plan you're about to ride — jump straight
+    // into live tracking instead of making that a second click.
+    startTracking();
+    setStatus('');
+  } catch (err) {
+    setStatus(err.message || 'Something went wrong.', true);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* ---------- transport modes + dynamic boards ---------- */
+const MODE_ICONS = {
+  eskate: '<svg viewBox="0 0 24 24"><path d="M2 16.5h18.5v2H2zM6 18.5a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6zm12 0a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6zM13 2l-2.2 9.5H4.5L6 14h6l2.4-9.5z"/></svg>',
+  ebike: '<svg viewBox="0 0 24 24"><path d="M5.5 17.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm13 0a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM5 10h4l2.5 6H9.8L8 12H6v9H4v-9c0-1.1.9-2 2-2zm11-4h-3v2h3v4l5 7v-2.4l-3.7-5.1V8H18V6z"/></svg>',
+  scooter: '<svg viewBox="0 0 24 24"><path d="M12 2v8.5L6.5 20H4l6-9.5V4H8V2h4zm3 0v2h4.5l2 6H19l-1.6-4.5H15V14h6v-2.3l2.3 5.3H4v2h20v-2h-2.6L19 10V4h-4V2h-3zM7 20a2 2 0 100 4 2 2 0 000-4z"/></svg>',
+  euc: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 3a6 6 0 110 12 6 6 0 010-12zm0 3a3 3 0 100 6 3 3 0 000-6z"/></svg>',
+  push: '<svg viewBox="0 0 24 24"><path d="M2 15.5h18v2H2zM5 17.5a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6zm14 0a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6zM12 2c-1 3.5-2.5 6-4.5 8.5l1.7 1.5C10.7 10.2 11.8 8 12.6 5l3.9 7H19l-4.5-8.5c-.8-1-1.7-1.5-2.5-1.5z"/></svg>',
+  bike: '<svg viewBox="0 0 24 24"><path d="M5.5 16.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm13 0a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM12 4a1 1 0 011 1v3.6l3.5 5.9h-2.2L11.5 10H8.7l1.9 4.5H8.4L5.5 9.6 7.2 8.4l1.6 2.7 1-2.7V5a1 1 0 011-1h1.2zM14.5 2v2H17v2h-2.5v2h-2V6H10V4h2.5V2h2z"/></svg>',
+  kick: '<svg viewBox="0 0 24 24"><path d="M13 2v3h5l3 9h-2.1l-2.4-7H13v13h4v2H5v-2h6V4H8V2h5zm-6 16a2 2 0 100 4 2 2 0 000-4zm12 0a2 2 0 100 4 2 2 0 000-4z"/></svg>',
+};
+
+function renderTransport() {
+  const ids = Object.keys(MODES);
+  const card = (name, prefix) => (id) => `
+    <span class="${prefix === 'tm' ? 'tmode' : 'omode'}">
+      <input type="radio" name="${name}" id="${prefix}-${id}" value="${id}"${id === modeId ? ' checked' : ''}>
+      <label for="${prefix}-${id}">${MODE_ICONS[id]}${prefix === 'tm'
+        ? MODES[id].label.split(' ')[0]
+        : `<strong>${MODES[id].label}</strong><span>${MODES[id].tag}</span>`}</label>
+    </span>`;
+  $('tmodes').innerHTML = ids.map(card('tmode', 'tm')).join('');
+  const group = (g, title) => `<p class="ogroup">${title}</p>` + ids
+    .filter((id) => MODES[id].group === g).map(card('omode', 'om')).join('');
+  $('omodes').innerHTML = group('electric', 'Electric') + group('human', 'Human-powered');
+  $('tmodes').querySelectorAll('input').forEach((r) => {
+    r.addEventListener('change', () => selectMode(r.value, false));
+  });
+  $('omodes').querySelectorAll('input').forEach((r) => {
+    r.addEventListener('change', () => selectMode(r.value, true));
+  });
+  renderBoards();
+}
+
+function renderBoards() {
+  const boards = MODES[modeId].boards;
+  $('boards').innerHTML = boards.map((b, i) => `
+    <span class="chip">
+      <input type="radio" name="board" id="board${i + 1}" value="${b.value}"${i === 0 ? ' checked' : ''}>
+      <label for="board${i + 1}">${b.label}</label>
+    </span>`).join('');
+}
+
+function selectMode(id, fromOnboard) {
+  if (!MODES[id]) return;
+  saveMode(id);
+  const sync = (name, prefix) => {
+    const el = document.querySelector(`input[name=${name}][value="${id}"]`);
+    if (el) el.checked = true;
+  };
+  sync('tmode'); sync('omode');
+  renderBoards();
+  if (!fromOnboard) {
+    const om = document.querySelector('input[name=omode][value="' + id + '"]');
+    if (om) om.checked = true;
+  }
+}
+
+function maybeShowOnboard() {
+  let seen = null;
+  try { seen = localStorage.getItem(TRANSPORT_KEY); } catch (e) { /* ignore */ }
+  if (seen) return;
+  $('onboard').classList.remove('hidden');
+  const checked = document.querySelector('input[name=omode]:checked') || $('om-eskate');
+  if (checked) checked.focus();
+}
+
+$('onboardGo').addEventListener('click', () => {
+  const picked = document.querySelector('input[name=omode]:checked');
+  saveMode(picked ? picked.value : 'eskate');
+  try { localStorage.setItem(TRANSPORT_KEY, modeId); } catch (e) { /* ignore */ }
+  $('onboard').classList.add('hidden');
+  $('planBtn').focus();
+});
+
+/* ---------- bottom sheet (mobile) + legal note ---------- */
+const LEGAL_KEY = 'gradient-legal-v1';
+const isMobileView = () => window.matchMedia('(max-width:640px)').matches;
+
+function setSheet(open) {
+  $('panel').classList.toggle('sheet-open', open);
+  const grab = $('sheetGrab');
+  grab.setAttribute('aria-expanded', open ? 'true' : 'false');
+  grab.setAttribute('aria-label', open ? 'Collapse route panel' : 'Expand route panel');
+}
+
+$('sheetGrab').addEventListener('click', () => {
+  setSheet(!$('panel').classList.contains('sheet-open'));
+});
+
+// Tap alternative is the grabber button above (WCAG dragging alternative);
+// swipe is a progressive enhancement that snaps to the nearest detent.
+(() => {
+  const grab = $('sheetGrab');
+  let startY = null, dy = 0;
+  grab.addEventListener('touchstart', (e) => {
+    if (!isMobileView()) return;
+    startY = e.touches[0].clientY; dy = 0;
+  }, { passive: true });
+  grab.addEventListener('touchmove', (e) => {
+    if (startY == null || !isMobileView()) return;
+    dy = e.touches[0].clientY - startY;
+    if (dy < -8) { setSheet(true); startY = null; }
+    else if (dy > 8) { setSheet(false); startY = null; }
+  }, { passive: true });
+  grab.addEventListener('touchend', () => { startY = null; });
+})();
+
+function applyLegal() {
+  let dismissed = false;
+  try { dismissed = localStorage.getItem(LEGAL_KEY) === '1'; } catch (e) { /* ignore */ }
+  $('legal').classList.toggle('hidden', dismissed);
+  $('legalMini').classList.toggle('hidden', !dismissed);
+}
+$('legalX').addEventListener('click', () => {
+  try { localStorage.setItem(LEGAL_KEY, '1'); } catch (e) { /* ignore */ }
+  applyLegal();
+});
+$('legalMini').addEventListener('click', () => {
+  try { localStorage.removeItem(LEGAL_KEY); } catch (e) { /* ignore */ }
+  applyLegal();
+});
+
+// Quietly try to centre the map (and bias geocode()/autocompleteSearch())
+// on the user's actual location instead of the hardcoded Cape Town
+// fallback. Low accuracy and a 5-minute maximumAge are fine here — this is
+// just "what area is this person in", not a precise fix — unlike the
+// explicit "Use my location" button, which stays high-accuracy and fresh.
+// Failure (denied/unavailable) is silent: the app already works fine on
+// the Cape Town default, so there's nothing to interrupt the user with.
+function initMapCenter() {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      mapCenter = [pos.coords.latitude, pos.coords.longitude];
+      if (map) map.setView(mapCenter, 13);
+      detectCountry(mapCenter); // countryCode defaults to 'za' until this resolves
+    },
+    () => { /* keep the Cape Town default (and its matching 'za' countryCode) */ },
+    { enableHighAccuracy: false, timeout: 8000, maximumAge: 5 * 60 * 1000 }
+  );
+}
+
+/* ---------- Strava layer: rides log, stats, segments, achievements ----------
+   Trips already store everything a ride needs (geometry, elevation, energy,
+   verdict inputs). This layer treats each saved trip as an activity and adds
+   the Strava-ish surface on the same single-file, localStorage model: a
+   richer ride log, aggregate stats + a weekly goal, self-competitive
+   "segments" (any activity that passes through a saved stretch earns a time
+   on that segment's personal leaderboard), unlockable achievements, and
+   text share.
+
+   Honest limits — kept visible in the UI, not hidden:
+   - Real elapsed time exists only for recorded rides (per-point GPS
+     timestamps). Planned/drawn rides fall back to a duration estimate
+     (OSRM's, or a cruise-speed guess) and are labelled (est.).
+   - A segment is the whole visible route for now (its start/end); cutting
+     shorter stretches inside a route is a later iteration.
+   - Everything is on-device and single-user; leaderboards compare your own
+     rides, which is exactly the "self-competitive" brief. */
+const SEGMENTS_KEY = 'gradient-segments-v1';
+const SEG_RESULTS_KEY = 'gradient-segment-results-v1';
+const ACH_KEY = 'gradient-achievements-v1';
+const WEEKLY_KM = 25; // rolling 7-day distance target (e-skater scale)
+const SEG_RADIUS_M = 80; // how close a ride must pass to a segment endpoint to count
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+
+const RIDE_SVGS = {
+  plain: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>',
+  drawn: '<svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>',
+  recorded: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#ff5a52"/></svg>',
+};
+const ACH_ICONS = {
+  star: '<svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>',
+  mountain: '<svg viewBox="0 0 24 24"><path d="M3 20l6-9 4 5 3-4 5 8H3zm3-12a2 2 0 100-4 2 2 0 000 4z"/></svg>',
+  moon: '<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>',
+  cal: '<svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2h2V2zm0 4H5v3h14V6h-2v2h-2V6H9v2H7V6zm-2 5v9h14v-9H5z"/></svg>',
+};
+const ACH_DEFS = [
+  { id: 'first_ride', label: 'First ride', desc: 'Log your first ride', icon: 'star' },
+  { id: 'rides_10', label: 'Double digits', desc: 'Log 10 rides', icon: 'star' },
+  { id: 'days_3', label: 'Regular', desc: 'Rides on 3 different days', icon: 'cal' },
+  { id: 'dist_50', label: '50 km', desc: '50 km of total distance', icon: 'pin' },
+  { id: 'dist_100', label: 'Century board', desc: '100 km of total distance', icon: 'bolt' },
+  { id: 'dist_250', label: '250 km', desc: '250 km of total distance', icon: 'bolt' },
+  { id: 'climb_500', label: 'Hill climber', desc: '500 m of total climb', icon: 'mountain' },
+  { id: 'climb_1500', label: 'Mountain goat', desc: '1,500 m of total climb', icon: 'mountain' },
+  { id: 'long_25', label: 'Long hauler', desc: 'One ride of 25 km or more', icon: 'pin' },
+  { id: 'night_owl', label: 'Night owl', desc: 'A ride finishing after 21:00', icon: 'moon' },
+];
+
+// Old trips (and any third-party future writes) predate the Strava fields —
+// every read path flows through here so nothing downstream trips on them.
+function normalizeTrip(t) {
+  t.name = t.name || (t.queries && t.queries.join(' → ')) || 'Ride';
+  t.source = t.source || (t.recorded ? 'recorded' : t.drawn ? 'drawn' : 'planned');
+  if (t.durationSec == null || !isFinite(t.durationSec) || t.durationSec <= 0) {
+    const d = tripDuration(t);
+    t.durationSec = d.sec;
+    t.durationEst = d.est;
+  } else {
+    t.durationEst = !!t.durationEst;
+  }
+  return t;
+}
+
+function tripName(t) { return t.name || (t.queries && t.queries.join(' → ')) || 'Ride'; }
+
+function fmtTime(sec) {
+  if (!sec || !isFinite(sec) || sec < 0) return '—';
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = Math.floor(sec % 60);
+  if (h) return `${h}h ${String(m).padStart(2, '0')}m`;
+  if (m) return `${m}m ${String(s).padStart(2, '0')}s`;
+  return `${s}s`;
+}
+
+function tripDuration(t) {
+  if (t.durationSec && isFinite(t.durationSec) && t.durationSec > 0) {
+    return { sec: t.durationSec, est: !!t.durationEst };
+  }
+  const m = MODES[t.modeId] || MODES[modeId];
+  const speed = (m && m.phys && m.phys.speed) || 20; // km/h cruise
+  return { sec: Math.round((t.totalKm || 0) / speed * 3600), est: true };
+}
+
+function verdictLevelForTrip(t) {
+  try {
+    const lc = cumulative(t.line);
+    const segs = routeSegments(t.line, lc, t.pts, t.elev, t.cum);
+    const mode = MODES[t.modeId] || MODES[modeId];
+    return verdictFor(segs, t.totalWh, t.usableWh, t.climbLimit, t.brakeLimit, mode).level;
+  } catch (e) { return 'ok'; }
+}
+
+function rideIconSvg(t) {
+  return t.recorded ? RIDE_SVGS.recorded : t.drawn ? RIDE_SVGS.drawn : RIDE_SVGS.plain;
+}
+
+/* ---------- ride log view ---------- */
+function renderRides() {
+  const body = $('ridesBody');
+  const trips = loadTrips().slice().sort((a, b) => b.ts - a.ts);
+  if (!trips.length) {
+    body.innerHTML = '<p class="osub" style="margin-top:6px;">No rides yet — plan, draw or record one and it will live here like a Strava activity.</p>';
+    return;
+  }
+  body.innerHTML = '<div class="sectiontitle">All rides</div>' + trips.map((t, i) => {
+    const m = MODES[t.modeId] || MODES[modeId];
+    const d = tripDuration(t);
+    const vl = verdictLevelForTrip(t);
+    const meta = `${m ? m.label : '—'} · ${new Date(t.ts).toLocaleDateString()} · ${t.recorded ? 'recorded' : t.drawn ? 'drawn' : 'planned'}${d.sec ? ' · ' + fmtTime(d.sec) + (d.est ? ' (est.)' : '') : ''}`;
+    return `
+      <div class="ride-row">
+        <button type="button" class="ride" data-i="${i}">
+          <span class="rdot ${vl}">${rideIconSvg(t)}</span>
+          <span class="rmain"><span class="rname2">${esc(tripName(t))}</span><span class="rmeta2">${esc(meta)}</span></span>
+          <span class="rstat"><b>${(t.totalKm || 0).toFixed(1)} km</b><span>${(t.totalClimb || 0).toFixed(0)} m</span></span>
+        </button>
+        <button type="button" class="rowbtn ride-share" data-share="${i}" title="Share this ride" aria-label="Share this ride"><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 00-2 .83L8.5 13.4a3 3 0 000-1.8L16 8.17A3 3 0 1016 6a2.98 2.98 0 00-.83 1.6L7.6 10.9a3 3 0 100 2.2l6.57 3.3A3 3 0 1018 16z"/></svg></button>
+      </div>`;
+  }).join('');
+
+  body.querySelectorAll('.ride').forEach((el) => {
+    el.addEventListener('click', () => {
+      const t = trips[Number(el.dataset.i)];
+      if (!t) return;
+      closeViews();
+      setTab('plan');
+      loadTrip(t);
+    });
+  });
+  body.querySelectorAll('.ride-share').forEach((b) => {
+    b.addEventListener('click', () => {
+      const t = trips[Number(b.dataset.share)];
+      if (t) shareTrip(t);
+    });
+  });
+}
+
+async function shareTrip(t) {
+  const d = tripDuration(t);
+  const vl = verdictLevelForTrip(t);
+  const m = MODES[t.modeId] || MODES[modeId];
+  const text =
+    `Gradient ride — ${tripName(t)}\n` +
+    `${(t.totalKm || 0).toFixed(1)} km · ${(t.totalClimb || 0).toFixed(0)} m climb` +
+    `${d.sec ? ' · ' + fmtTime(d.sec) + (d.est ? ' (est.)' : '') : ''}\n` +
+    `Verdict: ${vl.toUpperCase()} · ${m ? m.label : ''}\n${new Date(t.ts).toLocaleString()}`;
+  try {
+    if (navigator.share) { await navigator.share({ title: 'Gradient ride', text }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  try {
+    await navigator.clipboard.writeText(text);
+    setStatus('Ride summary copied to clipboard.');
+  } catch (e) {
+    setStatus('Could not share — copy this:\n' + text, true);
+  }
+}
+
+/* ---------- stats + achievements ---------- */
+function totalsFor(trips) {
+  let rides = trips.length, km = 0, climb = 0, wh = 0, timeSec = 0, timeEst = false;
+  let weekKm = 0, weekRides = 0;
+  const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
+  let longest = null, mostClimb = null, mostWh = null;
+  for (const t of trips) {
+    const k = t.totalKm || 0, c = t.totalClimb || 0, w = t.totalWh || 0;
+    km += k; climb += c; wh += w;
+    const d = tripDuration(t);
+    if (d.sec && isFinite(d.sec)) { timeSec += d.sec; if (d.est) timeEst = true; }
+    if (t.ts >= weekAgo) { weekKm += k; weekRides++; }
+    if (!longest || k > longest.k) longest = { k, name: tripName(t) };
+    if (!mostClimb || c > mostClimb.c) mostClimb = { c, name: tripName(t) };
+    if (!mostWh || w > mostWh.w) mostWh = { w, name: tripName(t) };
+  }
+  return { rides, km, climb, wh, timeSec, timeEst, weekKm, weekRides, longest, mostClimb, mostWh };
+}
+
+function achMet(def, trips, tot) {
+  switch (def.id) {
+    case 'first_ride': return tot.rides >= 1;
+    case 'rides_10': return tot.rides >= 10;
+    case 'days_3': return new Set(trips.map((t) => new Date(t.ts).toDateString())).size >= 3;
+    case 'dist_50': return tot.km >= 50;
+    case 'dist_100': return tot.km >= 100;
+    case 'dist_250': return tot.km >= 250;
+    case 'climb_500': return tot.climb >= 500;
+    case 'climb_1500': return tot.climb >= 1500;
+    case 'long_25': return trips.some((t) => (t.totalKm || 0) >= 25);
+    case 'night_owl': return trips.some((t) => new Date(t.ts).getHours() >= 21);
+  }
+  return false;
+}
+
+function loadAch() { try { return JSON.parse(localStorage.getItem(ACH_KEY)) || {}; } catch (e) { return {}; } }
+
+function computeAchievements() {
+  const trips = loadTrips();
+  const tot = totalsFor(trips);
+  const cur = loadAch();
+  let changed = false;
+  for (const def of ACH_DEFS) {
+    if (achMet(def, trips, tot) && !cur[def.id]) { cur[def.id] = Date.now(); changed = true; }
+  }
+  if (changed) { try { localStorage.setItem(ACH_KEY, JSON.stringify(cur)); } catch (e) { /* best effort */ } }
+  return cur;
+}
+
+function renderStats() {
+  const trips = loadTrips();
+  const tot = totalsFor(trips);
+  const ach = computeAchievements();
+  const weekPct = Math.min(100, (tot.weekKm / WEEKLY_KM) * 100);
+  $('statsBody').innerHTML = `
+    <div class="statgrid">
+      <div class="stat"><div class="v">${tot.rides}</div><div class="k">Rides</div></div>
+      <div class="stat"><div class="v">${tot.km.toFixed(1)} km</div><div class="k">Distance</div></div>
+      <div class="stat"><div class="v">${tot.climb.toFixed(0)} m</div><div class="k">Total climb</div></div>
+      <div class="stat"><div class="v">${tot.timeSec ? fmtTime(tot.timeSec) + (tot.timeEst ? '*' : '') : '—'}</div><div class="k">Active time</div></div>
+      <div class="stat"><div class="v">${tot.longest ? tot.longest.k.toFixed(1) + ' km' : '—'}</div><div class="k">Longest ride</div></div>
+      <div class="stat"><div class="v">${tot.mostClimb ? tot.mostClimb.c.toFixed(0) + ' m' : '—'}</div><div class="k">Most climb in a ride</div></div>
+    </div>
+    ${tot.timeEst ? '<p class="osub" style="margin-top:-4px;">* planned/drawn rides use duration estimates — record rides live for real timings.</p>' : ''}
+    <p class="sectiontitle">This week</p>
+    <div class="statgrid">
+      <div class="stat"><div class="v">${tot.weekKm.toFixed(1)} km</div><div class="k">of ${WEEKLY_KM} km goal</div></div>
+      <div class="stat"><div class="v">${tot.weekRides}</div><div class="k">Rides this week</div></div>
+    </div>
+    <div class="weekbar" role="img" aria-label="${Math.round(weekPct)}% of this week's ${WEEKLY_KM} km goal"><i style="width:${weekPct.toFixed(0)}%"></i></div>
+    <p class="sectiontitle">Achievements</p>
+    ${ACH_DEFS.map((def) => {
+      const un = ach[def.id];
+      return `<div class="ach${un ? '' : ' locked'}"><span class="aico">${ACH_ICONS[def.icon]}</span><span class="aname"><b>${def.label}</b><span>${def.desc}</span></span>${un ? `<span class="adate">${new Date(un).toLocaleDateString()}</span>` : ''}</div>`;
+    }).join('')}`;
+}
+
+/* ---------- segments ---------- */
+function loadSegments() { try { return JSON.parse(localStorage.getItem(SEGMENTS_KEY)) || []; } catch (e) { return []; } }
+function saveSegments(list) { try { localStorage.setItem(SEGMENTS_KEY, JSON.stringify(list.slice(0, 50))); } catch (e) { /* best effort */ } }
+function loadSegResults() { try { return JSON.parse(localStorage.getItem(SEG_RESULTS_KEY)) || {}; } catch (e) { return {}; } }
+function saveSegResults(map) { try { localStorage.setItem(SEG_RESULTS_KEY, JSON.stringify(map)); } catch (e) { /* best effort */ } }
+
+function projOnLine(line, lineCum, p) {
+  let best = 0, bd = Infinity;
+  for (let i = 0; i < line.length; i++) {
+    const d = haversine(p, line[i]);
+    if (d < bd) { bd = d; best = i; }
+  }
+  return { i: best, dist: lineCum[best], off: bd };
+}
+
+// Does this trip actually ride through the segment? Both endpoints must land
+// on the trip's line (within SEG_RADIUS_M) and the along-route gap between
+// them must be close to the segment's own length — a short stretch through a
+// different route's endpoints doesn't count as riding it.
+function findPassage(t, s) {
+  const lc = cumulative(t.line);
+  const A = projOnLine(t.line, lc, s.a), B = projOnLine(t.line, lc, s.b);
+  if (A.off > SEG_RADIUS_M || B.off > SEG_RADIUS_M) return null;
+  let d1 = A.dist, d2 = B.dist;
+  if (d2 < d1) { const tmp = d1; d1 = d2; d2 = tmp; } // rides it either direction
+  const gap = d2 - d1;
+  if (gap < s.distM * 0.5 || gap > s.distM * 1.5) return null;
+  let timeSec = null, est = false;
+  if (t.times && t.times.length === t.line.length && Math.max(A.i, B.i) < t.times.length) {
+    timeSec = Math.abs(t.times[A.i] - t.times[B.i]) / 1000;
+  }
+  if (timeSec == null) {
+    const d = tripDuration(t);
+    if (!d.sec) return null;
+    timeSec = gap / ((t.totalKm || 0) * 1000 || 1) * d.sec;
+    est = true;
+  }
+  return { timeSec, est };
+}
+
+function detectSegmentsForTrip(t) {
+  const segs = loadSegments();
+  if (!segs.length || !t.line) return;
+  const res = loadSegResults();
+  let changed = false;
+  for (const s of segs) {
+    const key = s.id + '|' + t.ts;
+    const pass = findPassage(t, s);
+    if (pass) {
+      if (!res[key]) {
+        res[key] = {
+          segId: s.id, tripTs: t.ts, timeSec: pass.timeSec, est: pass.est,
+          modeId: t.modeId, name: tripName(t), verdict: verdictLevelForTrip(t)
+        };
+        changed = true;
+      }
+    } else if (res[key]) {
+      delete res[key];
+      changed = true;
+    }
+  }
+  if (changed) saveSegResults(res);
+}
+
+function segResultsFor(id) {
+  return Object.values(loadSegResults()).filter((r) => r.segId === id);
+}
+
+function segBest(id) {
+  const list = segResultsFor(id).slice().sort((a, b) => a.timeSec - b.timeSec);
+  return list[0] || null;
+}
+
+let segDetailId = null;
+
+function renderSegments() {
+  const body = $('segmentsBody');
+  const canNew = !!(currentRoute && currentRoute.line && currentRoute.line.length > 1);
+  $('newSegBtn').disabled = !canNew;
+  $('newSegBtn').title = canNew ? 'Create a segment from the route on the map' : 'Plan or load a route first to create a segment';
+
+  if (segDetailId != null) {
+    const seg = loadSegments().find((s) => String(s.id) === String(segDetailId));
+    if (!seg) { segDetailId = null; renderSegments(); return; }
+    const rows = segResultsFor(seg.id).slice().sort((a, b) => a.timeSec - b.timeSec);
+    const realBest = rows.find((r) => !r.est);
+    const pr = rows.length ? (realBest || rows[0]) : null;
+    body.innerHTML = `
+      <button type="button" class="view-back" id="segBack"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.42-1.41L7.83 13H20v-2z"/></svg>All segments</button>
+      <div class="sectiontitle" style="margin-top:12px;">${esc(seg.name)}</div>
+      <p class="osub">${(seg.distM / 1000).toFixed(2)} km — matched ${rows.length} ride${rows.length === 1 ? '' : 's'}${realBest ? '. Times are real (recorded rides).' : rows.length ? ' (estimated times — record this stretch for real times).' : '.'}</p>
+      ${rows.length === 0
+        ? '<p class="osub">No rides through this segment yet — ride it again on the same roads and it scores here.</p>'
+        : rows.map((r, i) => {
+          const isPr = pr && r.tripTs === pr.tripTs && r.timeSec === pr.timeSec && r.est === pr.est;
+          return `
+          <div class="lb${isPr ? ' pr' : ''}">
+            <span class="lrank">${i + 1}</span>
+            <span class="lmain"><span class="lname">${esc(r.name || 'Ride')}</span>
+              <span class="lmeta">${new Date(r.tripTs).toLocaleDateString()} · ${MODES[r.modeId] ? MODES[r.modeId].label : '—'}</span></span>
+            ${r.est ? '<span class="lest">est.</span>' : ''}
+            <span class="ltime">${fmtTime(r.timeSec)}</span>
+          </div>`;
+        }).join('')}`;
+    body.querySelector('#segBack').addEventListener('click', () => { segDetailId = null; renderSegments(); });
+    return;
+  }
+
+  const segs = loadSegments();
+  if (!segs.length) {
+    body.innerHTML = '<p class="osub" style="margin-top:6px;">No segments yet. Plan or load a route, then hit “+ New” on this screen — the visible route becomes a segment, and every past and future ride through it competes on its leaderboard.</p>';
+    return;
+  }
+  body.innerHTML = '<div class="sectiontitle">Segments</div>' + segs.map((s) => {
+    const b = segBest(s.id);
+    return `
+      <button type="button" class="seg" data-id="${s.id}">
+        <span class="sflag"><svg viewBox="0 0 24 24"><path d="M6 4v16h2V4h11l-2.5 3L19 10H8v8H6V4z"/></svg></span>
+        <span class="smain"><span class="sname">${esc(s.name)}</span><span class="smeta">${(s.distM / 1000).toFixed(2)} km · created ${new Date(s.createdAt).toLocaleDateString()}</span></span>
+        <span class="spr">${b ? `<b>${fmtTime(b.timeSec)}</b><span>${b.est ? 'est. PR' : 'PR'}</span>` : '<b>—</b><span>no rides</span>'}</span>
+      </button>`;
+  }).join('');
+  body.querySelectorAll('.seg').forEach((el) => {
+    el.addEventListener('click', () => { segDetailId = el.dataset.id; renderSegments(); });
+  });
+}
+
+// The visible route becomes a segment (endpoints + length), then every saved
+// activity is swept once so leaderboards populate immediately.
+function createSegmentFromCurrent() {
+  if (!currentRoute || !currentRoute.line || currentRoute.line.length < 2) {
+    setStatus('Plan or load a route first — a segment is cut from the route on the map.', true);
+    return;
+  }
+  const name = (window.prompt('Name this segment:', '') || '').trim();
+  if (!name) return; // cancelled
+  const line = currentRoute.line;
+  const lc = cumulative(line);
+  const seg = {
+    id: Date.now() + '-' + Math.floor(Math.random() * 1e4),
+    name, a: line[0], b: line[line.length - 1], distM: lc[lc.length - 1],
+    createdAt: Date.now()
+  };
+  const list = loadSegments();
+  list.unshift(seg);
+  saveSegments(list);
+  loadTrips().forEach((t) => detectSegmentsForTrip(t));
+  setStatus('Segment "' + name + '" saved — matching past rides have been scored.');
+}
+
+/* ---------- view/tab routing ---------- */
+function closeViews() {
+  ['viewRides', 'viewSegments', 'viewStats'].forEach((id) => $(id).classList.add('hidden'));
+}
+
+function openView(name) {
+  closeViews();
+  const mapView = { rides: 'viewRides', segments: 'viewSegments', stats: 'viewStats' }[name];
+  if (!mapView) return;
+  $(mapView).classList.remove('hidden');
+  if (name === 'rides') renderRides();
+  if (name === 'segments') renderSegments();
+  if (name === 'stats') renderStats();
+}
+
+function setTab(name) {
+  document.querySelectorAll('.tabbtn').forEach((b) => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  if (name === 'plan') {
+    closeViews();
+    if (isMobileView()) setSheet(true);
+    $('panelScroll').scrollTop = 0;
+  } else {
+    openView(name);
+  }
+}
+
+function initStrava() {
+  document.querySelectorAll('.tabbtn').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  document.querySelectorAll('.view-back').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tabto || 'plan')));
+  $('newSegBtn').addEventListener('click', createSegmentFromCurrent);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeViews(); });
+  computeAchievements(); // backfill unlocks for trips saved before this shipped
+}
+
+ensureMap();
+initMapCenter();
+renderStops();
+renderPresets();
+renderTrips();
+initCollapsible('tripsToggle', 'tripsBody', 'trips');
+renderTransport();
+initStrava();
+maybeShowOnboard();
+applyLegal();
+updateNetBadge();
+window.addEventListener('resize', positionRail);
+window.addEventListener('resize', hideAcList);
+$('panelScroll').addEventListener('scroll', hideAcList);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      /* file:// or unsupported context — app still works, just no offline cache */
+    });
+  });
+}
+
+/* ---------- branded install prompt ----------
+   The browser's own install affordance (an icon buried in the address bar,
+   or nothing at all on iOS) is easy to miss and carries none of the app's
+   identity. This surfaces the same brand mark used in the header, inside
+   the panel, at a moment the user is already engaged — and gives iOS a
+   real instruction instead of silence, since Safari never fires
+   beforeinstallprompt at all. */
+const INSTALL_DISMISS_KEY = 'gradient-install-dismissed-v1';
+const INSTALL_DISMISS_DAYS = 14;
+let deferredInstallPrompt = null;
+
+function isStandalone() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function isIOS() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+}
+function recentlyDismissedInstall() {
+  try {
+    const at = Number(localStorage.getItem(INSTALL_DISMISS_KEY) || 0);
+    return Date.now() - at < INSTALL_DISMISS_DAYS * 24 * 60 * 60 * 1000;
+  } catch (e) { return false; }
+}
+function dismissInstallCard() {
+  $('installCard').classList.add('hidden');
+  try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (e) { /* not persisted this time */ }
+}
+function showInstallCard() {
+  if (isStandalone() || recentlyDismissedInstall()) return;
+  if (isIOS()) {
+    $('installCardText').textContent = 'Tap the Share icon in Safari, then "Add to Home Screen" — opens like an app, works offline.';
+    $('installBtn').classList.add('hidden');
+  }
+  $('installCard').classList.remove('hidden');
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); // suppress the browser's own mini-infobar — the branded card replaces it
+  deferredInstallPrompt = e;
+  showInstallCard();
+});
+
+window.addEventListener('appinstalled', () => {
+  dismissInstallCard();
+  try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (e) { /* ignore */ }
+});
+
+$('installBtn').addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+  $('installBtn').disabled = true;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice; // resolves either way — the event can only be used once regardless of choice
+  deferredInstallPrompt = null;
+  dismissInstallCard();
+});
+$('installDismiss').addEventListener('click', dismissInstallCard);
+$('installCardX').addEventListener('click', dismissInstallCard);
+
+// iOS gets no beforeinstallprompt to key off, so check on load instead —
+// still gated by isStandalone()/recentlyDismissedInstall() inside.
+if (isIOS()) showInstallCard();
+</script>
+</body>
+</html>
