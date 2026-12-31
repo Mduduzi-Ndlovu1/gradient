@@ -36,7 +36,14 @@ describe.skipIf(!LIVE)("postgres-backed auth", () => {
 
     const sql = postgres(process.env["GRAD_DATABASE_URL"] as string, { max: 1 });
     try {
-      const rows = await sql`SELECT count(*)::int AS n FROM refresh_tokens WHERE revoked_at IS NULL`;
+      // Scope to this test's own user: other integration suites keep their own live sessions,
+      // so an unscoped table count would flake depending on test file order.
+      const rows = await sql`
+        SELECT count(*)::int AS n
+        FROM refresh_tokens rt
+        JOIN users u ON u.id = rt.user_id
+        WHERE rt.revoked_at IS NULL AND u.username = ${`int_${tag}`}
+      `;
       expect(rows[0]?.n).toBe(0);
     } finally {
       await sql.end();
